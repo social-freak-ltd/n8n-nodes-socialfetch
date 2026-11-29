@@ -959,6 +959,13 @@ export const twitter: INodeProperties[] = [
 				],
 				"default": "id",
 				"description": "Treat the path value as a handle or a numeric user id. Defaults to id when the value is all digits."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1173,6 +1180,32 @@ export const twitter: INodeProperties[] = [
 		}
 	},
 	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"twitter"
+				],
+				"operation": [
+					"twitter.tweet.quotes.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
+	},
+	{
 		"displayName": "URL",
 		"name": "url",
 		"type": "string",
@@ -1281,6 +1314,13 @@ export const twitter: INodeProperties[] = [
 				],
 				"default": "relevance",
 				"description": "Reply sort order. Defaults to `relevance`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -1416,7 +1456,14 @@ export const twitter: INodeProperties[] = [
 				"name": "limit",
 				"type": "number",
 				"default": 0,
-				"description": "Optional page size (1–20). Requests cannot ask for more than 20 posts; the actual page size may be smaller. Use the response cursor for subsequent pages."
+				"description": "Optional page size (1–20). A larger value is read as 20; the actual page size may be smaller. Use the response cursor for subsequent pages."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1507,7 +1554,7 @@ export const twitter: INodeProperties[] = [
 				"name": "limit",
 				"type": "number",
 				"default": 0,
-				"description": "Optional page size (1–20). Requests cannot ask for more than 20 posts; the actual page size may be smaller. Use the response cursor for subsequent pages."
+				"description": "Optional page size (1–20). A larger value is read as 20; the actual page size may be smaller. Use the response cursor for subsequent pages."
 			}
 		]
 	},
@@ -1599,6 +1646,13 @@ export const twitter: INodeProperties[] = [
 				],
 				"default": "relevance",
 				"description": "Community tweet sort order. Defaults to `relevance`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1728,6 +1782,32 @@ export const twitter: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"twitter"
+				],
+				"operation": [
+					"twitter.list.tweets.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
 	},
 	{
 		"displayName": "URL",

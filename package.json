@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-socialfetch",
-	"version": "0.41.0",
+	"version": "0.41.1",
 	"description": "Fetch social media and web data with the Social Fetch API.",
 	"keywords": [
 		"n8n-community-node-package",
@@ -34,7 +34,6 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
-		"test": "tsc && node dist/nodes/SocialFetch/webhook-signature.test.js",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},

@@ -203,6 +203,13 @@ export const goodreads: INodeProperties[] = [
 				"type": "number",
 				"default": 30,
 				"description": "Rows per page, 1 to 100. Default 30."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -336,6 +343,13 @@ export const goodreads: INodeProperties[] = [
 				],
 				"default": "newest",
 				"description": "Order: `newest` or `oldest`. The site serves 100 comments in each order, so on a longer thread `oldest` reaches the start. Default `newest`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},

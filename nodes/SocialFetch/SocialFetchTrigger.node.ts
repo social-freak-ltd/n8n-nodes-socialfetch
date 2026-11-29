@@ -254,7 +254,6 @@ export class SocialFetchTrigger implements INodeType {
 					"Whether to output one item per new post. Turn off to get the whole event, with the monitor and billing details.",
 			},
 		],
-		usableAsTool: true,
 	};
 
 	webhookMethods = {

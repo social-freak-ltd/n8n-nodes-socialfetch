@@ -95,13 +95,13 @@ export const instagram: INodeProperties[] = [
 				"name": "Search Reels",
 				"value": "instagram.reels.search.list.v2",
 				"action": "Search Instagram Reels",
-				"description": "Search Instagram Reels by keyword."
+				"description": "Search Instagram Reels by keyword, optionally only from creators based in one country."
 			},
 			{
 				"name": "Search Profiles",
 				"value": "instagram.profiles.search.list.v2",
 				"action": "Search Instagram profiles",
-				"description": "Search Instagram profiles by keyword."
+				"description": "Search Instagram profiles by keyword, optionally with each account's follower counts."
 			},
 			{
 				"name": "Search Hashtags",
@@ -300,13 +300,13 @@ export const instagram: INodeProperties[] = [
 				"name": "Search Reels",
 				"value": "instagram.reels.search.list.v2",
 				"action": "Search Instagram Reels",
-				"description": "Search Instagram Reels by keyword."
+				"description": "Search Instagram Reels by keyword, optionally only from creators based in one country."
 			},
 			{
 				"name": "Search Profiles",
 				"value": "instagram.profiles.search.list.v2",
 				"action": "Search Instagram profiles",
-				"description": "Search Instagram profiles by keyword."
+				"description": "Search Instagram profiles by keyword, optionally with each account's follower counts."
 			},
 			{
 				"name": "Search Hashtags",
@@ -664,6 +664,13 @@ export const instagram: INodeProperties[] = [
 				],
 				"default": "posts",
 				"description": "`posts` (default), `reels`, `tagged` or `reposts`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -966,6 +973,39 @@ export const instagram: INodeProperties[] = [
 		}
 	},
 	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"instagram"
+				],
+				"operation": [
+					"instagram.reels.search.list.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Country",
+				"name": "country",
+				"type": "string",
+				"default": "",
+				"description": "Only Reels by creators based in this country, as a two-letter code (GB for the UK), as Instagram's About this account panel shows it. Adds 1 credit per creator on the page whose country was checked. A creator whose country can't be told is left out. Any country when absent."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
+	},
+	{
 		"displayName": "Query",
 		"name": "query",
 		"type": "string",
@@ -1000,6 +1040,38 @@ export const instagram: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"instagram"
+				],
+				"operation": [
+					"instagram.profiles.search.list.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Include",
+				"name": "include",
+				"type": "multiOptions",
+				"options": [
+					{
+						"name": "Metrics",
+						"value": "metrics"
+					}
+				],
+				"default": [],
+				"description": "Optional extras, comma-separated: `metrics` fills each account's follower, following and post counts (+1 credit per account filled)."
+			}
+		]
 	},
 	{
 		"displayName": "Query",
@@ -1247,6 +1319,13 @@ export const instagram: INodeProperties[] = [
 				],
 				"default": "top",
 				"description": "`top` (default) or `newest`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -1323,6 +1402,32 @@ export const instagram: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"instagram"
+				],
+				"operation": [
+					"instagram.media.comments.replies.list.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
+			}
+		]
 	},
 	{
 		"displayName": "Media",
@@ -1480,6 +1585,32 @@ export const instagram: INodeProperties[] = [
 		}
 	},
 	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"instagram"
+				],
+				"operation": [
+					"instagram.audio.media.list.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
+	},
+	{
 		"displayName": "Hashtag",
 		"name": "hashtag",
 		"type": "string",
@@ -1570,7 +1701,14 @@ export const instagram: INodeProperties[] = [
 					}
 				],
 				"default": "top",
-				"description": "`top` (default): posts and Reels as Instagram's app shows them, ranked by relevance. `reels`: the Reels in that view. `recent`: posts from the last 7 days, newest first within each page."
+				"description": "`top` (default): posts and Reels as Instagram's app shows them, ranked by relevance. `reels`: the Reels in that view. `recent`: posts from the last 7 days, newest first within each page; the list as a whole isn't in date order, so sort by `createdAt` if you need it. It ends when there are no more posts from those 7 days: past page 11 on a busy tag, sooner on a quiet one."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1662,6 +1800,13 @@ export const instagram: INodeProperties[] = [
 				],
 				"default": "top",
 				"description": "`top` (default) or `recent`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1762,6 +1907,13 @@ export const instagram: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, hosts source media for 90 days and returns delivery URLs in each post's `hostedMedia`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -2316,6 +2468,32 @@ export const instagram: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"instagram"
+				],
+				"operation": [
+					"instagram.post.comments.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
+			}
+		]
 	},
 	{
 		"displayName": "Comment ID",

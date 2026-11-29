@@ -2827,6 +2827,13 @@ export const linkedin: INodeProperties[] = [
 				"type": "number",
 				"default": 0,
 				"description": "1-based results page number. Pagination is page-based; at most 7 pages can be requested for a given company."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -2949,6 +2956,13 @@ export const linkedin: INodeProperties[] = [
 				],
 				"default": "last-hour",
 				"description": "Optional filter for how recently matching posts were published."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -3296,6 +3310,13 @@ export const linkedin: INodeProperties[] = [
 				"type": "number",
 				"default": 10,
 				"description": "Maximum posts to return (default 10)."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},

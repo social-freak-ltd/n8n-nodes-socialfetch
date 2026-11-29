@@ -35,6 +35,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "hostMedia"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -156,6 +159,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -178,6 +184,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "region"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -197,6 +206,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -251,6 +263,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -267,6 +282,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -329,6 +347,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -352,7 +373,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"clipId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.videos",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tiktok/music/clipid/videos/get"
@@ -425,6 +450,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -482,6 +510,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "endDate"
+			},
+			{
+				"name": "sortBy"
 			}
 		],
 		"pagination": "cursor",
@@ -511,6 +542,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "tab"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -631,6 +665,12 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "query"
+			},
+			{
+				"name": "country"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -644,6 +684,10 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "query"
+			},
+			{
+				"name": "include",
+				"format": "csv"
 			}
 		],
 		"pagination": "cursor",
@@ -734,6 +778,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "sort"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -757,7 +804,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			"media",
 			"commentId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.comments",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/instagram/media/media/comments/commentid/replies/get"
@@ -802,7 +853,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"audioId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.media",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/instagram/audio/audioid/media/get"
@@ -825,6 +880,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "tab"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -849,6 +907,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "tab"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -880,6 +941,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "hostMedia"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1034,6 +1098,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1130,6 +1197,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "includeExtras"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1325,6 +1395,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "order"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1352,6 +1425,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "cursor"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.replies",
@@ -1570,6 +1646,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "by"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1631,6 +1710,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1660,6 +1742,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sortBy"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1693,6 +1778,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1739,6 +1827,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sortBy"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1789,6 +1880,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1870,6 +1964,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "hostMedia"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1948,6 +2045,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "feedbackId"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -1961,6 +2061,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "cursor"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.replies",
@@ -2017,6 +2120,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sortBy"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -2851,6 +2957,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -2889,6 +2998,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "datePosted"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -2968,6 +3080,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.posts"
@@ -3074,6 +3189,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "timeframe"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3101,6 +3219,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3162,6 +3283,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3186,6 +3310,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.posts",
@@ -3221,6 +3348,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "trim"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.posts",
@@ -3256,6 +3386,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "userId"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3372,6 +3505,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3492,6 +3628,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.comments",
@@ -3548,6 +3687,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3656,6 +3798,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -3931,6 +4076,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -4038,6 +4186,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -4443,6 +4594,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -5683,6 +5837,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -5699,6 +5856,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -6643,6 +6803,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "category"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -8335,6 +8498,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -8445,6 +8611,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -8565,6 +8734,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -9589,6 +9761,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -9888,6 +10063,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "sort"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.comments",
@@ -10810,7 +10988,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"slug"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.comments",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/ko-fi/posts/slug/comments/get"
@@ -10954,6 +11136,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -11147,6 +11332,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -11238,7 +11426,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"username"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/letterboxd/users/username/reviews/get"
 	},
@@ -11412,6 +11604,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "includePreliminary"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -11433,6 +11628,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "includePreliminary"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -12289,7 +12487,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"slug"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.comments",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/product-hunt/posts/slug/comments/get"
@@ -13356,6 +13558,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -13666,6 +13871,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sort"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -13685,6 +13893,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "depth"
+			},
+			{
+				"name": "list"
 			},
 			{
 				"name": "latitude"
@@ -13862,6 +14073,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -14043,6 +14257,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -14074,6 +14291,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sort"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -14338,6 +14558,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "onlyMedia"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -14365,6 +14588,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sort"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -14656,6 +14882,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "language"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15111,6 +15340,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15174,6 +15406,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "language"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15277,6 +15512,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15552,6 +15790,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "rating"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15604,6 +15845,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15687,6 +15931,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15768,6 +16015,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "xsecToken"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"itemsPath": "data.comments",
@@ -15839,6 +16089,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "withReplies"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -15959,7 +16212,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"locationId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tripadvisor/cruise-ships/locationid/reviews/get"
@@ -15997,7 +16254,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"locationId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tripadvisor/places/locationid/reviews/get"
@@ -16008,7 +16269,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"locationId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tripadvisor/hotels/locationid/reviews/get"
@@ -16019,7 +16284,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"locationId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tripadvisor/restaurants/locationid/reviews/get"
@@ -16030,7 +16299,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"locationId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"pagination": "cursor",
 		"itemsPath": "data.reviews",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tripadvisor/attractions/locationid/reviews/get"
@@ -16182,7 +16455,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"profileId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"itemsPath": "data.posts",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/weibo/profiles/profileid/posts/get"
 	},
@@ -16201,7 +16478,11 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pathParams": [
 			"postId"
 		],
-		"query": [],
+		"query": [
+			{
+				"name": "labels"
+			}
+		],
 		"itemsPath": "data.comments",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/weibo/posts/postid/comments/get"
 	},
@@ -16286,6 +16567,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"query": [
 			{
 				"name": "url"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",
@@ -16494,6 +16778,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "page"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "page",
@@ -16714,6 +17001,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "limit"
+			},
+			{
+				"name": "labels"
 			}
 		],
 		"pagination": "cursor",

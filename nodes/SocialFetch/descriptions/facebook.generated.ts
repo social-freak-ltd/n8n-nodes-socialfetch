@@ -272,6 +272,13 @@ export const facebook: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, hosts source media for 90 days and returns delivery URLs in each post's `hostedMedia`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -313,6 +320,13 @@ export const facebook: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, hosts source media for 90 days and returns delivery URLs in each post's `hostedMedia`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -598,6 +612,13 @@ export const facebook: INodeProperties[] = [
 				"default": "",
 				"description": "Optional Facebook feedback identifier for the target post; when available it can improve lookup performance.",
 				"placeholder": "e.g. abc123"
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -632,6 +653,13 @@ export const facebook: INodeProperties[] = [
 				"default": "",
 				"description": "Optional Facebook feedback identifier for the target post; when available it can improve lookup performance.",
 				"placeholder": "e.g. abc123"
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -653,6 +681,32 @@ export const facebook: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.post.comments.replies.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
+			}
+		]
 	},
 	{
 		"displayName": "URL",
@@ -902,6 +956,13 @@ export const facebook: INodeProperties[] = [
 				],
 				"default": "top",
 				"description": "Optional sort order for posts returned from the group feed. `top`: Facebook's default relevance ranking. `recentActivity`: sorted by most recent comment/reaction activity. `chronological`: regular posts in Facebook's \"New posts\" order, which is not guaranteed to be strictly by post time (e.g. groups with post approval); use `publishedAt` to sort. `chronologicalListings`: Facebook's separate feed of listing-style posts (e.g. items for sale) within the group, sorted by time."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},

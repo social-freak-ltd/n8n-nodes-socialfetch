@@ -4,7 +4,7 @@ The [Social Fetch](https://www.socialfetch.dev) community node for [n8n](https:/
 
 **Full guides:** [socialfetch.dev/docs/integrations/n8n](https://www.socialfetch.dev/docs/integrations/n8n) · [Your first workflow](https://www.socialfetch.dev/docs/integrations/n8n/first-workflow) · [Templates](https://www.socialfetch.dev/docs/integrations/n8n/templates) · [Troubleshooting](https://www.socialfetch.dev/docs/integrations/n8n/troubleshooting)
 
-[Installation](#installation) · [Credentials](#credentials) · [Nodes](#nodes) · [Development](#development) · [Publishing](PUBLISHING.md)
+[Installation](#installation) · [Credentials](#credentials) · [Nodes](#nodes) · [Example](#example) · [Development](#development) · [Publishing](PUBLISHING.md)
 
 ## Installation
 
@@ -32,6 +32,43 @@ Node version 2 is the default for new nodes. Version 1 nodes keep their original
 Starts a workflow when a watched account, channel, subreddit or search has a new post (TikTok, Instagram, YouTube, X, LinkedIn and Reddit). Publishing the workflow creates a Social Fetch [monitor](https://www.socialfetch.dev/docs/monitors) that checks on your schedule and delivers signed events to the trigger; unpublishing deletes it. Testing in the editor sends a sample event within seconds. Each check uses credits.
 
 The trigger needs n8n to be reachable at a public `https://` address on port 443 (n8n Cloud is). Guide: [Watch for new posts](https://www.socialfetch.dev/docs/integrations/n8n/watch-for-new-posts).
+
+## Example
+
+### Fetch a TikTok creator's latest videos
+
+Add a **Social Fetch** node after a **Manual Trigger** and set:
+
+| Field | Value |
+| --- | --- |
+| Credential | Your **Social Fetch API** credential |
+| Resource | TikTok |
+| Operation | List TikTok profile videos |
+| Handle | `nasa` (the username, without the @) |
+| Return All | Off (the first page holds the most recent videos) |
+| Simplify | On |
+
+Click **Execute step**. The node outputs one item per video, for example (fields shortened):
+
+```json
+[
+  {
+    "id": "7441234567890123456",
+    "url": "https://www.tiktok.com/@nasa/video/7441234567890123456",
+    "caption": "Sunrise over Earth from the International Space Station",
+    "createdAt": "2026-11-26T15:04:05.000Z",
+    "stats": { "views": 1250000, "likes": 98000, "comments": 1200, "shares": 4100 }
+  }
+]
+```
+
+Each item flows to the next node on its own, so a **Google Sheets → Append row in sheet** node after it adds one row per video with expressions like `{{ $json.url }}`, `{{ $json.caption }}` and `{{ $json.stats.views }}`. The full walkthrough, including running it on a schedule without duplicates, is [Your first workflow](https://www.socialfetch.dev/docs/integrations/n8n/first-workflow).
+
+### Run a workflow when an account posts
+
+1. Add a **Social Fetch Trigger** node as the first step.
+2. Set **Watch** to **Twitter: New tweets from a profile**, **Handle** to `nasa` and **Poll Interval (Minutes)** to `60`.
+3. Click **Execute step** to receive a sample event, then **Publish** the workflow. Social Fetch now checks hourly and starts the workflow with one item per new tweet.
 
 ## Development
 

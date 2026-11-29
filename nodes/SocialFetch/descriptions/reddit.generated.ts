@@ -260,6 +260,13 @@ export const reddit: INodeProperties[] = [
 				],
 				"default": "all",
 				"description": "Optional timeframe used only when `sort` is `top`. Ignored/rejected for other sorts."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -341,6 +348,13 @@ export const reddit: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, requests a lighter response shape when available."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -644,6 +658,13 @@ export const reddit: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "Whether to request a smaller response shape when available."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	}

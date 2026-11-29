@@ -115,6 +115,13 @@ export const bluesky: INodeProperties[] = [
 				"default": "",
 				"description": "Optional Bluesky user id to speed up the request.",
 				"placeholder": "e.g. 6659752019493208069"
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},

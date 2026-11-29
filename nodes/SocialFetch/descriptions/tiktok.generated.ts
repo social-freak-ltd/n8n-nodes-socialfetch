@@ -80,7 +80,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "Search Videos",
 				"value": "tiktok.search.videos.list",
 				"action": "Search TikTok videos",
-				"description": "Search TikTok videos by free-text keyword (not hashtag — use tiktok.search.hashtag.list for that)."
+				"description": "Search TikTok videos by free-text keyword (not hashtag — use tiktok.search.hashtag.list for that). With a region and a date filter or date sort, results combine the newest matching posts worldwide with posts found from that region."
 			},
 			{
 				"name": "Top Search",
@@ -188,13 +188,13 @@ export const tiktok: INodeProperties[] = [
 				"name": "Ad Detail",
 				"value": "tiktok.adLibrary.ad.get",
 				"action": "Get TikTok Ad Library ad",
-				"description": "Get a single TikTok Ad Library or Top Ads creative by ad id or public ad URL."
+				"description": "Get a single TikTok Ad Library or Top Ads creative by ad id or public ad URL, with its delivery by country and the advertiser's targeting (age groups, genders, audience size)."
 			},
 			{
 				"name": "Ad Search",
 				"value": "tiktok.adLibrary.ads.search.get",
 				"action": "Search TikTok Ad Library ads",
-				"description": "Search the public TikTok Ads Library by keyword or advertiser name."
+				"description": "Search the public TikTok Ads Library by keyword or advertiser name. Pass `sortBy=last-shown` for the most recently shown ads first."
 			}
 		]
 	},
@@ -323,6 +323,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, hosts source media for 90 days and returns delivery URLs in each video's `hostedMedia`."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -720,7 +727,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "region",
 				"type": "string",
 				"default": "",
-				"description": "Optional two-letter ISO 3166-1 country code for localized search results.",
+				"description": "Optional two-letter ISO 3166-1 country code for localized search results. With a region other than US and a `datePosted` filter or `sortBy=date-posted`, results combine the newest matching posts worldwide with posts found from that region, filtered to the date window and sorted as asked.",
 				"placeholder": "e.g. US"
 			},
 			{
@@ -729,6 +736,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, returns a smaller response with fewer fields."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -844,8 +858,15 @@ export const tiktok: INodeProperties[] = [
 				"name": "region",
 				"type": "string",
 				"default": "",
-				"description": "Optional two-letter ISO 3166-1 country code for localized search results.",
+				"description": "Optional two-letter ISO 3166-1 country code for localized search results. With a region other than US and a `datePosted` filter or `sortBy=date-posted`, results combine the newest matching posts worldwide with posts found from that region, filtered to the date window and sorted as asked.",
 				"placeholder": "e.g. US"
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -916,6 +937,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "Whether to request a smaller response with fewer fields."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
 			}
 		]
 	},
@@ -1091,6 +1119,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, returns a smaller response with fewer fields."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -1148,6 +1183,32 @@ export const tiktok: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"tiktok"
+				],
+				"operation": [
+					"tiktok.video.comments.replies.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
+			}
+		]
 	},
 	{
 		"displayName": "URL",
@@ -1243,14 +1304,14 @@ export const tiktok: INodeProperties[] = [
 				"name": "useAiFallback",
 				"type": "boolean",
 				"default": false,
-				"description": "When true and the video has no caption track, transcribes the audio with AI (videos up to 2 minutes). Adds 10 credits only when AI produced the transcript (11 total); caption reads and empty results stay at 1 credit."
+				"description": "When true and the video has no caption track, transcribes the audio with AI (videos up to 2 minutes). Adds 10 credits only when AI produced the transcript (15 total); caption reads and empty results stay at 5 credits."
 			},
 			{
 				"displayName": "Allow Long Transcription",
 				"name": "allowLongTranscription",
 				"type": "boolean",
 				"default": false,
-				"description": "Requires useAiFallback=true. Lifts the 2-minute AI limit. An AI transcript then costs 10 credits per started minute of video, short clips included (plus the base 1); caption reads and empty results stay at 1 credit. Long videos can take a minute or more."
+				"description": "Requires useAiFallback=true. Lifts the 2-minute AI limit. An AI transcript then costs 10 credits per started minute of video, short clips included (plus the base 5); caption reads and empty results stay at 5 credits. Long videos can take a minute or more."
 			}
 		]
 	},
@@ -1336,6 +1397,32 @@ export const tiktok: INodeProperties[] = [
 		}
 	},
 	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"tiktok"
+				],
+				"operation": [
+					"tiktok.collection.videos.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
+	},
+	{
 		"displayName": "ID",
 		"name": "id",
 		"type": "string",
@@ -1389,6 +1476,32 @@ export const tiktok: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"tiktok"
+				],
+				"operation": [
+					"tiktok.music.videos.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": false,
+				"description": "Free AI labels on each row of the list: pass `true` to get them. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. The answer waits up to 2.5 seconds for labels; a row not labelled by then has `labels: null`."
+			}
+		]
 	},
 	{
 		"displayName": "Query",
@@ -1871,6 +1984,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "number",
 				"default": 0,
 				"description": "1-based review page number. Omit to request the first page."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -1985,6 +2105,13 @@ export const tiktok: INodeProperties[] = [
 				"type": "number",
 				"default": 0,
 				"description": "1-based review page number. Omit to request the first page."
+			},
+			{
+				"displayName": "Labels",
+				"name": "labels",
+				"type": "boolean",
+				"default": true,
+				"description": "Free AI labels on each row of the list, on by default. Each row gets `labels`: `question`, `complaint`, `purchaseIntent` and `sponsored` (true or false) and `sentiment` (`positive`, `neutral` or `negative`). Labels are model estimates and are never charged. Labels already made come back at once; the answer waits up to 0.7 seconds for new ones, and a row not labelled by then has `labels: null` and is labelled for your next call. Pass `true` to wait up to 2.5 seconds, or `false` to leave them out."
 			}
 		]
 	},
@@ -2384,6 +2511,23 @@ export const tiktok: INodeProperties[] = [
 				"default": "",
 				"description": "Only ads last shown on or before this date (UTC, YYYY-MM-DD, inclusive). Use with `startDate`.",
 				"placeholder": "e.g. 2026-03-31"
+			},
+			{
+				"displayName": "Sort By",
+				"name": "sortBy",
+				"type": "options",
+				"options": [
+					{
+						"name": "Relevance",
+						"value": "relevance"
+					},
+					{
+						"name": "Last Shown",
+						"value": "last-shown"
+					}
+				],
+				"default": "relevance",
+				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest first either way; pass `last-shown` to have each page sorted when the full order isn't available."
 			}
 		]
 	},
@@ -2591,6 +2735,23 @@ export const tiktok: INodeProperties[] = [
 				"default": "",
 				"description": "Only ads last shown on or before this date (UTC, YYYY-MM-DD, inclusive). Use with `startDate`.",
 				"placeholder": "e.g. 2026-03-31"
+			},
+			{
+				"displayName": "Sort By",
+				"name": "sortBy",
+				"type": "options",
+				"options": [
+					{
+						"name": "Relevance",
+						"value": "relevance"
+					},
+					{
+						"name": "Last Shown",
+						"value": "last-shown"
+					}
+				],
+				"default": "relevance",
+				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest first either way; pass `last-shown` to have each page sorted when the full order isn't available."
 			}
 		]
 	}
