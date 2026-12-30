@@ -20,7 +20,7 @@ export const deezer: INodeProperties[] = [
 				"name": "Track",
 				"value": "deezer.track.get",
 				"action": "Get Deezer track",
-				"description": "Get a Deezer track with its credits, copyright, rights, countries, other releases and a 30 second preview link."
+				"description": "Get a Deezer track by id."
 			},
 			{
 				"name": "Track by ISRC",
@@ -38,13 +38,13 @@ export const deezer: INodeProperties[] = [
 				"name": "Lyrics",
 				"value": "deezer.track.lyrics.get",
 				"action": "Get Deezer track lyrics",
-				"description": "Get a track's lyrics with line and word timings, writers, copyright and licence, or none when Deezer shows no lyrics."
+				"description": "Get a Deezer track's lyrics, or none when Deezer shows no lyrics. Lyrics Deezer withholds from signed-out visitors are unavailable and cost no credits."
 			},
 			{
 				"name": "Album",
 				"value": "deezer.album.get",
 				"action": "Get Deezer album",
-				"description": "Get a Deezer album with its label, barcode, copyright lines, credits and every track."
+				"description": "Get a Deezer album by id."
 			},
 			{
 				"name": "Album by Barcode",
@@ -62,7 +62,7 @@ export const deezer: INodeProperties[] = [
 				"name": "Artist",
 				"value": "deezer.artist.get",
 				"action": "Get Deezer artist",
-				"description": "Get a Deezer artist with fans, biography, links, banner, names in other scripts and featured playlists."
+				"description": "Get a Deezer artist by id."
 			},
 			{
 				"name": "Artists Batch",
@@ -176,7 +176,7 @@ export const deezer: INodeProperties[] = [
 				"name": "Show",
 				"value": "deezer.show.get",
 				"action": "Get Deezer show",
-				"description": "Get a Deezer podcast show with its publisher, description, episode count and availability."
+				"description": "Get a Deezer podcast show by id."
 			},
 			{
 				"name": "Episodes",
@@ -206,7 +206,7 @@ export const deezer: INodeProperties[] = [
 				"name": "Account",
 				"value": "deezer.user.get",
 				"action": "Get public Deezer account",
-				"description": "Get the public profile of a Deezer account: display name, country and picture."
+				"description": "Get a Deezer account's public profile."
 			},
 			{
 				"name": "Account Playlists",
@@ -371,7 +371,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer album id, for example `302127`.",
-		"placeholder": "e.g. 302127",
+		"placeholder": "e.g. 46479512",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -416,7 +416,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "UPC or EAN barcode of the album, for example `724384960650`.",
-		"placeholder": "e.g. 724384960650",
+		"placeholder": "e.g. 827170202061",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -483,7 +483,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer artist id, for example `27`.",
-		"placeholder": "e.g. 27",
+		"placeholder": "e.g. 75516",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -934,7 +934,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer event id, for example `13515852`. An event id stops resolving after its date, so take a current id from the events list.",
-		"placeholder": "e.g. 13515852",
+		"placeholder": "e.g. 10980581",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1575,7 +1575,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer podcast show id, for example `1000702442`.",
-		"placeholder": "e.g. 1189202",
+		"placeholder": "e.g. 1000702442",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1682,7 +1682,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer podcast episode id, for example `871770701`.",
-		"placeholder": "e.g. 526673645",
+		"placeholder": "e.g. 871770701",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1806,7 +1806,7 @@ export const deezer: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Deezer account id, for example `753546365`.",
-		"placeholder": "e.g. 5",
+		"placeholder": "e.g. 753546365",
 		"required": true,
 		"displayOptions": {
 			"show": {

@@ -26,19 +26,19 @@ export const productHunt: INodeProperties[] = [
 				"name": "Product",
 				"value": "product_hunt.product.get",
 				"action": "Get Product Hunt product",
-				"description": "Get one Product Hunt product by slug: website, rating, reviews, followers and latest launch."
+				"description": "Get a Product Hunt product by slug."
 			},
 			{
 				"name": "Reviews",
 				"value": "product_hunt.product.reviews.list",
 				"action": "List Product Hunt product reviews",
-				"description": "List Product Hunt product reviews with ratings, pros, cons and the reviewer."
+				"description": "List reviews for a Product Hunt product."
 			},
 			{
 				"name": "Post",
 				"value": "product_hunt.post.get",
 				"action": "Get Product Hunt post",
-				"description": "Get one Product Hunt post by slug: votes, ranks, comments, pricing, topics and the linked product."
+				"description": "Get a Product Hunt post by slug."
 			},
 			{
 				"name": "Comments",
@@ -50,7 +50,7 @@ export const productHunt: INodeProperties[] = [
 				"name": "User",
 				"value": "product_hunt.user.get",
 				"action": "Get Product Hunt user",
-				"description": "Get one Product Hunt user: bio, social links, counts and the first 20 posts in each list."
+				"description": "Get a Product Hunt user profile by username."
 			},
 			{
 				"name": "User Posts",
@@ -367,7 +367,7 @@ export const productHunt: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Product Hunt username, e.g. `rrhoover`.",
-		"placeholder": "e.g. rrhoover",
+		"placeholder": "e.g. rajiv_ayyangar",
 		"required": true,
 		"displayOptions": {
 			"show": {

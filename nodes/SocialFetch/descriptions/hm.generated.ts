@@ -20,7 +20,7 @@ export const hm: INodeProperties[] = [
 				"name": "Search",
 				"value": "hm.search.list",
 				"action": "Search H&M products",
-				"description": "Search H&M products in a country, with prices, sale prices, colours, sizes, filters and cursor paging."
+				"description": "Search H&M products in a country."
 			},
 			{
 				"name": "Search Suggestions",
@@ -32,13 +32,13 @@ export const hm: INodeProperties[] = [
 				"name": "Product",
 				"value": "hm.product.get",
 				"action": "Get H&M product",
-				"description": "Get an H&M product with its prices, sizes and online stock, every colour, images, materials, care and rating."
+				"description": "Get an H&M product by id."
 			},
 			{
 				"name": "Product Reviews",
 				"value": "hm.product.reviews.list",
 				"action": "List H&M product reviews",
-				"description": "List an H&M product's reviews with ratings, fit, the colour and size bought, and the rating summary."
+				"description": "List reviews for an H&M product."
 			},
 			{
 				"name": "Product Suppliers",
@@ -50,7 +50,7 @@ export const hm: INodeProperties[] = [
 				"name": "Categories",
 				"value": "hm.categories.list",
 				"action": "List H&M categories",
-				"description": "List every category in an H&M country's menu, with its parent, path and page URL."
+				"description": "List categories in an H&M country's menu."
 			},
 			{
 				"name": "Countries",
@@ -62,7 +62,7 @@ export const hm: INodeProperties[] = [
 				"name": "Stores",
 				"value": "hm.stores.list",
 				"action": "List H&M stores",
-				"description": "List H&M stores in a country with addresses, coordinates, opening hours and departments."
+				"description": "List H&M stores in a country."
 			}
 		]
 	},
@@ -393,7 +393,7 @@ export const hm: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The 10-digit article id from the product page URL, e.g. `1337544001`. A product page URL is accepted too.",
-		"placeholder": "e.g. 1337544001",
+		"placeholder": "e.g. 0970818001",
 		"required": true,
 		"displayOptions": {
 			"show": {

@@ -20,7 +20,7 @@ export const cosmos: INodeProperties[] = [
 				"name": "Profile",
 				"value": "cosmos.profile.get",
 				"action": "Get Cosmos profile",
-				"description": "Get a Cosmos profile by handle, with its bio, links and counts."
+				"description": "Get a Cosmos profile by handle."
 			},
 			{
 				"name": "Profile Posts",
@@ -38,13 +38,13 @@ export const cosmos: INodeProperties[] = [
 				"name": "Post",
 				"value": "cosmos.post.get",
 				"action": "Get Cosmos post",
-				"description": "Get a Cosmos post by URL with its media, caption, source and saver."
+				"description": "Get a Cosmos post by URL."
 			},
 			{
 				"name": "Collection",
 				"value": "cosmos.collection.get",
 				"action": "Get Cosmos collection",
-				"description": "Get a Cosmos collection by URL with its owner, size and followers."
+				"description": "Get a Cosmos collection by URL."
 			},
 			{
 				"name": "Collection Posts",

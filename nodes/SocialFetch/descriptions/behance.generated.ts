@@ -20,13 +20,13 @@ export const behance: INodeProperties[] = [
 				"name": "Profile",
 				"value": "behance.profile.get",
 				"action": "Get Behance profile",
-				"description": "Get a Behance person or team profile with its stats, links, availability, tools, teams, members and projects."
+				"description": "Get a Behance person or team profile by username."
 			},
 			{
 				"name": "Projects",
 				"value": "behance.profile.projects.list",
 				"action": "List Behance profile projects",
-				"description": "List a profile's most recent Behance projects, with summaries, cover images and publish dates."
+				"description": "List a Behance profile's most recent projects."
 			},
 			{
 				"name": "Project",
@@ -44,7 +44,7 @@ export const behance: INodeProperties[] = [
 				"name": "Freelance Brief",
 				"value": "behance.freelance_brief.get",
 				"action": "Get Behance freelance brief",
-				"description": "Get a Behance freelance brief with its budget, categories, description, company and AI-assistance disclosure."
+				"description": "Get a Behance freelance brief by id."
 			},
 			{
 				"name": "Recent Projects",

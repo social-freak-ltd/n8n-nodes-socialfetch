@@ -20,7 +20,7 @@ export const bing: INodeProperties[] = [
 				"name": "Web Search",
 				"value": "bing.search.list",
 				"action": "Search Bing",
-				"description": "Search Bing's web results by keyword, market and time, with ads, the summary Bing shows and related searches apart, and cursor paging."
+				"description": "Search Bing web results by keyword, market and time."
 			},
 			{
 				"name": "Rank Check",
@@ -32,7 +32,7 @@ export const bing: INodeProperties[] = [
 				"name": "Video Search",
 				"value": "bing.videos.list",
 				"action": "Search Bing Videos",
-				"description": "Search Bing Videos by keyword, market and time, with duration, views, publication date, publisher, channel and thumbnails."
+				"description": "Search Bing Videos by keyword, market and time."
 			},
 			{
 				"name": "Search Suggestions",
@@ -47,7 +47,7 @@ export const bing: INodeProperties[] = [
 		"name": "query",
 		"type": "string",
 		"default": "",
-		"description": "What to search for, e.g. `marathon training plan`. Bing often answers a search with operators such as `site:` only in a reduced layout that ignores them; such a search fails with `query_unreadable` and is not charged.",
+		"description": "What to search for, e.g. `marathon training plan`. Operators such as `site:` aren't reliably supported on Bing (an unbilled 503); use `/v1/web/search` for them.",
 		"placeholder": "e.g. best hiking boots",
 		"required": true,
 		"displayOptions": {

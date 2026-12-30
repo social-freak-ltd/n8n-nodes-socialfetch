@@ -42,7 +42,7 @@ export const snapchat: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Snapchat username to look up, with or without a leading @.",
-		"placeholder": "e.g. kingbach",
+		"placeholder": "e.g. jack.scalise",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -61,7 +61,7 @@ export const snapchat: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the Snapchat Spotlight video.",
-		"placeholder": "e.g. https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYdWhydHdsZWhwAaB_Ig5YAaB_FRlfAAAAAQ",
+		"placeholder": "e.g. https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYb3djZ3FqY2VhAZXDhShdAZXDhPWfAAAAAQ",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -80,7 +80,7 @@ export const snapchat: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the Snapchat Spotlight video.",
-		"placeholder": "e.g. https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYdWhydHdsZWhwAaB_Ig5YAaB_FRlfAAAAAQ",
+		"placeholder": "e.g. https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYb3djZ3FqY2VhAZXDhShdAZXDhPWfAAAAAQ",
 		"required": true,
 		"displayOptions": {
 			"show": {

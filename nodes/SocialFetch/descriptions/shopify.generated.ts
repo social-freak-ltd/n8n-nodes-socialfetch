@@ -32,7 +32,7 @@ export const shopify: INodeProperties[] = [
 				"name": "Locations",
 				"value": "shopify.store.locations.list",
 				"action": "List Shopify store locations",
-				"description": "List a Shopify store's physical locations with address, coordinates and phone."
+				"description": "List a Shopify store's physical locations."
 			},
 			{
 				"name": "Menu",
@@ -56,13 +56,13 @@ export const shopify: INodeProperties[] = [
 				"name": "Products",
 				"value": "shopify.products.list",
 				"action": "List Shopify store products",
-				"description": "List a Shopify store's products with the store's own query syntax, sorting and cursor paging."
+				"description": "List a Shopify store's products."
 			},
 			{
 				"name": "Product",
 				"value": "shopify.product.get",
 				"action": "Get Shopify product",
-				"description": "Get one Shopify product with its variants, images, collections, SEO, and stock detail where the store exposes it."
+				"description": "Get a Shopify product by handle."
 			},
 			{
 				"name": "Recommendations",
@@ -74,7 +74,7 @@ export const shopify: INodeProperties[] = [
 				"name": "Collections",
 				"value": "shopify.collections.list",
 				"action": "List Shopify store collections",
-				"description": "List a Shopify store's collections with descriptions, images and SEO."
+				"description": "List a Shopify store's collections."
 			},
 			{
 				"name": "Collection",
@@ -86,7 +86,7 @@ export const shopify: INodeProperties[] = [
 				"name": "Collection Products",
 				"value": "shopify.collection.products.list",
 				"action": "List Shopify collection products",
-				"description": "List the products in a Shopify collection with filters, sorting and cursor paging."
+				"description": "List products in a Shopify collection."
 			},
 			{
 				"name": "Search",
@@ -104,7 +104,7 @@ export const shopify: INodeProperties[] = [
 				"name": "Pages",
 				"value": "shopify.pages.list",
 				"action": "List Shopify store pages",
-				"description": "List a Shopify store's pages with body HTML, summary, SEO and timestamps."
+				"description": "List a Shopify store's pages."
 			},
 			{
 				"name": "Page",
@@ -116,13 +116,13 @@ export const shopify: INodeProperties[] = [
 				"name": "Blogs",
 				"value": "shopify.blogs.list",
 				"action": "List Shopify store blogs",
-				"description": "List a Shopify store's blogs with their SEO, authors and recent articles."
+				"description": "List a Shopify store's blogs."
 			},
 			{
 				"name": "Articles",
 				"value": "shopify.articles.list",
 				"action": "List Shopify blog articles",
-				"description": "List the articles in one Shopify blog with full content, author and paging."
+				"description": "List articles in a Shopify blog."
 			},
 			{
 				"name": "Article",
@@ -1485,7 +1485,7 @@ export const shopify: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The page handle, as it appears in its URL.",
-		"placeholder": "e.g. careers",
+		"placeholder": "e.g. contact",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1685,7 +1685,7 @@ export const shopify: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The article handle, as it appears in its URL.",
-		"placeholder": "e.g. allbirds-uber-eats-press-release",
+		"placeholder": "e.g. setting-up-your-pedalboard",
 		"required": true,
 		"displayOptions": {
 			"show": {

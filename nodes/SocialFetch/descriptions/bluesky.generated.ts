@@ -33,6 +33,12 @@ export const bluesky: INodeProperties[] = [
 				"value": "bluesky.post.get",
 				"action": "Get Bluesky post",
 				"description": "Get a single Bluesky post by URL."
+			},
+			{
+				"name": "Search Posts",
+				"value": "bluesky.search.posts.list",
+				"action": "Search Bluesky posts",
+				"description": "Search Bluesky posts by text, with filters for language, author, date, link and tag."
 			}
 		]
 	},
@@ -143,5 +149,141 @@ export const bluesky: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Query",
+		"name": "query",
+		"type": "string",
+		"default": "",
+		"description": "Search text, matched against the post text, image alt text and the title and description of a link card. Operators: `\"exact phrase\"`, `-word` (leave out posts with it), `word*` (prefix), `OR` or `|` between words or phrases (`a OR b c` is `a`, or both `b` and `c`), `from:handle`, `lang:xx`, `domain:site.com`, `#tag` and `@handle`. A space between words means all of them. Operators inside an `OR` don’t combine reliably: use the `tag`, `lang`, `author`, `mentions` and `domain` parameters for those. A lone `*`, or text with only operators such as `from:bsky.app`, searches without a word and pages as usual. `until:` isn’t accepted in the text: use the `until` parameter.",
+		"placeholder": "e.g. bitcoin",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"bluesky"
+				],
+				"operation": [
+					"bluesky.search.posts.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"bluesky"
+				],
+				"operation": [
+					"bluesky.search.posts.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"bluesky"
+				],
+				"operation": [
+					"bluesky.search.posts.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Sort",
+				"name": "sort",
+				"type": "options",
+				"options": [
+					{
+						"name": "Latest",
+						"value": "latest"
+					},
+					{
+						"name": "Top",
+						"value": "top"
+					}
+				],
+				"default": "latest",
+				"description": "`latest` (default) lists posts in the order Bluesky indexed them, newest first, and pages with `cursor`. `top` ranks by Bluesky's own relevance and returns one page only: `page.hasMore` is always false. `top` needs a word in `query` or one of `tag`, `domain`, `url`, `author` or `mentions`."
+			},
+			{
+				"displayName": "Since",
+				"name": "since",
+				"type": "string",
+				"default": "",
+				"description": "Only posts at or after this time: an ISO 8601 date (`2026-12-01`, midnight UTC) or datetime (`2026-12-01T09:30:00Z`). Must be before `until`."
+			},
+			{
+				"displayName": "Until",
+				"name": "until",
+				"type": "string",
+				"default": "",
+				"description": "Only posts before this time: an ISO 8601 date (`2026-12-01`, midnight UTC, so that day is left out) or datetime. Pages after the first move this bound back by themselves."
+			},
+			{
+				"displayName": "Lang",
+				"name": "lang",
+				"type": "string",
+				"default": "",
+				"description": "Only posts written in this language, as a two-letter code such as `en`, `ja` or `pt`. Bluesky matches the primary language the post declares, so a region (`pt-BR`) is read as `pt`."
+			},
+			{
+				"displayName": "Author",
+				"name": "author",
+				"type": "string",
+				"default": "",
+				"description": "Only posts by this account, as a handle (`bsky.app`, read in lower case) or a DID."
+			},
+			{
+				"displayName": "Mentions",
+				"name": "mentions",
+				"type": "string",
+				"default": "",
+				"description": "Only posts that mention this account, as a handle or a DID."
+			},
+			{
+				"displayName": "Domain",
+				"name": "domain",
+				"type": "string",
+				"default": "",
+				"description": "Only posts that link to this domain, such as `nytimes.com`. A leading `www.` is dropped: the domain matches its subdomains too."
+			},
+			{
+				"displayName": "URL",
+				"name": "url",
+				"type": "string",
+				"default": "",
+				"description": "Only posts that link to this exact URL.",
+				"placeholder": "e.g. https://bsky.app/profile/espn.com/post/3lqdfq7fkvm2g"
+			},
+			{
+				"displayName": "Tag",
+				"name": "tag",
+				"type": "string",
+				"default": "",
+				"description": "Only posts with this hashtag, with or without the leading `#`. A tag can have spaces (`new york`). Up to 5 tags, comma-separated, match posts with any of them (`bitcoin,btc`)."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 100,
+				"description": "Posts to return, 1-100. Default: 100. A smaller page is still one billed page, and `cursor` continues with the posts after the last one returned, so no post is skipped at any size."
+			}
+		]
 	}
 ];

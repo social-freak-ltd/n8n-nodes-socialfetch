@@ -26,7 +26,7 @@ export const polymarket: INodeProperties[] = [
 				"name": "Event",
 				"value": "polymarket.event.get",
 				"action": "Get Polymarket event",
-				"description": "Get a Polymarket event with all its markets, prices and resolution rules."
+				"description": "Get a Polymarket event and its markets."
 			},
 			{
 				"name": "Insights",
@@ -3138,7 +3138,7 @@ export const polymarket: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text. The index is English: other scripts return nothing.",
-		"placeholder": "e.g. election",
+		"placeholder": "e.g. bitcoin",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -3634,7 +3634,7 @@ export const polymarket: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "A username or part of one.",
-		"placeholder": "e.g. election",
+		"placeholder": "e.g. theo4",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -3679,7 +3679,7 @@ export const polymarket: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Wallet address: 0x followed by 40 hex digits.",
-		"placeholder": "e.g. 0x93abbc022ce98d6f45d4444b594791cc4b7a9723",
+		"placeholder": "e.g. 0x56687bf447db6ffa42ffe2204a05edaa20f55839",
 		"required": true,
 		"displayOptions": {
 			"show": {

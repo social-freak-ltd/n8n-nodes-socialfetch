@@ -230,6 +230,27 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"itemsPath": "data.suggestions",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tiktok/search/suggestions/get"
 	},
+	"tiktok.search.live.list": {
+		"method": "GET",
+		"path": "/v1/tiktok/search/live",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			},
+			{
+				"name": "region"
+			},
+			{
+				"name": "maxViewers"
+			},
+			{
+				"name": "maxLikes"
+			}
+		],
+		"itemsPath": "data.rooms",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/tiktok/search/live/get"
+	},
 	"tiktok.video.get": {
 		"method": "GET",
 		"path": "/v1/tiktok/videos",
@@ -513,6 +534,24 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "sortBy"
+			},
+			{
+				"name": "format"
+			},
+			{
+				"name": "status"
+			},
+			{
+				"name": "ageRanges"
+			},
+			{
+				"name": "reach"
+			},
+			{
+				"name": "gender"
+			},
+			{
+				"name": "keywordOnly"
 			}
 		],
 		"pagination": "cursor",
@@ -1947,6 +1986,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "includeBusinessHours"
+			},
+			{
+				"name": "includeLocation"
 			}
 		],
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/profiles/get"
@@ -1999,6 +2041,9 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "hostMedia"
+			},
+			{
+				"name": "includeDates"
 			}
 		],
 		"pagination": "cursor",
@@ -2017,6 +2062,48 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pagination": "cursor",
 		"itemsPath": "data.events",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/profiles/events/get"
+	},
+	"facebook.profile.reviews.list": {
+		"method": "GET",
+		"path": "/v1/facebook/profiles/reviews",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "url"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.reviews",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/profiles/reviews/get"
+	},
+	"facebook.profile.albums.list": {
+		"method": "GET",
+		"path": "/v1/facebook/profiles/albums",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "url"
+			},
+			{
+				"name": "includeLatestPhotoAt"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.albums",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/profiles/albums/get"
+	},
+	"facebook.album.photos.list": {
+		"method": "GET",
+		"path": "/v1/facebook/albums/photos",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "url"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.photos",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/albums/photos/get"
 	},
 	"facebook.post.get": {
 		"method": "GET",
@@ -2095,6 +2182,40 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pagination": "cursor",
 		"itemsPath": "data.videos",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/videos/search/get"
+	},
+	"facebook.people.search.list": {
+		"method": "GET",
+		"path": "/v1/facebook/people/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			},
+			{
+				"name": "location"
+			},
+			{
+				"name": "cityId"
+			},
+			{
+				"name": "employerId"
+			},
+			{
+				"name": "schoolId"
+			},
+			{
+				"name": "strictName"
+			},
+			{
+				"name": "enrich"
+			},
+			{
+				"name": "hostMedia"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.people",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/facebook/people/search/get"
 	},
 	"facebook.group.get": {
 		"method": "GET",
@@ -2936,6 +3057,543 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"itemsPath": "data.locations",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/locations/search/get"
 	},
+	"linkedin.data.profile.get.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/profiles",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "handle"
+			},
+			{
+				"name": "id"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/profiles/get"
+	},
+	"linkedin.data.people.search.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/people/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "limit"
+			},
+			{
+				"name": "firstName"
+			},
+			{
+				"name": "lastName"
+			},
+			{
+				"name": "headline"
+			},
+			{
+				"name": "summary"
+			},
+			{
+				"name": "geoCity"
+			},
+			{
+				"name": "title"
+			},
+			{
+				"name": "geoCountryCode"
+			},
+			{
+				"name": "isCreator"
+			},
+			{
+				"name": "isPremium"
+			},
+			{
+				"name": "primaryLanguage"
+			},
+			{
+				"name": "skills"
+			},
+			{
+				"name": "skillsMatch"
+			},
+			{
+				"name": "organizationSlugs"
+			},
+			{
+				"name": "currentOnly"
+			},
+			{
+				"name": "institutionIds"
+			},
+			{
+				"name": "certifications"
+			},
+			{
+				"name": "certificationAuthority"
+			},
+			{
+				"name": "lastChangeWithinDays"
+			},
+			{
+				"name": "lastChangeType"
+			},
+			{
+				"name": "tenureMinYears"
+			},
+			{
+				"name": "tenureMaxYears"
+			},
+			{
+				"name": "companyCountMin"
+			},
+			{
+				"name": "companyCountMax"
+			},
+			{
+				"name": "currentCompanyCountMin"
+			},
+			{
+				"name": "isBoomerang"
+			},
+			{
+				"name": "educationLevel"
+			},
+			{
+				"name": "degree"
+			},
+			{
+				"name": "fieldOfStudy"
+			},
+			{
+				"name": "skillCountMin"
+			},
+			{
+				"name": "skillCountMax"
+			},
+			{
+				"name": "speaksLanguage"
+			},
+			{
+				"name": "followerCountMin"
+			},
+			{
+				"name": "companySizeMin"
+			},
+			{
+				"name": "companySizeMax"
+			},
+			{
+				"name": "industry"
+			},
+			{
+				"name": "experienceMinYears"
+			},
+			{
+				"name": "function"
+			},
+			{
+				"name": "functionMinYears"
+			},
+			{
+				"name": "description"
+			},
+			{
+				"name": "excludeTitles"
+			},
+			{
+				"name": "excludeOrganizationSlugs"
+			},
+			{
+				"name": "excludeIndustries"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.people",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/people/search/get"
+	},
+	"linkedin.data.jobChanges.search.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/job-changes/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "page"
+			},
+			{
+				"name": "limit"
+			},
+			{
+				"name": "eventType"
+			},
+			{
+				"name": "organizationIds"
+			},
+			{
+				"name": "geoCity"
+			},
+			{
+				"name": "geoCountryCode"
+			},
+			{
+				"name": "title"
+			},
+			{
+				"name": "daysAgo"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.changes",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/job-changes/search/get"
+	},
+	"linkedin.data.company.get.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "slug"
+			},
+			{
+				"name": "id"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/get"
+	},
+	"linkedin.data.companies.search.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "limit"
+			},
+			{
+				"name": "name"
+			},
+			{
+				"name": "website"
+			},
+			{
+				"name": "staffCountMin"
+			},
+			{
+				"name": "staffCountMax"
+			},
+			{
+				"name": "followerCountMin"
+			},
+			{
+				"name": "followerCountMax"
+			},
+			{
+				"name": "industries"
+			},
+			{
+				"name": "industriesV2"
+			},
+			{
+				"name": "hqCity"
+			},
+			{
+				"name": "hqCountryCode"
+			},
+			{
+				"name": "founded"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.companies",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/search/get"
+	},
+	"linkedin.data.company.employees.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies/employees",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "limit"
+			},
+			{
+				"name": "slug"
+			},
+			{
+				"name": "companyId"
+			},
+			{
+				"name": "currentOnly"
+			},
+			{
+				"name": "title"
+			},
+			{
+				"name": "geoCountryCode"
+			},
+			{
+				"name": "geoCity"
+			},
+			{
+				"name": "startYear"
+			},
+			{
+				"name": "startMonth"
+			},
+			{
+				"name": "sort"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.people",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/employees/get"
+	},
+	"linkedin.data.institution.get.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/institutions",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "normalizedName"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/institutions/get"
+	},
+	"linkedin.data.institutions.search.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/institutions/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "page"
+			},
+			{
+				"name": "limit"
+			},
+			{
+				"name": "name"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.institutions",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/institutions/search/get"
+	},
+	"linkedin.data.institution.alumni.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/institutions/alumni",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "page"
+			},
+			{
+				"name": "limit"
+			},
+			{
+				"name": "institutionId"
+			},
+			{
+				"name": "normalizedName"
+			},
+			{
+				"name": "currentOnly"
+			},
+			{
+				"name": "degree"
+			},
+			{
+				"name": "fieldOfStudy"
+			},
+			{
+				"name": "geoCity"
+			},
+			{
+				"name": "geoCountryCode"
+			},
+			{
+				"name": "startYearMin"
+			},
+			{
+				"name": "startYearMax"
+			},
+			{
+				"name": "endYearMin"
+			},
+			{
+				"name": "endYearMax"
+			},
+			{
+				"name": "sort"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.alumni",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/institutions/alumni/get"
+	},
+	"linkedin.data.skill.get.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/skills/{id}",
+		"pathParams": [
+			"id"
+		],
+		"query": [],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/skills/id/get"
+	},
+	"linkedin.data.skills.search.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/skills/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "page"
+			},
+			{
+				"name": "limit"
+			},
+			{
+				"name": "name"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.skills",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/skills/search/get"
+	},
+	"linkedin.data.company.workforce.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies/workforce",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "id"
+			},
+			{
+				"name": "slug"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/workforce/get"
+	},
+	"linkedin.data.company.headcount.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies/headcount",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "id"
+			},
+			{
+				"name": "slug"
+			},
+			{
+				"name": "by"
+			},
+			{
+				"name": "keys"
+			},
+			{
+				"name": "from"
+			},
+			{
+				"name": "to"
+			}
+		],
+		"itemsPath": "data.headcount.groups",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/headcount/get"
+	},
+	"linkedin.data.company.talentFlows.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/companies/talent-flows",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "id"
+			},
+			{
+				"name": "slug"
+			},
+			{
+				"name": "direction"
+			},
+			{
+				"name": "fromYear"
+			},
+			{
+				"name": "toYear"
+			},
+			{
+				"name": "department"
+			},
+			{
+				"name": "seniority"
+			},
+			{
+				"name": "limit"
+			}
+		],
+		"itemsPath": "data.talentFlows.companies",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/companies/talent-flows/get"
+	},
+	"linkedin.data.workforce.indexes.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/workforce/indexes",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "country"
+			},
+			{
+				"name": "industry"
+			},
+			{
+				"name": "list"
+			},
+			{
+				"name": "by"
+			},
+			{
+				"name": "keys"
+			},
+			{
+				"name": "from"
+			},
+			{
+				"name": "to"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/workforce/indexes/get"
+	},
+	"linkedin.data.workforce.rankings.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/workforce/rankings",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "board"
+			},
+			{
+				"name": "country"
+			},
+			{
+				"name": "limit"
+			}
+		],
+		"itemsPath": "data.ranking.companies",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/workforce/rankings/get"
+	},
+	"linkedin.data.workforce.companies.v2": {
+		"method": "GET",
+		"path": "/v2/linkedin/data/workforce/companies",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "minStaff"
+			},
+			{
+				"name": "page"
+			},
+			{
+				"name": "limit"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.companies",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v2/linkedin/data-api/workforce/companies/get"
+	},
 	"linkedin.company.get": {
 		"method": "GET",
 		"path": "/v1/linkedin/companies",
@@ -3163,6 +3821,15 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		],
 		"itemsPath": "data.jobs"
 	},
+	"reddit.profile.get": {
+		"method": "GET",
+		"path": "/v1/reddit/profiles/{handle}",
+		"pathParams": [
+			"handle"
+		],
+		"query": [],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/reddit/profiles/handle/get"
+	},
 	"reddit.subreddit.get": {
 		"method": "GET",
 		"path": "/v1/reddit/subreddits",
@@ -3263,6 +3930,19 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pagination": "cursor",
 		"itemsPath": "data.posts",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/reddit/subreddits/search/get"
+	},
+	"reddit.search.subreddits.list": {
+		"method": "GET",
+		"path": "/v1/reddit/search/subreddits",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.subreddits",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/reddit/search/subreddits/get"
 	},
 	"reddit.search.list": {
 		"method": "GET",
@@ -3406,6 +4086,58 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		],
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/bluesky/posts/get"
 	},
+	"bluesky.search.posts.list": {
+		"method": "GET",
+		"path": "/v1/bluesky/search/posts",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			},
+			{
+				"name": "sort"
+			},
+			{
+				"name": "since"
+			},
+			{
+				"name": "until"
+			},
+			{
+				"name": "lang"
+			},
+			{
+				"name": "author"
+			},
+			{
+				"name": "mentions"
+			},
+			{
+				"name": "domain"
+			},
+			{
+				"name": "url"
+			},
+			{
+				"name": "tag"
+			},
+			{
+				"name": "limit"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.posts",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/bluesky/search/posts/get"
+	},
+	"pinterest.profile.get": {
+		"method": "GET",
+		"path": "/v1/pinterest/profiles/{handle}",
+		"pathParams": [
+			"handle"
+		],
+		"query": [],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/pinterest/profiles/handle/get"
+	},
 	"pinterest.profile.boards.list": {
 		"method": "GET",
 		"path": "/v1/pinterest/profiles/{handle}/boards",
@@ -3420,6 +4152,21 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		"pagination": "cursor",
 		"itemsPath": "data.boards",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/pinterest/profiles/handle/boards/get"
+	},
+	"pinterest.profile.pins.list": {
+		"method": "GET",
+		"path": "/v1/pinterest/profiles/{handle}/pins",
+		"pathParams": [
+			"handle"
+		],
+		"query": [
+			{
+				"name": "feed"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.pins",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/pinterest/profiles/handle/pins/get"
 	},
 	"pinterest.board.pins.list": {
 		"method": "GET",
@@ -3723,6 +4470,12 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "dateRange"
+			},
+			{
+				"name": "createdAfter"
+			},
+			{
+				"name": "createdBefore"
 			},
 			{
 				"name": "page"
@@ -16733,6 +17486,63 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 		],
 		"itemsPath": "data.queries",
 		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/bing/search/suggest/get"
+	},
+	"google_maps.businesses.search": {
+		"method": "GET",
+		"path": "/v1/google-maps/search",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			},
+			{
+				"name": "location"
+			},
+			{
+				"name": "country"
+			},
+			{
+				"name": "language"
+			}
+		],
+		"pagination": "cursor",
+		"itemsPath": "data.businesses",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/google-maps/search/get"
+	},
+	"google_maps.business.get": {
+		"method": "GET",
+		"path": "/v1/google-maps/business",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "business"
+			},
+			{
+				"name": "country"
+			},
+			{
+				"name": "language"
+			}
+		],
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/google-maps/business/get"
+	},
+	"google_maps.suggest.list": {
+		"method": "GET",
+		"path": "/v1/google-maps/suggest",
+		"pathParams": [],
+		"query": [
+			{
+				"name": "query"
+			},
+			{
+				"name": "country"
+			},
+			{
+				"name": "language"
+			}
+		],
+		"itemsPath": "data.suggestions",
+		"docsUrl": "https://www.socialfetch.dev/docs/api/v1/google-maps/suggest/get"
 	},
 	"apple_app_store.app.get": {
 		"method": "GET",

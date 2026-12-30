@@ -26,7 +26,7 @@ export const lemmy: INodeProperties[] = [
 				"name": "Federated Instances",
 				"value": "lemmy.instances.list",
 				"action": "List Lemmy federated instances",
-				"description": "List Lemmy federated instances with software, version and delivery status."
+				"description": "List federated Lemmy instances."
 			},
 			{
 				"name": "Communities",
@@ -38,7 +38,7 @@ export const lemmy: INodeProperties[] = [
 				"name": "Community",
 				"value": "lemmy.community.get",
 				"action": "Get Lemmy community",
-				"description": "Get one Lemmy community with its counts, active users and moderators."
+				"description": "Get a Lemmy community."
 			},
 			{
 				"name": "Posts",
@@ -50,7 +50,7 @@ export const lemmy: INodeProperties[] = [
 				"name": "Post",
 				"value": "lemmy.post.get",
 				"action": "Get Lemmy post",
-				"description": "Get one Lemmy post with its community, cross-posts and moderators."
+				"description": "Get a Lemmy post."
 			},
 			{
 				"name": "Post Comments",
@@ -68,13 +68,13 @@ export const lemmy: INodeProperties[] = [
 				"name": "Comment",
 				"value": "lemmy.comment.get",
 				"action": "Get Lemmy comment",
-				"description": "Get one Lemmy comment with its post, community, creator and moderation flags."
+				"description": "Get a Lemmy comment."
 			},
 			{
 				"name": "User",
 				"value": "lemmy.user.get",
 				"action": "Get Lemmy user",
-				"description": "Get one Lemmy user with counts, moderator roles and latest activity."
+				"description": "Get a Lemmy user profile."
 			},
 			{
 				"name": "User Posts",

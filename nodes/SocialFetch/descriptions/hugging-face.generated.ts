@@ -26,7 +26,7 @@ export const huggingFace: INodeProperties[] = [
 				"name": "Get Model",
 				"value": "hugging_face.models.get",
 				"action": "Get Hugging Face model",
-				"description": "Get a Hugging Face model with its downloads, tags, card, weights, base models and evaluation results.\n\nPass the full repository id as `owner/name`, for example `openai-community/gpt2`. A bare id such as `gpt2` is not accepted."
+				"description": "Get a Hugging Face model by repository id.\n\nPass the full repository id as `owner/name`, for example `openai-community/gpt2`. A bare id such as `gpt2` is not accepted."
 			},
 			{
 				"name": "Search Datasets",
@@ -38,7 +38,7 @@ export const huggingFace: INodeProperties[] = [
 				"name": "Get Dataset",
 				"value": "hugging_face.datasets.get",
 				"action": "Get Hugging Face dataset",
-				"description": "Get a Hugging Face dataset with its downloads, tags, description and card."
+				"description": "Get a Hugging Face dataset by repository id."
 			},
 			{
 				"name": "Search Spaces",
@@ -50,7 +50,7 @@ export const huggingFace: INodeProperties[] = [
 				"name": "Get Space",
 				"value": "hugging_face.spaces.get",
 				"action": "Get Hugging Face Space",
-				"description": "Get a Hugging Face Space with its run state, hardware, SDK and linked models and datasets."
+				"description": "Get a Hugging Face Space by repository id."
 			},
 			{
 				"name": "README",
@@ -92,7 +92,7 @@ export const huggingFace: INodeProperties[] = [
 				"name": "Account",
 				"value": "hugging_face.accounts.get",
 				"action": "Get Hugging Face account",
-				"description": "Get a Hugging Face user or organization with its counts, organizations and profile text."
+				"description": "Get a Hugging Face user or organization."
 			},
 			{
 				"name": "Repositories",
@@ -158,7 +158,7 @@ export const huggingFace: INodeProperties[] = [
 				"name": "Paper",
 				"value": "hugging_face.papers.get",
 				"action": "Get Hugging Face paper",
-				"description": "Get a Hugging Face paper with its authors, abstract and upvotes."
+				"description": "Get a Hugging Face paper by arXiv id."
 			},
 			{
 				"name": "Linked Repositories",
@@ -3760,7 +3760,7 @@ export const huggingFace: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text.",
-		"placeholder": "e.g. bert",
+		"placeholder": "e.g. llama",
 		"required": true,
 		"displayOptions": {
 			"show": {

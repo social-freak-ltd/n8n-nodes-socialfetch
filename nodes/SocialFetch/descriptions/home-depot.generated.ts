@@ -20,7 +20,7 @@ export const homeDepot: INodeProperties[] = [
 				"name": "Product Reviews",
 				"value": "home_depot.product.reviews.list",
 				"action": "List Home Depot product reviews",
-				"description": "List reviews of a Home Depot product with star and aspect ratings, reviewer details, photos and review statistics."
+				"description": "List reviews for a Home Depot product."
 			},
 			{
 				"name": "Product Questions",
@@ -32,19 +32,19 @@ export const homeDepot: INodeProperties[] = [
 				"name": "Product",
 				"value": "home_depot.product.get",
 				"action": "Get Home Depot product",
-				"description": "Get Home Depot product with its price, discount, rating, images, description, highlights, specifications, badges and categories."
+				"description": "Get a Home Depot product by id or URL."
 			},
 			{
 				"name": "Search Products",
 				"value": "home_depot.search.list",
 				"action": "Search Home Depot products",
-				"description": "Search Home Depot products by keyword, with prices, discounts, ratings, badges and how each is sold."
+				"description": "Search Home Depot products by keyword."
 			},
 			{
 				"name": "Stores",
 				"value": "home_depot.stores.list",
 				"action": "List Home Depot stores near ZIP code",
-				"description": "List Home Depot stores near a US ZIP code, with addresses, coordinates, distance, phone numbers, opening hours and services."
+				"description": "List Home Depot stores near a US ZIP code."
 			}
 		]
 	},

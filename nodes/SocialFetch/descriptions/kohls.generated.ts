@@ -20,7 +20,7 @@ export const kohls: INodeProperties[] = [
 				"name": "Product Reviews",
 				"value": "kohls.product.reviews.list",
 				"action": "List Kohl's product reviews",
-				"description": "List reviews of a Kohl's product with star ratings, fit and quality ratings, reviewer details, photos and review statistics."
+				"description": "List reviews for a Kohl's product."
 			},
 			{
 				"name": "Product Questions",
@@ -32,7 +32,7 @@ export const kohls: INodeProperties[] = [
 				"name": "Search",
 				"value": "kohls.search.list",
 				"action": "Search Kohl's products",
-				"description": "Search Kohl's products by keyword with prices, ratings, colours and filters."
+				"description": "Search Kohl's products by keyword."
 			}
 		]
 	},

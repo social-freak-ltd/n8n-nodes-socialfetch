@@ -20,13 +20,13 @@ export const xing: INodeProperties[] = [
 				"name": "Job Search",
 				"value": "xing.jobs.search",
 				"action": "Search XING jobs",
-				"description": "Search XING job listings by keyword and location, with employment type, career level and remote filters, 20 jobs a page with a cursor."
+				"description": "Search XING job listings by keyword and location."
 			},
 			{
 				"name": "Job",
 				"value": "xing.job.get",
 				"action": "Get XING job",
-				"description": "Get one XING job listing by its slug: title, company, locations, salary, apply link and the full description with its sections."
+				"description": "Get a XING job listing by slug."
 			}
 		]
 	},

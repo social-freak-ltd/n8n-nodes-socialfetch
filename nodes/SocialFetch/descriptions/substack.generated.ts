@@ -920,7 +920,7 @@ export const substack: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Text to search profiles for.",
-		"placeholder": "e.g. climate",
+		"placeholder": "e.g. 李",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1018,7 +1018,7 @@ export const substack: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Text to search publications for.",
-		"placeholder": "e.g. climate",
+		"placeholder": "e.g. newsletter",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1080,7 +1080,7 @@ export const substack: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Text to search podcast shows for.",
-		"placeholder": "e.g. climate",
+		"placeholder": "e.g. history",
 		"required": true,
 		"displayOptions": {
 			"show": {

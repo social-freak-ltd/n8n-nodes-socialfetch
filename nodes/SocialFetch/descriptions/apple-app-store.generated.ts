@@ -20,7 +20,7 @@ export const appleAppStore: INodeProperties[] = [
 				"name": "App",
 				"value": "apple_app_store.app.get",
 				"action": "Get Apple App Store app",
-				"description": "Get an Apple App Store app: price, ratings, version, genres, screenshots and more, by app id or bundle id."
+				"description": "Get an Apple App Store app by app id or bundle id."
 			},
 			{
 				"name": "App Details",
@@ -270,7 +270,7 @@ export const appleAppStore: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Numeric App Store app id, e.g. `284882215`. An id with the `id` prefix used in App Store links (`id284882215`) is also accepted.",
-		"placeholder": "e.g. 284882215",
+		"placeholder": "e.g. 553834731",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -339,7 +339,7 @@ export const appleAppStore: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text.",
-		"placeholder": "e.g. photo editor",
+		"placeholder": "e.g. facebook",
 		"required": true,
 		"displayOptions": {
 			"show": {

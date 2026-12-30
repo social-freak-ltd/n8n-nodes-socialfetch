@@ -38,7 +38,7 @@ export const steam: INodeProperties[] = [
 				"name": "App",
 				"value": "steam.app.get",
 				"action": "Get Steam app",
-				"description": "Get a Steam app's store details: prices, tags, languages, requirements, media and review scores."
+				"description": "Get a Steam app's store details by app id."
 			},
 			{
 				"name": "Apps by ID",
@@ -68,7 +68,7 @@ export const steam: INodeProperties[] = [
 				"name": "Search",
 				"value": "steam.apps.search",
 				"action": "Search Steam store",
-				"description": "Search the Steam store by keyword with tag, price, platform and language filters."
+				"description": "Search the Steam store by keyword and filters."
 			},
 			{
 				"name": "Browse",
@@ -128,7 +128,7 @@ export const steam: INodeProperties[] = [
 				"name": "Hardware Survey",
 				"value": "steam.hardware_survey.get",
 				"action": "Get Steam Hardware Survey",
-				"description": "Get the monthly Steam Hardware and Software Survey: operating systems, graphics cards, processors, memory and more."
+				"description": "Get the monthly Steam Hardware and Software Survey."
 			}
 		]
 	},

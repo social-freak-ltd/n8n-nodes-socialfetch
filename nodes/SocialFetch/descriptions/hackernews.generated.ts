@@ -101,7 +101,7 @@ export const hackernews: INodeProperties[] = [
 		"name": "query",
 		"type": "string",
 		"default": "",
-		"description": "Full-text search query. Required unless `frontPageOnly`, `author`, `domain`, or `url` is set. Leave empty only if you set Author or Domain or URL under Additional Fields instead.",
+		"description": "Full-text search query. Required unless `frontPageOnly`, `author`, `domain`, or `url` is set. Leave empty only if you set Created After or Created Before or Author or Domain or URL under Additional Fields instead.",
 		"placeholder": "e.g. Dropbox",
 		"displayOptions": {
 			"show": {
@@ -247,6 +247,20 @@ export const hackernews: INodeProperties[] = [
 				"description": "Creation-time window. Default: `all`."
 			},
 			{
+				"displayName": "Created After",
+				"name": "createdAfter",
+				"type": "string",
+				"default": "",
+				"description": "Only items created at or after this time, ISO 8601. With it, `dateRange` is ignored."
+			},
+			{
+				"displayName": "Created Before",
+				"name": "createdBefore",
+				"type": "string",
+				"default": "",
+				"description": "Only items created before this time, ISO 8601. With it, `dateRange` is ignored."
+			},
+			{
 				"displayName": "Page",
 				"name": "page",
 				"type": "number",
@@ -286,7 +300,7 @@ export const hackernews: INodeProperties[] = [
 				"name": "prefix",
 				"type": "boolean",
 				"default": false,
-				"description": "When true, enable prefix matching for query tokens."
+				"description": "Prefix matching for query words. Default: only the last word matches as a prefix (`dropb` finds `dropbox`). `true`: every word does. `false`: none, so words match whole."
 			},
 			{
 				"displayName": "Typo Tolerance",
@@ -440,6 +454,20 @@ export const hackernews: INodeProperties[] = [
 				"description": "Creation-time window. Default: `all`."
 			},
 			{
+				"displayName": "Created After",
+				"name": "createdAfter",
+				"type": "string",
+				"default": "",
+				"description": "Only items created at or after this time, ISO 8601. With it, `dateRange` is ignored."
+			},
+			{
+				"displayName": "Created Before",
+				"name": "createdBefore",
+				"type": "string",
+				"default": "",
+				"description": "Only items created before this time, ISO 8601. With it, `dateRange` is ignored."
+			},
+			{
 				"displayName": "Page",
 				"name": "page",
 				"type": "number",
@@ -479,7 +507,7 @@ export const hackernews: INodeProperties[] = [
 				"name": "prefix",
 				"type": "boolean",
 				"default": false,
-				"description": "When true, enable prefix matching for query tokens."
+				"description": "Prefix matching for query words. Default: only the last word matches as a prefix (`dropb` finds `dropbox`). `true`: every word does. `false`: none, so words match whole."
 			},
 			{
 				"displayName": "Typo Tolerance",
@@ -743,7 +771,7 @@ export const hackernews: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Hacker News username (case-sensitive).",
-		"placeholder": "e.g. tptacek",
+		"placeholder": "e.g. pg",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -762,7 +790,7 @@ export const hackernews: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Hacker News username (case-sensitive).",
-		"placeholder": "e.g. tptacek",
+		"placeholder": "e.g. jl",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -831,7 +859,7 @@ export const hackernews: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Hacker News username (case-sensitive).",
-		"placeholder": "e.g. tptacek",
+		"placeholder": "e.g. jl",
 		"required": true,
 		"displayOptions": {
 			"show": {

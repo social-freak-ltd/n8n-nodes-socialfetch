@@ -62,19 +62,19 @@ export const kick: INodeProperties[] = [
 				"name": "Live Status",
 				"value": "kick.channel.livestream.get",
 				"action": "Check whether a Kick channel is live",
-				"description": "Check whether a Kick channel is live, with its title, category, viewers, language, tags and the stream record's timing."
+				"description": "Check whether a Kick channel is live."
 			},
 			{
 				"name": "Video",
 				"value": "kick.video.get",
 				"action": "Get Kick VOD",
-				"description": "Get a Kick VOD by UUID with its stream, channel and categories."
+				"description": "Get a Kick VOD by UUID."
 			},
 			{
 				"name": "Clip",
 				"value": "kick.clip.get",
 				"action": "Get Kick clip",
-				"description": "Get a Kick clip by id with its views, likes, creator, channel and playback."
+				"description": "Get a Kick clip by id."
 			},
 			{
 				"name": "Clip Transcript",
@@ -86,19 +86,19 @@ export const kick: INodeProperties[] = [
 				"name": "Clips",
 				"value": "kick.clips.list",
 				"action": "List Kick clips",
-				"description": "List Kick clips globally by views or date and time window, by category, or the newest clips across Kick; cursor paging."
+				"description": "List Kick clips globally by views or date and time window, by category, or the newest clips across Kick; cursor paging. Newest first holds within a page, and clip times can overlap across pages. A walk ends after 200 pages, which can be less than a full day of sort=date clips."
 			},
 			{
 				"name": "User",
 				"value": "kick.user.get",
 				"action": "Get Kick user",
-				"description": "Get any Kick user by username: bio, socials, avatar, account creation time, level and global badges."
+				"description": "Get a Kick user profile by username."
 			},
 			{
 				"name": "Live Directory",
 				"value": "kick.livestreams.list",
 				"action": "List live Kick streams",
-				"description": "List the live Kick directory with sort, language, category, group and cursor filters."
+				"description": "List live streams in the Kick directory."
 			},
 			{
 				"name": "Search",
@@ -116,7 +116,7 @@ export const kick: INodeProperties[] = [
 				"name": "Category",
 				"value": "kick.category.get",
 				"action": "Get Kick category",
-				"description": "Get a Kick category by slug with its group, tags, viewers and follower count."
+				"description": "Get a Kick category by slug."
 			},
 			{
 				"name": "Top Channels",
@@ -134,19 +134,19 @@ export const kick: INodeProperties[] = [
 				"name": "Top Gifted Streams",
 				"value": "kick.livestreams.top_gifted",
 				"action": "List Kick top gifted streams",
-				"description": "List the live Kick streams receiving the most gifts, with their channel, category and viewer count."
+				"description": "List the live Kick streams receiving the most gifts."
 			},
 			{
 				"name": "Category Groups",
 				"value": "kick.categories.groups",
 				"action": "List Kick top-level category groups",
-				"description": "List Kick's six top-level category groups with their ids, slugs and icons."
+				"description": "List Kick's top-level category groups."
 			},
 			{
 				"name": "Top Categories",
 				"value": "kick.categories.top",
 				"action": "List top Kick categories by viewers",
-				"description": "List the busiest Kick categories with current viewers, banner and group."
+				"description": "List the busiest Kick categories."
 			},
 			{
 				"name": "Events",
@@ -158,13 +158,13 @@ export const kick: INodeProperties[] = [
 				"name": "Drop Campaigns",
 				"value": "kick.drops.list",
 				"action": "List Kick drop campaigns",
-				"description": "List Kick drop campaigns, including expired ones, with their rewards, channels and organisation."
+				"description": "List Kick drop campaigns, including expired ones."
 			},
 			{
 				"name": "Active Chatters",
 				"value": "kick.channel.chatters.list",
 				"action": "List Kick channel chatters",
-				"description": "List up to 100 people in a live Kick channel's chat, with moderators, VIPs and the total count."
+				"description": "List up to 100 people in a live Kick channel's chat."
 			}
 		]
 	},
@@ -274,7 +274,7 @@ export const kick: INodeProperties[] = [
 					}
 				],
 				"default": "view",
-				"description": "`view` (most viewed) or `date` (newest). Default: `view`."
+				"description": "`view` (most viewed) or `date` (newest). Default: `view`. With `date`, each clip's `likes`, `livestreamId` and `videoOffsetSeconds` are null. With `view`, when Kick's ranked list leaves the window out (as it does for recent clips), the window is read from the channel's full clip list, ranked by views on Kick's side and paged with a cursor, with those three fields null. Kick's windows start at midnight UTC, so `day` and `week` there reach up to a day further back than with `date`. Kick's ranked list leaves recent clips out of `month` and `all` too: `month` is then read the same way. With `all`, recent clips with the views to rank on the first page are added to it from the full list; later pages, and the first page of a channel with too many recent clips to read in one call, can miss recent clips."
 			},
 			{
 				"displayName": "Time",
@@ -299,7 +299,7 @@ export const kick: INodeProperties[] = [
 					}
 				],
 				"default": "all",
-				"description": "Time window. Default: `all`."
+				"description": "Time window. Default: `all`. With `sort=date`, `day`, `week` and `month` are the last 1, 7 and 30 days, and the final page can be empty."
 			}
 		]
 	},
@@ -404,7 +404,7 @@ export const kick: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "VOD UUID, the id Kick pages use.",
-		"placeholder": "e.g. 5b15049f-26ec-4ebe-9c65-c1719760b933",
+		"placeholder": "e.g. 01a02be6-62d0-76a1-b338-0a9c3f3b8175",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -423,7 +423,7 @@ export const kick: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Kick clip id.",
-		"placeholder": "e.g. clip_01M6J22MWRBCFBQWNNWP4T6166",
+		"placeholder": "e.g. clip_01M8R5JYNV32F01YWX90VYW4JH",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -496,7 +496,7 @@ export const kick: INodeProperties[] = [
 			}
 		],
 		"default": "view",
-		"description": "`view` (most viewed) or `date` (newest). Leave empty only if you set Category under Additional Fields instead.",
+		"description": "`view` (most viewed) or `date` (newest). Default: `view` when `time` is set. With `date`, each clip's `likes`, `livestreamId` and `videoOffsetSeconds` are null. Leave empty only if you set Category under Additional Fields instead.",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -531,7 +531,7 @@ export const kick: INodeProperties[] = [
 			}
 		],
 		"default": "all",
-		"description": "Time window. Leave empty only if you set Category under Additional Fields instead.",
+		"description": "Time window. Default: `all` when `sort` is set. With `sort=date`, `day`, `week` and `month` are the last 1, 7 and 30 days, and the final page can be empty. With `sort=view`, Kick's ranked list can leave recent clips out: `month` and `all` can miss them, and `day` and `week` can then fail without a charge. Leave empty only if you set Category under Additional Fields instead.",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -603,7 +603,7 @@ export const kick: INodeProperties[] = [
 					}
 				],
 				"default": "view",
-				"description": "`view` (most viewed) or `date` (newest)."
+				"description": "`view` (most viewed) or `date` (newest). Default: `view` when `time` is set. With `date`, each clip's `likes`, `livestreamId` and `videoOffsetSeconds` are null."
 			},
 			{
 				"displayName": "Time",
@@ -628,7 +628,7 @@ export const kick: INodeProperties[] = [
 					}
 				],
 				"default": "all",
-				"description": "Time window."
+				"description": "Time window. Default: `all` when `sort` is set. With `sort=date`, `day`, `week` and `month` are the last 1, 7 and 30 days, and the final page can be empty. With `sort=view`, Kick's ranked list can leave recent clips out: `month` and `all` can miss them, and `day` and `week` can then fail without a charge."
 			}
 		]
 	},
@@ -960,7 +960,7 @@ export const kick: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Kick category slug (e.g. `just-chatting`).",
-		"placeholder": "e.g. just-chatting",
+		"placeholder": "e.g. rust",
 		"required": true,
 		"displayOptions": {
 			"show": {

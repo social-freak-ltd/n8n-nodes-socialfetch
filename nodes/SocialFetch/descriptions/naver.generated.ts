@@ -26,7 +26,7 @@ export const naver: INodeProperties[] = [
 				"name": "News",
 				"value": "naver.search.news.list",
 				"action": "Search Naver News",
-				"description": "Search Naver News by keyword, with each article's publisher, date and related coverage."
+				"description": "Search Naver News by keyword."
 			},
 			{
 				"name": "Cafes",
@@ -86,13 +86,13 @@ export const naver: INodeProperties[] = [
 				"name": "Place",
 				"value": "naver.place.get",
 				"action": "Get Naver place",
-				"description": "Get a Naver Place: address, phone, hours, menu with prices, photos, ratings and what visitors mention."
+				"description": "Get a Naver Place by id."
 			},
 			{
 				"name": "Reviews",
 				"value": "naver.place.reviews.list",
 				"action": "List Naver place reviews",
-				"description": "List a Naver Place's visitor reviews, newest first, with ratings, photos and owner replies."
+				"description": "List visitor reviews for a Naver Place, newest first."
 			},
 			{
 				"name": "Rank",

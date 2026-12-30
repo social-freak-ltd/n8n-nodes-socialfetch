@@ -50,6 +50,8 @@ interface MonitorGetResponse {
 
 interface NodeWebhookStaticData extends IDataObject {
 	monitorId?: string;
+	/** The workflow was switched off but `monitorId` couldn't be deleted, so it still uses credits. */
+	deleteFailed?: boolean;
 	webhookSecret?: string;
 }
 
@@ -82,6 +84,49 @@ function isNotFoundError(error: unknown): boolean {
 	return extractHttpStatusCode(error) === 404;
 }
 
+/** How many times deleting a monitor is tried before it's left for the next activation. */
+const DELETE_ATTEMPTS = 3;
+
+/** An API answer the same request would get again: anything 4xx but a timeout or a rate limit. */
+function isRefusal(error: unknown): boolean {
+	const status = extractHttpStatusCode(error);
+	return (
+		status !== undefined &&
+		status >= 400 &&
+		status < 500 &&
+		status !== 408 &&
+		status !== 429
+	);
+}
+
+/**
+ * Deletes a monitor, so its checks stop using credits. One that's already gone counts as deleted.
+ * Tried again at once when it fails (nodes can't use timers). Answers the last error, or null.
+ */
+async function deleteMonitor(
+	context: IHookFunctions,
+	monitorId: string,
+): Promise<Error | null> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			await context.helpers.httpRequestWithAuthentication.call(
+				context,
+				"socialFetchApi",
+				{
+					method: "DELETE",
+					url: `${API_BASE_URL}/v1/monitors/${monitorId}`,
+					headers: { "User-Agent": userAgent },
+					json: true,
+				},
+			);
+			return null;
+		} catch (error) {
+			if (isNotFoundError(error)) return null;
+			if (attempt >= DELETE_ATTEMPTS || isRefusal(error)) return error as Error;
+		}
+	}
+}
+
 function sourcesUsing(field: string): string[] {
 	return triggerSources
 		.filter((source) => field in source.params)
@@ -108,7 +153,7 @@ function targetField(
 const userAgent = `socialfetch-integration-n8n/${packageVersion}`;
 
 /**
- * Monitors created while testing in the editor, by webhook ID. The sample
+ * Monitors created while testing in the editor and not yet deleted, by webhook ID. The sample
  * event arrives while `create()` is still running, before n8n makes the node's
  * static data visible to `webhook()` and `delete()`, so both read it from here.
  * Without this, the test monitor would outlive the test and keep billing.
@@ -262,6 +307,36 @@ export class SocialFetchTrigger implements INodeType {
 				const staticData = this.getWorkflowStaticData(
 					"node",
 				) as NodeWebhookStaticData;
+				const webhookId = this.getNode().webhookId ?? "";
+				// A monitor an earlier delete() left behind runs the workflow's old settings. It goes
+				// before a new one is made; while it can't be deleted, activation stops with the error
+				// rather than paying for both.
+				const leftOver =
+					this.getActivationMode() === "manual"
+						? testMonitors.get(webhookId)?.monitorId
+						: staticData.deleteFailed
+							? staticData.monitorId
+							: undefined;
+				if (leftOver) {
+					const error = await deleteMonitor(this, leftOver);
+					if (error) {
+						throw new NodeApiError(
+							this.getNode(),
+							error as unknown as JsonObject,
+							{
+								message:
+									"Could not delete this trigger's previous Social Fetch monitor",
+								description: `Monitor ${leftOver} still uses credits. Try again in a moment, or delete it in your Social Fetch dashboard.`,
+							},
+						);
+					}
+					delete staticData.monitorId;
+					delete staticData.webhookSecret;
+					delete staticData.deleteFailed;
+					testMonitors.delete(webhookId);
+					return false;
+				}
+
 				const monitorId = staticData.monitorId;
 				if (typeof monitorId !== "string" || monitorId.length === 0) {
 					return false;
@@ -279,14 +354,29 @@ export class SocialFetchTrigger implements INodeType {
 								json: true,
 							},
 						)) as MonitorGetResponse;
-					return response.data.status === "active";
+					const { status } = response.data;
+					// n8n asks this every time it starts, and creates a monitor on false. One that
+					// was paused (or ran out of credits) still exists: a second would start using
+					// credits unasked, so it's left as it is.
+					if (status !== "active") {
+						this.logger.warn(
+							`SocialFetch Trigger: monitor ${monitorId} is ${status}, so it isn't checking for new posts. Resume it in your Social Fetch dashboard.`,
+						);
+					}
+					return true;
 				} catch (error) {
 					if (isNotFoundError(error)) {
 						delete staticData.monitorId;
 						delete staticData.webhookSecret;
 						return false;
 					}
-					throw new NodeApiError(this.getNode(), error as JsonObject);
+					// Throwing here makes n8n call delete(), which would remove the monitor over one
+					// failed check, so it's kept.
+					this.logger.warn(
+						`SocialFetch Trigger: couldn't check monitor ${monitorId}, so it was kept as it is. If no new posts arrive, check it in your Social Fetch dashboard.`,
+						{ error: (error as Error).message },
+					);
+					return true;
 				}
 			},
 
@@ -423,31 +513,23 @@ export class SocialFetchTrigger implements INodeType {
 					staticData.monitorId ?? testMonitors.get(webhookId)?.monitorId;
 
 				if (typeof monitorId === "string" && monitorId.length > 0) {
-					try {
-						await this.helpers.httpRequestWithAuthentication.call(
-							this,
-							"socialFetchApi",
-							{
-								method: "DELETE",
-								url: `${API_BASE_URL}/v1/monitors/${monitorId}`,
-								headers: { "User-Agent": userAgent },
-								json: true,
-							},
+					const error = await deleteMonitor(this, monitorId);
+					if (error) {
+						// Don't block deactivation, but keep the monitor's ID: the next
+						// activation deletes it before creating another. n8n ignores the
+						// returned false, so the log is where this shows.
+						this.logger.error(
+							`SocialFetch Trigger: could not delete monitor ${monitorId}, so it still uses credits. Delete it in your Social Fetch dashboard, or publish and unpublish this workflow again.`,
+							{ error },
 						);
-					} catch (error) {
-						// Best-effort cleanup: don't block deactivation if the monitor is
-						// already gone or the API call fails for a transient reason.
-						if (!isNotFoundError(error)) {
-							this.logger.warn(
-								`SocialFetch Trigger: failed to delete monitor ${monitorId} on deactivation`,
-								{ error },
-							);
-						}
+						staticData.deleteFailed = true;
+						return false;
 					}
 				}
 
 				delete staticData.monitorId;
 				delete staticData.webhookSecret;
+				delete staticData.deleteFailed;
 				testMonitors.delete(webhookId);
 				return true;
 			},

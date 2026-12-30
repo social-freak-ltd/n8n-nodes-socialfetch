@@ -20,7 +20,7 @@ export const googlePlay: INodeProperties[] = [
 				"name": "App",
 				"value": "google_play.app.get",
 				"action": "Get Google Play app",
-				"description": "Get a Google Play app with its ratings, installs, price, developer contacts, permissions and similar apps."
+				"description": "Get a Google Play app by app id."
 			},
 			{
 				"name": "Reviews",
@@ -50,7 +50,7 @@ export const googlePlay: INodeProperties[] = [
 				"name": "Charts",
 				"value": "google_play.charts.list",
 				"action": "List Google Play charts",
-				"description": "List a Google Play chart: top free, paid, grossing, new or trending apps in a category."
+				"description": "List a Google Play app chart by category."
 			},
 			{
 				"name": "Categories",
@@ -307,7 +307,7 @@ export const googlePlay: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text, e.g. `notes` or `photo editor`.",
-		"placeholder": "e.g. notes",
+		"placeholder": "e.g. spotify",
 		"required": true,
 		"displayOptions": {
 			"show": {

@@ -20,7 +20,7 @@ export const linkme: INodeProperties[] = [
 				"name": "Profile",
 				"value": "linkme.profile.get",
 				"action": "Get Linkme profile",
-				"description": "Get a Linkme profile: name, bio, avatar, follower total, featured links with headings and carousels, social and contact icons, gallery photos and section order."
+				"description": "Get a Linkme profile by handle."
 			}
 		]
 	},
@@ -30,7 +30,7 @@ export const linkme: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Linkme handle, the profile path, e.g. `danucd` for link.me/danucd. A leading @ or the full profile URL is accepted.",
-		"placeholder": "e.g. danucd",
+		"placeholder": "e.g. olamide",
 		"required": true,
 		"displayOptions": {
 			"show": {

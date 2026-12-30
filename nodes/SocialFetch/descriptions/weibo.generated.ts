@@ -20,25 +20,25 @@ export const weibo: INodeProperties[] = [
 				"name": "Profile",
 				"value": "weibo.profile.get",
 				"action": "Get Weibo profile",
-				"description": "Get a Weibo account by id, link or screen name, with its bio, verification, followers, following and post count."
+				"description": "Get a Weibo account by id, link or screen name."
 			},
 			{
 				"name": "Profile Posts",
 				"value": "weibo.profile.posts.list",
 				"action": "List Weibo profile posts",
-				"description": "List a Weibo account's newest posts, about 10, with text, images, video and counts."
+				"description": "List a Weibo account's newest posts."
 			},
 			{
 				"name": "Post",
 				"value": "weibo.post.get",
 				"action": "Get Weibo post",
-				"description": "Get a Weibo post by id, short code or link, with its text, media, region, reposted post and counts."
+				"description": "Get a Weibo post by id, short code or link."
 			},
 			{
 				"name": "Post Comments",
 				"value": "weibo.post.comments.list",
 				"action": "List Weibo post comments",
-				"description": "List the top comments on a Weibo post, about 20, with likes, region and reply counts."
+				"description": "List top comments on a Weibo post."
 			},
 			{
 				"name": "Comment Replies",
@@ -136,7 +136,7 @@ export const weibo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The post's id: its 16 digits (as in m.weibo.cn/detail/5365286204084354), its short code (the last part of weibo.com/1195230310/Rrookh8wG) or a whole post link.",
-		"placeholder": "e.g. 5365286204084354",
+		"placeholder": "e.g. 5362245307466090",
 		"required": true,
 		"displayOptions": {
 			"show": {

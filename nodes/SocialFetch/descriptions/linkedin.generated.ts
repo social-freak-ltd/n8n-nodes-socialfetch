@@ -95,7 +95,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "Interests",
 				"value": "linkedin.live.person.interests.v2",
 				"action": "Get LinkedIn interests",
-				"description": "Get interests for a LinkedIn person."
+				"description": "Get interests for a LinkedIn person: up to 20 per category, with no further pages."
 			},
 			{
 				"name": "Similar People",
@@ -254,10 +254,112 @@ export const linkedin: INodeProperties[] = [
 				"description": "Search LinkedIn locations by name to get the geo IDs search filters take."
 			},
 			{
+				"name": "Data Profile",
+				"value": "linkedin.data.profile.get.v2",
+				"action": "Get LinkedIn data profile",
+				"description": "Get a stored LinkedIn profile by handle or permanent person ID (prsn_…), with positions, education and skills."
+			},
+			{
+				"name": "Data People Search",
+				"value": "linkedin.data.people.search.v2",
+				"action": "Search LinkedIn data people",
+				"description": "Search stored LinkedIn profiles with over 40 filters: title, company, skills, education, tenure and recent job changes."
+			},
+			{
+				"name": "Job Change Search",
+				"value": "linkedin.data.jobChanges.search.v2",
+				"action": "Search LinkedIn data job changes",
+				"description": "Search people who recently joined, left or changed title at a company, freshest first."
+			},
+			{
+				"name": "Company",
+				"value": "linkedin.data.company.get.v2",
+				"action": "Get LinkedIn data company",
+				"description": "Get a stored LinkedIn company by slug or permanent company ID (org_…)."
+			},
+			{
+				"name": "Company Search",
+				"value": "linkedin.data.companies.search.v2",
+				"action": "Search LinkedIn data companies",
+				"description": "Search stored LinkedIn companies by name or website, filtered by size, followers, industry, headquarters and founding year."
+			},
+			{
+				"name": "Company Employees",
+				"value": "linkedin.data.company.employees.v2",
+				"action": "List LinkedIn data company employees",
+				"description": "List a company's current and former employees, filtered by title, location and start date, with the newest starters or latest leavers first."
+			},
+			{
+				"name": "Institution",
+				"value": "linkedin.data.institution.get.v2",
+				"action": "Get LinkedIn data institution",
+				"description": "Get a LinkedIn school or university by its normalized name."
+			},
+			{
+				"name": "Institution Search",
+				"value": "linkedin.data.institutions.search.v2",
+				"action": "Search LinkedIn data institutions",
+				"description": "Search LinkedIn schools and universities by name, for the IDs and names the institution, alumni and people search routes take."
+			},
+			{
+				"name": "Institution Alumni",
+				"value": "linkedin.data.institution.alumni.v2",
+				"action": "List LinkedIn data institution alumni",
+				"description": "List a school's alumni and current students, filtered by degree, field of study, years and location."
+			},
+			{
+				"name": "Skill",
+				"value": "linkedin.data.skill.get.v2",
+				"action": "Get LinkedIn data skill",
+				"description": "Get a LinkedIn skill by its ID (skl_…)."
+			},
+			{
+				"name": "Skill Search",
+				"value": "linkedin.data.skills.search.v2",
+				"action": "Search LinkedIn data skills",
+				"description": "Search LinkedIn skills by name, for the skill names the people search takes."
+			},
+			{
+				"name": "Company Workforce",
+				"value": "linkedin.data.company.workforce.v2",
+				"action": "Get LinkedIn company workforce metrics",
+				"description": "Get a company's workforce metrics: size, 12-month growth, hires, departures, attrition, a layoff signal, retention, promotions, talent movement, and the education, experience and AI skills of its staff."
+			},
+			{
+				"name": "Company Monthly Headcount",
+				"value": "linkedin.data.company.headcount.v2",
+				"action": "Get LinkedIn company monthly headcount",
+				"description": "Get a company's monthly headcount, hires and departures since 2010, in total or split by department, seniority or country."
+			},
+			{
+				"name": "Company Talent Flows",
+				"value": "linkedin.data.company.talentFlows.v2",
+				"action": "Get LinkedIn company talent flows",
+				"description": "List the companies a company's people moved to after leaving, or came from before joining, ranked by the number of people."
+			},
+			{
+				"name": "Workforce Index",
+				"value": "linkedin.data.workforce.indexes.v2",
+				"action": "Get LinkedIn workforce index",
+				"description": "Get monthly headcount, hires and departures summed over every company in the world, one country or one industry, to benchmark a company against."
+			},
+			{
+				"name": "Workforce Leaderboards",
+				"value": "linkedin.data.workforce.rankings.v2",
+				"action": "Get LinkedIn workforce leaderboards",
+				"description": "Get a workforce leaderboard: the fastest-growing or fastest-shrinking companies, layoff spikes, talent magnets or top hirers, worldwide or in one country."
+			},
+			{
+				"name": "Companies With Workforce Data",
+				"value": "linkedin.data.workforce.companies.v2",
+				"action": "List LinkedIn companies with workforce data",
+				"description": "List the companies that have workforce data, page by page, with the ids the workforce endpoints take."
+			},
+			{
 				"name": "Company Page",
 				"value": "linkedin.company.get",
 				"action": "Get LinkedIn company page",
-				"description": "Get a LinkedIn company page by company URL — use GET /v2/linkedin/organizations/resolve then GET /v2/linkedin/organizations for schools and mixed organization pages."
+				"description": "Get a LinkedIn company page by company URL — for a /school/ or organization-guest URL, use GET /v2/linkedin/organizations with the URL as `slug`."
 			},
 			{
 				"name": "Company Posts",
@@ -390,7 +492,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "Interests",
 				"value": "linkedin.live.person.interests.v2",
 				"action": "Get LinkedIn interests",
-				"description": "Get interests for a LinkedIn person."
+				"description": "Get interests for a LinkedIn person: up to 20 per category, with no further pages."
 			},
 			{
 				"name": "Similar People",
@@ -549,10 +651,112 @@ export const linkedin: INodeProperties[] = [
 				"description": "Search LinkedIn locations by name to get the geo IDs search filters take."
 			},
 			{
+				"name": "Data Profile",
+				"value": "linkedin.data.profile.get.v2",
+				"action": "Get LinkedIn data profile",
+				"description": "Get a stored LinkedIn profile by handle or permanent person ID (prsn_…), with positions, education and skills."
+			},
+			{
+				"name": "Data People Search",
+				"value": "linkedin.data.people.search.v2",
+				"action": "Search LinkedIn data people",
+				"description": "Search stored LinkedIn profiles with over 40 filters: title, company, skills, education, tenure and recent job changes."
+			},
+			{
+				"name": "Job Change Search",
+				"value": "linkedin.data.jobChanges.search.v2",
+				"action": "Search LinkedIn data job changes",
+				"description": "Search people who recently joined, left or changed title at a company, freshest first."
+			},
+			{
+				"name": "Company",
+				"value": "linkedin.data.company.get.v2",
+				"action": "Get LinkedIn data company",
+				"description": "Get a stored LinkedIn company by slug or permanent company ID (org_…)."
+			},
+			{
+				"name": "Company Search",
+				"value": "linkedin.data.companies.search.v2",
+				"action": "Search LinkedIn data companies",
+				"description": "Search stored LinkedIn companies by name or website, filtered by size, followers, industry, headquarters and founding year."
+			},
+			{
+				"name": "Company Employees",
+				"value": "linkedin.data.company.employees.v2",
+				"action": "List LinkedIn data company employees",
+				"description": "List a company's current and former employees, filtered by title, location and start date, with the newest starters or latest leavers first."
+			},
+			{
+				"name": "Institution",
+				"value": "linkedin.data.institution.get.v2",
+				"action": "Get LinkedIn data institution",
+				"description": "Get a LinkedIn school or university by its normalized name."
+			},
+			{
+				"name": "Institution Search",
+				"value": "linkedin.data.institutions.search.v2",
+				"action": "Search LinkedIn data institutions",
+				"description": "Search LinkedIn schools and universities by name, for the IDs and names the institution, alumni and people search routes take."
+			},
+			{
+				"name": "Institution Alumni",
+				"value": "linkedin.data.institution.alumni.v2",
+				"action": "List LinkedIn data institution alumni",
+				"description": "List a school's alumni and current students, filtered by degree, field of study, years and location."
+			},
+			{
+				"name": "Skill",
+				"value": "linkedin.data.skill.get.v2",
+				"action": "Get LinkedIn data skill",
+				"description": "Get a LinkedIn skill by its ID (skl_…)."
+			},
+			{
+				"name": "Skill Search",
+				"value": "linkedin.data.skills.search.v2",
+				"action": "Search LinkedIn data skills",
+				"description": "Search LinkedIn skills by name, for the skill names the people search takes."
+			},
+			{
+				"name": "Company Workforce",
+				"value": "linkedin.data.company.workforce.v2",
+				"action": "Get LinkedIn company workforce metrics",
+				"description": "Get a company's workforce metrics: size, 12-month growth, hires, departures, attrition, a layoff signal, retention, promotions, talent movement, and the education, experience and AI skills of its staff."
+			},
+			{
+				"name": "Company Monthly Headcount",
+				"value": "linkedin.data.company.headcount.v2",
+				"action": "Get LinkedIn company monthly headcount",
+				"description": "Get a company's monthly headcount, hires and departures since 2010, in total or split by department, seniority or country."
+			},
+			{
+				"name": "Company Talent Flows",
+				"value": "linkedin.data.company.talentFlows.v2",
+				"action": "Get LinkedIn company talent flows",
+				"description": "List the companies a company's people moved to after leaving, or came from before joining, ranked by the number of people."
+			},
+			{
+				"name": "Workforce Index",
+				"value": "linkedin.data.workforce.indexes.v2",
+				"action": "Get LinkedIn workforce index",
+				"description": "Get monthly headcount, hires and departures summed over every company in the world, one country or one industry, to benchmark a company against."
+			},
+			{
+				"name": "Workforce Leaderboards",
+				"value": "linkedin.data.workforce.rankings.v2",
+				"action": "Get LinkedIn workforce leaderboards",
+				"description": "Get a workforce leaderboard: the fastest-growing or fastest-shrinking companies, layoff spikes, talent magnets or top hirers, worldwide or in one country."
+			},
+			{
+				"name": "Companies With Workforce Data",
+				"value": "linkedin.data.workforce.companies.v2",
+				"action": "List LinkedIn companies with workforce data",
+				"description": "List the companies that have workforce data, page by page, with the ids the workforce endpoints take."
+			},
+			{
 				"name": "Company Page",
 				"value": "linkedin.company.get",
 				"action": "Get LinkedIn company page",
-				"description": "Get a LinkedIn company page by company URL — use GET /v2/linkedin/organizations/resolve then GET /v2/linkedin/organizations for schools and mixed organization pages."
+				"description": "Get a LinkedIn company page by company URL — for a /school/ or organization-guest URL, use GET /v2/linkedin/organizations with the URL as `slug`."
 			},
 			{
 				"name": "Company Posts",
@@ -606,7 +810,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "Organization Page (Legacy)",
 				"value": "linkedin.organization.get",
 				"action": "Get LinkedIn organization page (legacy)",
-				"description": "Older version kept so existing workflows keep running. New workflows should use the operation without \"(Legacy)\". Legacy URL lookup for LinkedIn company, school, or organization pages. New work should use GET /v2/linkedin/organizations/resolve and GET /v2/linkedin/organizations."
+				"description": "Older version kept so existing workflows keep running. New workflows should use the operation without \"(Legacy)\". Legacy URL lookup for LinkedIn company, school, or organization pages. New work should use GET /v2/linkedin/organizations, which takes the page URL as `slug`."
 			},
 			{
 				"name": "People Search (Legacy)",
@@ -634,7 +838,7 @@ export const linkedin: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "LinkedIn profile handle. Not an organization slug. A /in/{handle} URL is accepted. Leave empty only if you set Entity ID under Additional Fields instead.",
-		"placeholder": "e.g. marclouvion",
+		"placeholder": "e.g. reidhoffman",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -672,7 +876,7 @@ export const linkedin: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "LinkedIn profile handle. Not an organization slug. A /in/{handle} URL is accepted.",
-				"placeholder": "e.g. marclouvion"
+				"placeholder": "e.g. reidhoffman"
 			},
 			{
 				"displayName": "Entity ID",
@@ -963,7 +1167,7 @@ export const linkedin: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "LinkedIn profile handle. Not an organization slug. A /in/{handle} URL is accepted.",
-		"placeholder": "e.g. marclouvion",
+		"placeholder": "e.g. ryanroslansky",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1765,13 +1969,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first comment, from 0. To read on, pass the previous response's `page.nextCursor` as `cursor` instead."
 			},
 			{
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 10
+				"default": 10,
+				"description": "Comments per page, 1 to 50 (default 10)."
 			},
 			{
 				"displayName": "Sort By",
@@ -1787,7 +1993,8 @@ export const linkedin: INodeProperties[] = [
 						"value": "date_posted"
 					}
 				],
-				"default": "relevance"
+				"default": "relevance",
+				"description": "`relevance` (the default) or `date_posted`, newest first."
 			}
 		]
 	},
@@ -1893,8 +2100,8 @@ export const linkedin: INodeProperties[] = [
 		"name": "keyword",
 		"type": "string",
 		"default": "",
+		"description": "Words matched anywhere in people's profiles, e.g. `software engineer`. Optional when another filter is set. Leave empty only if you set First Name or Last Name or Title or Current Company or Past Company or School or Industry or Geo Entity ID or Profile Language or Service Category under Additional Fields instead.",
 		"placeholder": "e.g. technology",
-		"description": "Leave empty only if you set First Name or Last Name or Title or Current Company or Past Company or School or Industry or Geo Entity ID or Profile Language or Service Category under Additional Fields instead.",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -1947,19 +2154,22 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 20
+				"default": 20,
+				"description": "Results per page, 1 to 50 (default 20)."
 			},
 			{
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first result, from 0. While LinkedIn search is disrupted, a later page by `start` can be unavailable: run the search from its first page and follow each response's `nextCursor`."
 			},
 			{
 				"displayName": "Keyword",
 				"name": "keyword",
 				"type": "string",
 				"default": "",
+				"description": "Words matched anywhere in people's profiles, e.g. `software engineer`. Optional when another filter is set.",
 				"placeholder": "e.g. technology"
 			},
 			{
@@ -1967,6 +2177,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "firstName",
 				"type": "string",
 				"default": "",
+				"description": "First name, e.g. `Ryan`. Comma-separate several to match any of them.",
 				"placeholder": "e.g. James"
 			},
 			{
@@ -1974,6 +2185,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "lastName",
 				"type": "string",
 				"default": "",
+				"description": "Last name, e.g. `Roslansky`. Comma-separate several to match any of them.",
 				"placeholder": "e.g. Smith"
 			},
 			{
@@ -1987,13 +2199,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Current Company",
 				"name": "currentCompany",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of people's current employer, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "Past Company",
 				"name": "pastCompany",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of people's past employers, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "School",
@@ -2021,13 +2235,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Profile Language",
 				"name": "profileLanguage",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated two-letter codes of the language a profile is written in, e.g. `en` or `fr,de`."
 			},
 			{
 				"displayName": "Service Category",
 				"name": "serviceCategory",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn service-category IDs, e.g. `602`, to find freelancers and other service providers by the services they list on their profile."
 			}
 		]
 	},
@@ -2059,19 +2275,22 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 20
+				"default": 20,
+				"description": "Results per page, 1 to 50 (default 20)."
 			},
 			{
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first result, from 0. While LinkedIn search is disrupted, a later page by `start` can be unavailable: run the search from its first page and follow each response's `nextCursor`."
 			},
 			{
 				"displayName": "First Name",
 				"name": "firstName",
 				"type": "string",
 				"default": "",
+				"description": "First name, e.g. `Ryan`. Comma-separate several to match any of them.",
 				"placeholder": "e.g. James"
 			},
 			{
@@ -2079,6 +2298,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "lastName",
 				"type": "string",
 				"default": "",
+				"description": "Last name, e.g. `Roslansky`. Comma-separate several to match any of them.",
 				"placeholder": "e.g. Smith"
 			},
 			{
@@ -2092,13 +2312,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Current Company",
 				"name": "currentCompany",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of people's current employer, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "Past Company",
 				"name": "pastCompany",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of people's past employers, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "School",
@@ -2126,13 +2348,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Profile Language",
 				"name": "profileLanguage",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated two-letter codes of the language a profile is written in, e.g. `en` or `fr,de`."
 			},
 			{
 				"displayName": "Service Category",
 				"name": "serviceCategory",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn service-category IDs, e.g. `602`, to find freelancers and other service providers by the services they list on their profile."
 			}
 		]
 	},
@@ -2193,13 +2417,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 25
+				"default": 25,
+				"description": "Results per page, 1 to 50 (default 25)."
 			},
 			{
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first result, from 0 to 999. To read on, pass the previous response's `page.nextCursor` as `cursor` instead."
 			},
 			{
 				"displayName": "Headcount Range",
@@ -2228,7 +2454,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "hasJobs",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for companies with open jobs only; `false` for companies with none. Accepts `true` or `false` (also `1` or `0`)."
 			}
 		]
 	},
@@ -2237,8 +2463,8 @@ export const linkedin: INodeProperties[] = [
 		"name": "keyword",
 		"type": "string",
 		"default": "",
+		"description": "Words matched against jobs, e.g. `backend engineer`: the role, a skill or a technology. Leave empty only if you set Experience or Job Types or Workplace Types or Companies or Industries or Locations or Functions or Titles or Benefits or Commitments under Additional Fields instead.",
 		"placeholder": "e.g. software engineer",
-		"description": "Leave empty only if you set Experience or Job Types or Workplace Types or Companies or Industries or Locations or Functions or Titles or Benefits or Commitments under Additional Fields instead.",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -2291,19 +2517,22 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 25
+				"default": 25,
+				"description": "Results per page, 1 to 50 (default 25)."
 			},
 			{
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first result, from 0. LinkedIn can reorder a search between pages, so pages asked for by `start` can repeat jobs: follow each response's `nextCursor`, when it has one, to have those left out."
 			},
 			{
 				"displayName": "Keyword",
 				"name": "keyword",
 				"type": "string",
 				"default": "",
+				"description": "Words matched against jobs, e.g. `backend engineer`: the role, a skill or a technology.",
 				"placeholder": "e.g. software engineer"
 			},
 			{
@@ -2320,7 +2549,8 @@ export const linkedin: INodeProperties[] = [
 						"value": "date_posted"
 					}
 				],
-				"default": "relevance"
+				"default": "relevance",
+				"description": "`relevance` (the default) or `date_posted`, newest first."
 			},
 			{
 				"displayName": "Date Posted",
@@ -2340,7 +2570,8 @@ export const linkedin: INodeProperties[] = [
 						"value": "1month"
 					}
 				],
-				"default": "24h"
+				"default": "24h",
+				"description": "Only jobs posted in the last `24h`, `1week` or `1month`."
 			},
 			{
 				"displayName": "Experience",
@@ -2405,19 +2636,22 @@ export const linkedin: INodeProperties[] = [
 						"value": "100k"
 					}
 				],
-				"default": "20k"
+				"default": "20k",
+				"description": "Minimum yearly pay in US dollars: `100k` means $100,000 or more."
 			},
 			{
 				"displayName": "Companies",
 				"name": "companies",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of the hiring companies, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "Industries",
 				"name": "industries",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn industry IDs, e.g. `4` (Software Development). Industry names are not accepted."
 			},
 			{
 				"displayName": "Locations",
@@ -2430,13 +2664,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Functions",
 				"name": "functions",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated LinkedIn job-function codes, e.g. `eng` (Engineering)."
 			},
 			{
 				"displayName": "Titles",
 				"name": "titles",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn job-title IDs, e.g. `9`. Title words are not accepted: put them in `keyword`."
 			},
 			{
 				"displayName": "Benefits",
@@ -2457,28 +2693,28 @@ export const linkedin: INodeProperties[] = [
 				"name": "easyApply",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs people can apply for on LinkedIn (Easy Apply) only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Verified Job",
 				"name": "verifiedJob",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs whose posting LinkedIn has verified only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Under10 Applicants",
 				"name": "under10Applicants",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs with fewer than 10 applicants so far only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Fair Chance",
 				"name": "fairChance",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs from fair-chance employers only: those open to hiring people with a criminal record. Accepts `true` or `false` (also `1` or `0`)."
 			}
 		]
 	},
@@ -2510,13 +2746,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Count",
 				"name": "count",
 				"type": "number",
-				"default": 25
+				"default": 25,
+				"description": "Results per page, 1 to 50 (default 25)."
 			},
 			{
 				"displayName": "Start",
 				"name": "start",
 				"type": "number",
-				"default": 0
+				"default": 0,
+				"description": "Position of the first result, from 0. LinkedIn can reorder a search between pages, so pages asked for by `start` can repeat jobs: follow each response's `nextCursor`, when it has one, to have those left out."
 			},
 			{
 				"displayName": "Sort By",
@@ -2532,7 +2770,8 @@ export const linkedin: INodeProperties[] = [
 						"value": "date_posted"
 					}
 				],
-				"default": "relevance"
+				"default": "relevance",
+				"description": "`relevance` (the default) or `date_posted`, newest first."
 			},
 			{
 				"displayName": "Date Posted",
@@ -2552,7 +2791,8 @@ export const linkedin: INodeProperties[] = [
 						"value": "1month"
 					}
 				],
-				"default": "24h"
+				"default": "24h",
+				"description": "Only jobs posted in the last `24h`, `1week` or `1month`."
 			},
 			{
 				"displayName": "Experience",
@@ -2617,19 +2857,22 @@ export const linkedin: INodeProperties[] = [
 						"value": "100k"
 					}
 				],
-				"default": "20k"
+				"default": "20k",
+				"description": "Minimum yearly pay in US dollars: `100k` means $100,000 or more."
 			},
 			{
 				"displayName": "Companies",
 				"name": "companies",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn organization IDs of the hiring companies, e.g. `1035` (Microsoft). Company names are not accepted: get an ID from `/v2/linkedin/organizations/resolve`."
 			},
 			{
 				"displayName": "Industries",
 				"name": "industries",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn industry IDs, e.g. `4` (Software Development). Industry names are not accepted."
 			},
 			{
 				"displayName": "Locations",
@@ -2642,13 +2885,15 @@ export const linkedin: INodeProperties[] = [
 				"displayName": "Functions",
 				"name": "functions",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated LinkedIn job-function codes, e.g. `eng` (Engineering)."
 			},
 			{
 				"displayName": "Titles",
 				"name": "titles",
 				"type": "string",
-				"default": ""
+				"default": "",
+				"description": "Comma-separated numeric LinkedIn job-title IDs, e.g. `9`. Title words are not accepted: put them in `keyword`."
 			},
 			{
 				"displayName": "Benefits",
@@ -2669,28 +2914,28 @@ export const linkedin: INodeProperties[] = [
 				"name": "easyApply",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs people can apply for on LinkedIn (Easy Apply) only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Verified Job",
 				"name": "verifiedJob",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs whose posting LinkedIn has verified only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Under10 Applicants",
 				"name": "under10Applicants",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs with fewer than 10 applicants so far only. Accepts `true` or `false` (also `1` or `0`)."
 			},
 			{
 				"displayName": "Fair Chance",
 				"name": "fairChance",
 				"type": "boolean",
 				"default": false,
-				"description": "Accepts a native boolean, or the string `true`/`false`/`1`/`0` (case-insensitive)."
+				"description": "`true` for jobs from fair-chance employers only: those open to hiring people with a criminal record. Accepts `true` or `false` (also `1` or `0`)."
 			}
 		]
 	},
@@ -2750,12 +2995,3276 @@ export const linkedin: INodeProperties[] = [
 		}
 	},
 	{
+		"displayName": "Handle",
+		"name": "handle",
+		"type": "string",
+		"default": "",
+		"description": "The person's LinkedIn handle, the part after /in/ in their profile URL, e.g. `ryanroslansky`. A /in/{handle} URL is accepted. A handle can change: prefer `id`. Give `handle` or `id`, not both. Leave empty only if you set ID under Additional Fields instead.",
+		"placeholder": "e.g. marclouvion",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.profile.get.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.profile.get.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Handle",
+				"name": "handle",
+				"type": "string",
+				"default": "",
+				"description": "The person's LinkedIn handle, the part after /in/ in their profile URL, e.g. `ryanroslansky`. A /in/{handle} URL is accepted. A handle can change: prefer `id`. Give `handle` or `id`, not both.",
+				"placeholder": "e.g. marclouvion"
+			},
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The person's ID (`prsn_…`) from any Data record: a search, an employee list, alumni or a job change. It never changes. Give `id` or `handle`, not both.",
+				"placeholder": "e.g. prsn_pgvv42ri57uei"
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.profile.get.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The person's ID (`prsn_…`) from any Data record: a search, an employee list, alumni or a job change. It never changes. Give `id` or `handle`, not both.",
+				"placeholder": "e.g. prsn_pgvv42ri57uei"
+			}
+		]
+	},
+	{
+		"displayName": "Title",
+		"name": "title",
+		"type": "string",
+		"default": "",
+		"description": "Words from a job title, e.g. `account executive` or `cto`. Partial match that forgives typos, at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. Leave empty only if you set First Name or Last Name or Headline or Summary or Geo City or Geo Country Code or Primary Language or Skills or Organization Slugs or Institution Ids or Certifications or Certification Authority or Degree or Field of Study or Speaks Language or Industry or Function or Description or Exclude Titles or Exclude Organization Slugs or Exclude Industries under Additional Fields instead.",
+		"placeholder": "e.g. engineer",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.people.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.people.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.people.search.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "First Name",
+				"name": "firstName",
+				"type": "string",
+				"default": "",
+				"description": "First name. Any case; matches the start of a name and forgives typos (`joh` finds John and Johanna, `jhon` finds John). At least 3 characters.",
+				"placeholder": "e.g. Ryan"
+			},
+			{
+				"displayName": "Last Name",
+				"name": "lastName",
+				"type": "string",
+				"default": "",
+				"description": "Last name, matched like `firstName`. At least 3 characters.",
+				"placeholder": "e.g. Smith"
+			},
+			{
+				"displayName": "Headline",
+				"name": "headline",
+				"type": "string",
+				"default": "",
+				"description": "Words from the headline under the person's name, e.g. `VP Marketing` or `founder`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Summary",
+				"name": "summary",
+				"type": "string",
+				"default": "",
+				"description": "Words from the profile's About section, e.g. `angel investor` or `open to advising`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Title",
+				"name": "title",
+				"type": "string",
+				"default": "",
+				"description": "Words from a job title, e.g. `account executive` or `cto`. Partial match that forgives typos, at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`.",
+				"placeholder": "e.g. engineer"
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Is Creator",
+				"name": "isCreator",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people LinkedIn marks as content creators."
+			},
+			{
+				"displayName": "Is Premium",
+				"name": "isPremium",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people with LinkedIn Premium."
+			},
+			{
+				"displayName": "Primary Language",
+				"name": "primaryLanguage",
+				"type": "string",
+				"default": "",
+				"description": "The profile's primary language by name, e.g. `English` or `Spanish`. Exact match, any case. To match any language a person speaks, use `speaksLanguage`."
+			},
+			{
+				"displayName": "Skills",
+				"name": "skills",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated skills in lower case, with hyphens for spaces, e.g. `python,machine-learning`. Up to 100. Matches people with any of them; `skillsMatch=all` needs every one. A skill search gives each skill's `normalizedName`."
+			},
+			{
+				"displayName": "Skills Match",
+				"name": "skillsMatch",
+				"type": "options",
+				"options": [
+					{
+						"name": "Any",
+						"value": "any"
+					},
+					{
+						"name": "All",
+						"value": "all"
+					}
+				],
+				"default": "any",
+				"description": "How `skills` combine: `any` (the default) needs at least one, `all` needs every one."
+			},
+			{
+				"displayName": "Organization Slugs",
+				"name": "organizationSlugs",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company slugs, the part after /company/ in a company's LinkedIn URL, e.g. `google,openai`. Up to 20. Matches people who work or worked at any of them. Looks at every position the person has held, or only current ones with `currentOnly=true`."
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: `title`, `organizationSlugs`, `companySizeMin`, `companySizeMax`, `industry`, `description` and the `exclude…` filters look only at the positions people hold now. `false` (the default): at every position they have held."
+			},
+			{
+				"displayName": "Institution Ids",
+				"name": "institutionIds",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated institution IDs (`inst_…`) from an institution search or a profile's education, up to 20. Matches people who studied at any of them."
+			},
+			{
+				"displayName": "Certifications",
+				"name": "certifications",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated certification names, e.g. `AWS,PMP`. Up to 20, each at least 3 characters. Partial match."
+			},
+			{
+				"displayName": "Certification Authority",
+				"name": "certificationAuthority",
+				"type": "string",
+				"default": "",
+				"description": "Who issued a certification, e.g. `Microsoft` or `PMI`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Last Change Within Days",
+				"name": "lastChangeWithinDays",
+				"type": "number",
+				"default": 0,
+				"description": "People whose latest career move (a new employer, a departure or a new title) was seen in the last this many days, 1 to 3650."
+			},
+			{
+				"displayName": "Last Change Type",
+				"name": "lastChangeType",
+				"type": "options",
+				"options": [
+					{
+						"name": "Joined",
+						"value": "joined"
+					},
+					{
+						"name": "Left",
+						"value": "left"
+					},
+					{
+						"name": "Title Change",
+						"value": "title_change"
+					}
+				],
+				"default": "joined",
+				"description": "The kind of latest career move: `joined` a new employer, `left` one, or `title_change` at the same employer. Use with `lastChangeWithinDays`."
+			},
+			{
+				"displayName": "Tenure Min Years",
+				"name": "tenureMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "At their current employer for at least this many years, 0 to 60."
+			},
+			{
+				"displayName": "Tenure Max Years",
+				"name": "tenureMaxYears",
+				"type": "number",
+				"default": 0,
+				"description": "At their current employer for at most this many years, 0 to 60: `1` finds people who joined in the last year."
+			},
+			{
+				"displayName": "Company Count Min",
+				"name": "companyCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked for at least this many employers, 1 to 100."
+			},
+			{
+				"displayName": "Company Count Max",
+				"name": "companyCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked for at most this many employers, 1 to 100: `1` finds people who have only had one."
+			},
+			{
+				"displayName": "Current Company Count Min",
+				"name": "currentCompanyCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Holds at least this many positions at once, 1 to 50: `2` finds advisers, board members and people with a second job."
+			},
+			{
+				"displayName": "Is Boomerang",
+				"name": "isBoomerang",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people who left an employer and later went back to it."
+			},
+			{
+				"displayName": "Education Level",
+				"name": "educationLevel",
+				"type": "options",
+				"options": [
+					{
+						"name": "Phd",
+						"value": "phd"
+					},
+					{
+						"name": "Master",
+						"value": "master"
+					},
+					{
+						"name": "Bachelor",
+						"value": "bachelor"
+					},
+					{
+						"name": "Associate",
+						"value": "associate"
+					}
+				],
+				"default": "phd",
+				"description": "Highest level of education: `phd`, `master`, `bachelor` or `associate`."
+			},
+			{
+				"displayName": "Degree",
+				"name": "degree",
+				"type": "string",
+				"default": "",
+				"description": "Words from a degree, e.g. `MBA` or `Computer Science`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Field of Study",
+				"name": "fieldOfStudy",
+				"type": "string",
+				"default": "",
+				"description": "Words from a field of study, e.g. `machine learning` or `law`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Skill Count Min",
+				"name": "skillCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Lists at least this many skills on the profile, 0 to 500."
+			},
+			{
+				"displayName": "Skill Count Max",
+				"name": "skillCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "Lists at most this many skills on the profile, 0 to 500."
+			},
+			{
+				"displayName": "Speaks Language",
+				"name": "speaksLanguage",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated languages by name, e.g. `spanish,portuguese`. Up to 20. Matches people who list any of them, not only as their primary language."
+			},
+			{
+				"displayName": "Follower Count Min",
+				"name": "followerCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many LinkedIn followers. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Company Size Min",
+				"name": "companySizeMin",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked at a company with at least this many employees. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Company Size Max",
+				"name": "companySizeMax",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked at a company with at most this many employees. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Industry",
+				"name": "industry",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated industries, e.g. `financial services,media`. Up to 20, each at least 3 characters, partial match. Matches people who have worked in any of them. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Experience Min Years",
+				"name": "experienceMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many years of work in all, summed across every position, 1 to 60. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Function",
+				"name": "function",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated words for one job function, e.g. `bdr,business development`: titles worded differently count as the same function. Up to 20, each at least 3 characters. Needs `functionMinYears`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Function Min Years",
+				"name": "functionMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "Years spent in the `function`, summed across matching positions, 1 to 60. Required with `function`."
+			},
+			{
+				"displayName": "Description",
+				"name": "description",
+				"type": "string",
+				"default": "",
+				"description": "Words from what people wrote about their roles, e.g. `outbound prospecting` or `series A fundraising`. At least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Titles",
+				"name": "excludeTitles",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated title words to leave out, e.g. `intern,assistant`: anyone whose positions match is dropped. Up to 20, each at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Organization Slugs",
+				"name": "excludeOrganizationSlugs",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company slugs to leave out: anyone who has worked at one is dropped. Up to 20. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Industries",
+				"name": "excludeIndustries",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated industries to leave out, e.g. `staffing,recruiting`: anyone who has worked in one is dropped. Up to 20, each at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.people.search.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "First Name",
+				"name": "firstName",
+				"type": "string",
+				"default": "",
+				"description": "First name. Any case; matches the start of a name and forgives typos (`joh` finds John and Johanna, `jhon` finds John). At least 3 characters.",
+				"placeholder": "e.g. Ryan"
+			},
+			{
+				"displayName": "Last Name",
+				"name": "lastName",
+				"type": "string",
+				"default": "",
+				"description": "Last name, matched like `firstName`. At least 3 characters.",
+				"placeholder": "e.g. Smith"
+			},
+			{
+				"displayName": "Headline",
+				"name": "headline",
+				"type": "string",
+				"default": "",
+				"description": "Words from the headline under the person's name, e.g. `VP Marketing` or `founder`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Summary",
+				"name": "summary",
+				"type": "string",
+				"default": "",
+				"description": "Words from the profile's About section, e.g. `angel investor` or `open to advising`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Is Creator",
+				"name": "isCreator",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people LinkedIn marks as content creators."
+			},
+			{
+				"displayName": "Is Premium",
+				"name": "isPremium",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people with LinkedIn Premium."
+			},
+			{
+				"displayName": "Primary Language",
+				"name": "primaryLanguage",
+				"type": "string",
+				"default": "",
+				"description": "The profile's primary language by name, e.g. `English` or `Spanish`. Exact match, any case. To match any language a person speaks, use `speaksLanguage`."
+			},
+			{
+				"displayName": "Skills",
+				"name": "skills",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated skills in lower case, with hyphens for spaces, e.g. `python,machine-learning`. Up to 100. Matches people with any of them; `skillsMatch=all` needs every one. A skill search gives each skill's `normalizedName`."
+			},
+			{
+				"displayName": "Skills Match",
+				"name": "skillsMatch",
+				"type": "options",
+				"options": [
+					{
+						"name": "Any",
+						"value": "any"
+					},
+					{
+						"name": "All",
+						"value": "all"
+					}
+				],
+				"default": "any",
+				"description": "How `skills` combine: `any` (the default) needs at least one, `all` needs every one."
+			},
+			{
+				"displayName": "Organization Slugs",
+				"name": "organizationSlugs",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company slugs, the part after /company/ in a company's LinkedIn URL, e.g. `google,openai`. Up to 20. Matches people who work or worked at any of them. Looks at every position the person has held, or only current ones with `currentOnly=true`."
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: `title`, `organizationSlugs`, `companySizeMin`, `companySizeMax`, `industry`, `description` and the `exclude…` filters look only at the positions people hold now. `false` (the default): at every position they have held."
+			},
+			{
+				"displayName": "Institution Ids",
+				"name": "institutionIds",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated institution IDs (`inst_…`) from an institution search or a profile's education, up to 20. Matches people who studied at any of them."
+			},
+			{
+				"displayName": "Certifications",
+				"name": "certifications",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated certification names, e.g. `AWS,PMP`. Up to 20, each at least 3 characters. Partial match."
+			},
+			{
+				"displayName": "Certification Authority",
+				"name": "certificationAuthority",
+				"type": "string",
+				"default": "",
+				"description": "Who issued a certification, e.g. `Microsoft` or `PMI`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Last Change Within Days",
+				"name": "lastChangeWithinDays",
+				"type": "number",
+				"default": 0,
+				"description": "People whose latest career move (a new employer, a departure or a new title) was seen in the last this many days, 1 to 3650."
+			},
+			{
+				"displayName": "Last Change Type",
+				"name": "lastChangeType",
+				"type": "options",
+				"options": [
+					{
+						"name": "Joined",
+						"value": "joined"
+					},
+					{
+						"name": "Left",
+						"value": "left"
+					},
+					{
+						"name": "Title Change",
+						"value": "title_change"
+					}
+				],
+				"default": "joined",
+				"description": "The kind of latest career move: `joined` a new employer, `left` one, or `title_change` at the same employer. Use with `lastChangeWithinDays`."
+			},
+			{
+				"displayName": "Tenure Min Years",
+				"name": "tenureMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "At their current employer for at least this many years, 0 to 60."
+			},
+			{
+				"displayName": "Tenure Max Years",
+				"name": "tenureMaxYears",
+				"type": "number",
+				"default": 0,
+				"description": "At their current employer for at most this many years, 0 to 60: `1` finds people who joined in the last year."
+			},
+			{
+				"displayName": "Company Count Min",
+				"name": "companyCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked for at least this many employers, 1 to 100."
+			},
+			{
+				"displayName": "Company Count Max",
+				"name": "companyCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked for at most this many employers, 1 to 100: `1` finds people who have only had one."
+			},
+			{
+				"displayName": "Current Company Count Min",
+				"name": "currentCompanyCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Holds at least this many positions at once, 1 to 50: `2` finds advisers, board members and people with a second job."
+			},
+			{
+				"displayName": "Is Boomerang",
+				"name": "isBoomerang",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people who left an employer and later went back to it."
+			},
+			{
+				"displayName": "Education Level",
+				"name": "educationLevel",
+				"type": "options",
+				"options": [
+					{
+						"name": "Phd",
+						"value": "phd"
+					},
+					{
+						"name": "Master",
+						"value": "master"
+					},
+					{
+						"name": "Bachelor",
+						"value": "bachelor"
+					},
+					{
+						"name": "Associate",
+						"value": "associate"
+					}
+				],
+				"default": "phd",
+				"description": "Highest level of education: `phd`, `master`, `bachelor` or `associate`."
+			},
+			{
+				"displayName": "Degree",
+				"name": "degree",
+				"type": "string",
+				"default": "",
+				"description": "Words from a degree, e.g. `MBA` or `Computer Science`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Field of Study",
+				"name": "fieldOfStudy",
+				"type": "string",
+				"default": "",
+				"description": "Words from a field of study, e.g. `machine learning` or `law`. Partial match that forgives typos, at least 3 characters."
+			},
+			{
+				"displayName": "Skill Count Min",
+				"name": "skillCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "Lists at least this many skills on the profile, 0 to 500."
+			},
+			{
+				"displayName": "Skill Count Max",
+				"name": "skillCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "Lists at most this many skills on the profile, 0 to 500."
+			},
+			{
+				"displayName": "Speaks Language",
+				"name": "speaksLanguage",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated languages by name, e.g. `spanish,portuguese`. Up to 20. Matches people who list any of them, not only as their primary language."
+			},
+			{
+				"displayName": "Follower Count Min",
+				"name": "followerCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many LinkedIn followers. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Company Size Min",
+				"name": "companySizeMin",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked at a company with at least this many employees. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Company Size Max",
+				"name": "companySizeMax",
+				"type": "number",
+				"default": 0,
+				"description": "Has worked at a company with at most this many employees. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Industry",
+				"name": "industry",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated industries, e.g. `financial services,media`. Up to 20, each at least 3 characters, partial match. Matches people who have worked in any of them. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Experience Min Years",
+				"name": "experienceMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many years of work in all, summed across every position, 1 to 60. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Function",
+				"name": "function",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated words for one job function, e.g. `bdr,business development`: titles worded differently count as the same function. Up to 20, each at least 3 characters. Needs `functionMinYears`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Function Min Years",
+				"name": "functionMinYears",
+				"type": "number",
+				"default": 0,
+				"description": "Years spent in the `function`, summed across matching positions, 1 to 60. Required with `function`."
+			},
+			{
+				"displayName": "Description",
+				"name": "description",
+				"type": "string",
+				"default": "",
+				"description": "Words from what people wrote about their roles, e.g. `outbound prospecting` or `series A fundraising`. At least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Titles",
+				"name": "excludeTitles",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated title words to leave out, e.g. `intern,assistant`: anyone whose positions match is dropped. Up to 20, each at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Organization Slugs",
+				"name": "excludeOrganizationSlugs",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company slugs to leave out: anyone who has worked at one is dropped. Up to 20. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			},
+			{
+				"displayName": "Exclude Industries",
+				"name": "excludeIndustries",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated industries to leave out, e.g. `staffing,recruiting`: anyone who has worked in one is dropped. Up to 20, each at least 3 characters. Looks at every position the person has held, or only current ones with `currentOnly=true`. It narrows a search, so pair it with another filter such as `title`, `skills`, `geoCountryCode` or `organizationSlugs`."
+			}
+		]
+	},
+	{
+		"displayName": "Title",
+		"name": "title",
+		"type": "string",
+		"default": "",
+		"description": "Words from the new job title, e.g. `engineer`. At least 3 characters. Leave empty only if you set Organization Ids or Geo City or Geo Country Code under Additional Fields instead.",
+		"placeholder": "e.g. engineer",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.jobChanges.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.jobChanges.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.jobChanges.search.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Event Type",
+				"name": "eventType",
+				"type": "options",
+				"options": [
+					{
+						"name": "Joined",
+						"value": "joined"
+					},
+					{
+						"name": "Left",
+						"value": "left"
+					},
+					{
+						"name": "Title Change",
+						"value": "title_change"
+					}
+				],
+				"default": "joined",
+				"description": "`joined`: started at a new employer. `left`: no longer at an employer. `title_change`: a new title at the same employer. Omit for all three."
+			},
+			{
+				"displayName": "Organization Ids",
+				"name": "organizationIds",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company IDs (`org_…`), up to 50: changes at any of them. A Data company lookup or search gives a company's ID.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Title",
+				"name": "title",
+				"type": "string",
+				"default": "",
+				"description": "Words from the new job title, e.g. `engineer`. At least 3 characters.",
+				"placeholder": "e.g. engineer"
+			},
+			{
+				"displayName": "Days Ago",
+				"name": "daysAgo",
+				"type": "number",
+				"default": 0,
+				"description": "Only changes seen in the last this many days, 1 to 365. Omit to search every change."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.jobChanges.search.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Event Type",
+				"name": "eventType",
+				"type": "options",
+				"options": [
+					{
+						"name": "Joined",
+						"value": "joined"
+					},
+					{
+						"name": "Left",
+						"value": "left"
+					},
+					{
+						"name": "Title Change",
+						"value": "title_change"
+					}
+				],
+				"default": "joined",
+				"description": "`joined`: started at a new employer. `left`: no longer at an employer. `title_change`: a new title at the same employer. Omit for all three."
+			},
+			{
+				"displayName": "Organization Ids",
+				"name": "organizationIds",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated company IDs (`org_…`), up to 50: changes at any of them. A Data company lookup or search gives a company's ID.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Days Ago",
+				"name": "daysAgo",
+				"type": "number",
+				"default": 0,
+				"description": "Only changes seen in the last this many days, 1 to 365. Omit to search every change."
+			}
+		]
+	},
+	{
+		"displayName": "Slug",
+		"name": "slug",
+		"type": "string",
+		"default": "",
+		"description": "The company's slug, the part after /company/ in its LinkedIn URL, e.g. `stripe`. The company page URL is accepted too. A slug can change: prefer `id`. Give `slug` or `id`, not both. Leave empty only if you set ID under Additional Fields instead.",
+		"placeholder": "e.g. stripe",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.get.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.get.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Slug",
+				"name": "slug",
+				"type": "string",
+				"default": "",
+				"description": "The company's slug, the part after /company/ in its LinkedIn URL, e.g. `stripe`. The company page URL is accepted too. A slug can change: prefer `id`. Give `slug` or `id`, not both.",
+				"placeholder": "e.g. stripe"
+			},
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The company's ID (`org_…`) from a Data company search, a position on a Data profile or a job change. It never changes. Give `id` or `slug`, not both.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.get.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The company's ID (`org_…`) from a Data company search, a position on a Data profile or a job change. It never changes. Give `id` or `slug`, not both.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			}
+		]
+	},
+	{
+		"displayName": "Name",
+		"name": "name",
+		"type": "string",
+		"default": "",
+		"description": "Words from the company's name, e.g. `stripe`. Partial match, at least 3 characters. `name` or `website` is required. Leave empty only if you set Website or Industries or Industries V2 or Hq City or Hq Country Code under Additional Fields instead.",
+		"placeholder": "e.g. stripe",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.companies.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.companies.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.companies.search.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Name",
+				"name": "name",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's name, e.g. `stripe`. Partial match, at least 3 characters. `name` or `website` is required.",
+				"placeholder": "e.g. stripe"
+			},
+			{
+				"displayName": "Website",
+				"name": "website",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's website address, e.g. `stripe.com`. Partial match, at least 3 characters. `name` or `website` is required."
+			},
+			{
+				"displayName": "Staff Count Min",
+				"name": "staffCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many employees on LinkedIn."
+			},
+			{
+				"displayName": "Staff Count Max",
+				"name": "staffCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "At most this many employees on LinkedIn. Must be greater than `staffCountMin` when both are set."
+			},
+			{
+				"displayName": "Follower Count Min",
+				"name": "followerCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many followers on the company's LinkedIn page."
+			},
+			{
+				"displayName": "Follower Count Max",
+				"name": "followerCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "At most this many followers. Must be greater than `followerCountMin` when both are set."
+			},
+			{
+				"displayName": "Industries",
+				"name": "industries",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's industry in LinkedIn's original list, e.g. `Computer Software` or `Banking`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Industries V2",
+				"name": "industriesV2",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's industry in LinkedIn's current list, e.g. `Technology, Information and Internet`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Hq City",
+				"name": "hqCity",
+				"type": "string",
+				"default": "",
+				"description": "City of the company's headquarters, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Hq Country Code",
+				"name": "hqCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country of the company's headquarters, as a two-letter ISO code, e.g. `GB`. Any case."
+			},
+			{
+				"displayName": "Founded",
+				"name": "founded",
+				"type": "number",
+				"default": 0,
+				"description": "Year the company was founded, matched exactly, e.g. `2010`."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.companies.search.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Website",
+				"name": "website",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's website address, e.g. `stripe.com`. Partial match, at least 3 characters. `name` or `website` is required."
+			},
+			{
+				"displayName": "Staff Count Min",
+				"name": "staffCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many employees on LinkedIn."
+			},
+			{
+				"displayName": "Staff Count Max",
+				"name": "staffCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "At most this many employees on LinkedIn. Must be greater than `staffCountMin` when both are set."
+			},
+			{
+				"displayName": "Follower Count Min",
+				"name": "followerCountMin",
+				"type": "number",
+				"default": 0,
+				"description": "At least this many followers on the company's LinkedIn page."
+			},
+			{
+				"displayName": "Follower Count Max",
+				"name": "followerCountMax",
+				"type": "number",
+				"default": 0,
+				"description": "At most this many followers. Must be greater than `followerCountMin` when both are set."
+			},
+			{
+				"displayName": "Industries",
+				"name": "industries",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's industry in LinkedIn's original list, e.g. `Computer Software` or `Banking`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Industries V2",
+				"name": "industriesV2",
+				"type": "string",
+				"default": "",
+				"description": "Words from the company's industry in LinkedIn's current list, e.g. `Technology, Information and Internet`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Hq City",
+				"name": "hqCity",
+				"type": "string",
+				"default": "",
+				"description": "City of the company's headquarters, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Hq Country Code",
+				"name": "hqCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country of the company's headquarters, as a two-letter ISO code, e.g. `GB`. Any case."
+			},
+			{
+				"displayName": "Founded",
+				"name": "founded",
+				"type": "number",
+				"default": 0,
+				"description": "Year the company was founded, matched exactly, e.g. `2010`."
+			}
+		]
+	},
+	{
+		"displayName": "Slug",
+		"name": "slug",
+		"type": "string",
+		"default": "",
+		"description": "The company's slug, the part after /company/ in its LinkedIn URL, e.g. `openai`. The company page URL is accepted too. A slug can change: prefer `companyId`. A slug that matches no company gives an empty list, charged like any completed list. Give `slug` or `companyId`, not both. Leave empty only if you set Company ID or Title or Geo Country Code or Geo City under Additional Fields instead.",
+		"placeholder": "e.g. stripe",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.employees.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.employees.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.employees.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Slug",
+				"name": "slug",
+				"type": "string",
+				"default": "",
+				"description": "The company's slug, the part after /company/ in its LinkedIn URL, e.g. `openai`. The company page URL is accepted too. A slug can change: prefer `companyId`. A slug that matches no company gives an empty list, charged like any completed list. Give `slug` or `companyId`, not both.",
+				"placeholder": "e.g. stripe"
+			},
+			{
+				"displayName": "Company ID",
+				"name": "companyId",
+				"type": "string",
+				"default": "",
+				"description": "The company's ID (`org_…`) from a Data company lookup or search, or from a position on a Data profile. It never changes. An ID that matches no company gives an empty list, charged like any completed list. Give `companyId` or `slug`, not both.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people who work there now. `false` (the default): former employees too."
+			},
+			{
+				"displayName": "Title",
+				"name": "title",
+				"type": "string",
+				"default": "",
+				"description": "Words from a job title held there, e.g. `software engineer` matches `Senior Software Engineer`. Partial match, any case, at least 3 characters.",
+				"placeholder": "e.g. engineer"
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Start Year",
+				"name": "startYear",
+				"type": "number",
+				"default": 0,
+				"description": "People who started there in this year, from 1900 to this year."
+			},
+			{
+				"displayName": "Start Month",
+				"name": "startMonth",
+				"type": "number",
+				"default": 0,
+				"description": "With `startYear`: people who started in this month of it, 1 to 12."
+			},
+			{
+				"displayName": "Sort",
+				"name": "sort",
+				"type": "options",
+				"options": [
+					{
+						"name": "Newest",
+						"value": "newest"
+					},
+					{
+						"name": "Oldest",
+						"value": "oldest"
+					},
+					{
+						"name": "Recently Left",
+						"value": "recently_left"
+					}
+				],
+				"default": "newest",
+				"description": "`newest`: the most recent starters first. `oldest`: the longest-serving first. `recently_left`: the most recent leavers first (needs `currentOnly=false`)."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.employees.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Company ID",
+				"name": "companyId",
+				"type": "string",
+				"default": "",
+				"description": "The company's ID (`org_…`) from a Data company lookup or search, or from a position on a Data profile. It never changes. An ID that matches no company gives an empty list, charged like any completed list. Give `companyId` or `slug`, not both.",
+				"placeholder": "e.g. org_bkvj6vpbnma7g"
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only people who work there now. `false` (the default): former employees too."
+			},
+			{
+				"displayName": "Title",
+				"name": "title",
+				"type": "string",
+				"default": "",
+				"description": "Words from a job title held there, e.g. `software engineer` matches `Senior Software Engineer`. Partial match, any case, at least 3 characters.",
+				"placeholder": "e.g. engineer"
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Start Year",
+				"name": "startYear",
+				"type": "number",
+				"default": 0,
+				"description": "People who started there in this year, from 1900 to this year."
+			},
+			{
+				"displayName": "Start Month",
+				"name": "startMonth",
+				"type": "number",
+				"default": 0,
+				"description": "With `startYear`: people who started in this month of it, 1 to 12."
+			},
+			{
+				"displayName": "Sort",
+				"name": "sort",
+				"type": "options",
+				"options": [
+					{
+						"name": "Newest",
+						"value": "newest"
+					},
+					{
+						"name": "Oldest",
+						"value": "oldest"
+					},
+					{
+						"name": "Recently Left",
+						"value": "recently_left"
+					}
+				],
+				"default": "newest",
+				"description": "`newest`: the most recent starters first. `oldest`: the longest-serving first. `recently_left`: the most recent leavers first (needs `currentOnly=false`)."
+			}
+		]
+	},
+	{
+		"displayName": "Normalized Name",
+		"name": "normalizedName",
+		"type": "string",
+		"default": "",
+		"description": "The institution's normalized name: its name in lower case, e.g. `stanford university`. Matched exactly, so `stanford` and `stanford university` are different records: take it from an institution search. Required.",
+		"placeholder": "e.g. stanford",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institution.get.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Name",
+		"name": "name",
+		"type": "string",
+		"default": "",
+		"description": "Words from the institution's name, e.g. `stanford`. Partial match, at least 3 characters. Each result's `normalizedName` and `id` work with the institution, alumni and people search routes.",
+		"placeholder": "e.g. stanford",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institutions.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institutions.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institutions.search.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			}
+		]
+	},
+	{
+		"displayName": "Institution ID",
+		"name": "institutionId",
+		"type": "string",
+		"default": "",
+		"description": "The institution's ID (`inst_…`) from an institution search or a profile's education. Prefer it to `normalizedName`, which can match a different record than you expect. Give `institutionId` or `normalizedName`, not both. Leave empty only if you set Normalized Name or Degree or Field of Study or Geo City or Geo Country Code under Additional Fields instead.",
+		"placeholder": "e.g. inst_krho3lvfc12f8",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institution.alumni.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institution.alumni.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institution.alumni.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Institution ID",
+				"name": "institutionId",
+				"type": "string",
+				"default": "",
+				"description": "The institution's ID (`inst_…`) from an institution search or a profile's education. Prefer it to `normalizedName`, which can match a different record than you expect. Give `institutionId` or `normalizedName`, not both.",
+				"placeholder": "e.g. inst_krho3lvfc12f8"
+			},
+			{
+				"displayName": "Normalized Name",
+				"name": "normalizedName",
+				"type": "string",
+				"default": "",
+				"description": "The institution's normalized name: its name in lower case, e.g. `stanford university`. Matched exactly, so `stanford` and `stanford university` are different records: take it from an institution search. Give `normalizedName` or `institutionId`, not both.",
+				"placeholder": "e.g. stanford"
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only current students, with no end year or one still to come. `false` (the default): alumni too."
+			},
+			{
+				"displayName": "Degree",
+				"name": "degree",
+				"type": "string",
+				"default": "",
+				"description": "Words from the degree, e.g. `Master` matches `Master of Science`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Field of Study",
+				"name": "fieldOfStudy",
+				"type": "string",
+				"default": "",
+				"description": "Words from the field of study, e.g. `Computer` matches `Computer Science`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Start Year Min",
+				"name": "startYearMin",
+				"type": "number",
+				"default": 0,
+				"description": "Started in this year or later, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "Start Year Max",
+				"name": "startYearMax",
+				"type": "number",
+				"default": 0,
+				"description": "Started in this year or earlier, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "End Year Min",
+				"name": "endYearMin",
+				"type": "number",
+				"default": 0,
+				"description": "Finished in this year or later, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "End Year Max",
+				"name": "endYearMax",
+				"type": "number",
+				"default": 0,
+				"description": "Finished in this year or earlier, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "Sort",
+				"name": "sort",
+				"type": "options",
+				"options": [
+					{
+						"name": "Newest",
+						"value": "newest"
+					},
+					{
+						"name": "Oldest",
+						"value": "oldest"
+					},
+					{
+						"name": "Recently Graduated",
+						"value": "recently_graduated"
+					}
+				],
+				"default": "newest",
+				"description": "`newest`: the latest starters first. `oldest`: the earliest starters first. `recently_graduated`: the latest to finish first."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.institution.alumni.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			},
+			{
+				"displayName": "Normalized Name",
+				"name": "normalizedName",
+				"type": "string",
+				"default": "",
+				"description": "The institution's normalized name: its name in lower case, e.g. `stanford university`. Matched exactly, so `stanford` and `stanford university` are different records: take it from an institution search. Give `normalizedName` or `institutionId`, not both.",
+				"placeholder": "e.g. stanford"
+			},
+			{
+				"displayName": "Current Only",
+				"name": "currentOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "`true`: only current students, with no end year or one still to come. `false` (the default): alumni too."
+			},
+			{
+				"displayName": "Degree",
+				"name": "degree",
+				"type": "string",
+				"default": "",
+				"description": "Words from the degree, e.g. `Master` matches `Master of Science`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Field of Study",
+				"name": "fieldOfStudy",
+				"type": "string",
+				"default": "",
+				"description": "Words from the field of study, e.g. `Computer` matches `Computer Science`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo City",
+				"name": "geoCity",
+				"type": "string",
+				"default": "",
+				"description": "City the person lives in now, e.g. `London`. Partial match, at least 3 characters."
+			},
+			{
+				"displayName": "Geo Country Code",
+				"name": "geoCountryCode",
+				"type": "string",
+				"default": "",
+				"description": "Country the person lives in now, as a two-letter ISO code, e.g. `GB` or `US`. Any case."
+			},
+			{
+				"displayName": "Start Year Min",
+				"name": "startYearMin",
+				"type": "number",
+				"default": 0,
+				"description": "Started in this year or later, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "Start Year Max",
+				"name": "startYearMax",
+				"type": "number",
+				"default": 0,
+				"description": "Started in this year or earlier, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "End Year Min",
+				"name": "endYearMin",
+				"type": "number",
+				"default": 0,
+				"description": "Finished in this year or later, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "End Year Max",
+				"name": "endYearMax",
+				"type": "number",
+				"default": 0,
+				"description": "Finished in this year or earlier, from 1900 to 10 years from now."
+			},
+			{
+				"displayName": "Sort",
+				"name": "sort",
+				"type": "options",
+				"options": [
+					{
+						"name": "Newest",
+						"value": "newest"
+					},
+					{
+						"name": "Oldest",
+						"value": "oldest"
+					},
+					{
+						"name": "Recently Graduated",
+						"value": "recently_graduated"
+					}
+				],
+				"default": "newest",
+				"description": "`newest`: the latest starters first. `oldest`: the earliest starters first. `recently_graduated`: the latest to finish first."
+			}
+		]
+	},
+	{
+		"displayName": "ID",
+		"name": "id",
+		"type": "string",
+		"default": "",
+		"description": "The skill's identifier (`skl_…`), from a skill search or a skill on a profile.",
+		"placeholder": "e.g. skl_mcbc8v59fgff4",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.skill.get.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Name",
+		"name": "name",
+		"type": "string",
+		"default": "",
+		"description": "Words from the skill's name, e.g. `python`. Partial match, at least 3 characters. Each result's `normalizedName` works in the people search's `skills` filter.",
+		"placeholder": "e.g. python",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.skills.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.skills.search.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.skills.search.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1 to 10000. Default 1. Or follow `page.nextCursor`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "Results per page, 1 to 50. Default 20."
+			}
+		]
+	},
+	{
+		"displayName": "Slug",
+		"name": "slug",
+		"type": "string",
+		"default": "",
+		"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't. Leave empty only if you set ID under Additional Fields instead.",
+		"placeholder": "e.g. openai",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.workforce.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.workforce.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			},
+			{
+				"displayName": "Slug",
+				"name": "slug",
+				"type": "string",
+				"default": "",
+				"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't.",
+				"placeholder": "e.g. openai"
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.workforce.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			}
+		]
+	},
+	{
+		"displayName": "Slug",
+		"name": "slug",
+		"type": "string",
+		"default": "",
+		"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't. Leave empty only if you set ID or Keys or From or To under Additional Fields instead.",
+		"placeholder": "e.g. openai",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.headcount.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.headcount.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			},
+			{
+				"displayName": "Slug",
+				"name": "slug",
+				"type": "string",
+				"default": "",
+				"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't.",
+				"placeholder": "e.g. openai"
+			},
+			{
+				"displayName": "By",
+				"name": "by",
+				"type": "options",
+				"options": [
+					{
+						"name": "Total",
+						"value": "total"
+					},
+					{
+						"name": "Department",
+						"value": "department"
+					},
+					{
+						"name": "Seniority",
+						"value": "seniority"
+					},
+					{
+						"name": "Country",
+						"value": "country"
+					}
+				],
+				"default": "total",
+				"description": "How to split the series: `total` (the default: one group, `all`), `department`, `seniority` or `country` (where people live). Each split returns one group per key."
+			},
+			{
+				"displayName": "Keys",
+				"name": "keys",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated keys to return, only with `by=department`, `by=seniority` or `by=country`; omit for all of them. Departments: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`. Seniority levels: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`. Countries (up to 50): 2-letter country codes such as `US`, plus `other` and `unclassified`. Any case.",
+				"placeholder": "e.g. engineering,sales"
+			},
+			{
+				"displayName": "From",
+				"name": "from",
+				"type": "string",
+				"default": "",
+				"description": "First month, `YYYY-MM`, 2010-01 or later. Defaults to 23 months before `to`, giving 24 months.",
+				"placeholder": "e.g. 2025-01"
+			},
+			{
+				"displayName": "To",
+				"name": "to",
+				"type": "string",
+				"default": "",
+				"description": "Last month, `YYYY-MM`, up to the current month. Defaults to the current month, which is partial.",
+				"placeholder": "e.g. 2025-12"
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.headcount.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			},
+			{
+				"displayName": "By",
+				"name": "by",
+				"type": "options",
+				"options": [
+					{
+						"name": "Total",
+						"value": "total"
+					},
+					{
+						"name": "Department",
+						"value": "department"
+					},
+					{
+						"name": "Seniority",
+						"value": "seniority"
+					},
+					{
+						"name": "Country",
+						"value": "country"
+					}
+				],
+				"default": "total",
+				"description": "How to split the series: `total` (the default: one group, `all`), `department`, `seniority` or `country` (where people live). Each split returns one group per key."
+			},
+			{
+				"displayName": "Keys",
+				"name": "keys",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated keys to return, only with `by=department`, `by=seniority` or `by=country`; omit for all of them. Departments: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`. Seniority levels: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`. Countries (up to 50): 2-letter country codes such as `US`, plus `other` and `unclassified`. Any case.",
+				"placeholder": "e.g. engineering,sales"
+			},
+			{
+				"displayName": "From",
+				"name": "from",
+				"type": "string",
+				"default": "",
+				"description": "First month, `YYYY-MM`, 2010-01 or later. Defaults to 23 months before `to`, giving 24 months.",
+				"placeholder": "e.g. 2025-01"
+			},
+			{
+				"displayName": "To",
+				"name": "to",
+				"type": "string",
+				"default": "",
+				"description": "Last month, `YYYY-MM`, up to the current month. Defaults to the current month, which is partial.",
+				"placeholder": "e.g. 2025-12"
+			}
+		]
+	},
+	{
+		"displayName": "Slug",
+		"name": "slug",
+		"type": "string",
+		"default": "",
+		"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't. Leave empty only if you set ID under Additional Fields instead.",
+		"placeholder": "e.g. openai",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.talentFlows.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.talentFlows.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			},
+			{
+				"displayName": "Slug",
+				"name": "slug",
+				"type": "string",
+				"default": "",
+				"description": "The organization's LinkedIn slug, such as `openai` for linkedin.com/company/openai. A company page URL is accepted. Slugs can change; `id` doesn't.",
+				"placeholder": "e.g. openai"
+			},
+			{
+				"displayName": "Direction",
+				"name": "direction",
+				"type": "options",
+				"options": [
+					{
+						"name": "Out",
+						"value": "out"
+					},
+					{
+						"name": "In",
+						"value": "in"
+					}
+				],
+				"default": "out",
+				"description": "`out` (the default): where people went after leaving. `in`: where people came from before joining."
+			},
+			{
+				"displayName": "From Year",
+				"name": "fromYear",
+				"type": "number",
+				"default": 0,
+				"description": "First year counted, 2010 or later. Defaults to two years before `toYear`. A move counts in the year the person started at the new organization."
+			},
+			{
+				"displayName": "To Year",
+				"name": "toYear",
+				"type": "number",
+				"default": 0,
+				"description": "Last year counted, up to the current year, which is partial. Defaults to the current year."
+			},
+			{
+				"displayName": "Department",
+				"name": "department",
+				"type": "options",
+				"options": [
+					{
+						"name": "Engineering",
+						"value": "engineering"
+					},
+					{
+						"name": "Research Science",
+						"value": "research_science"
+					},
+					{
+						"name": "Data Ml",
+						"value": "data_ml"
+					},
+					{
+						"name": "Product",
+						"value": "product"
+					},
+					{
+						"name": "Design",
+						"value": "design"
+					},
+					{
+						"name": "It Security",
+						"value": "it_security"
+					},
+					{
+						"name": "Sales",
+						"value": "sales"
+					},
+					{
+						"name": "Marketing",
+						"value": "marketing"
+					},
+					{
+						"name": "Customer Success Support",
+						"value": "customer_success_support"
+					},
+					{
+						"name": "Consulting Services",
+						"value": "consulting_services"
+					},
+					{
+						"name": "Operations",
+						"value": "operations"
+					},
+					{
+						"name": "Finance",
+						"value": "finance"
+					},
+					{
+						"name": "Legal",
+						"value": "legal"
+					},
+					{
+						"name": "People Hr",
+						"value": "people_hr"
+					},
+					{
+						"name": "Education",
+						"value": "education"
+					},
+					{
+						"name": "Healthcare",
+						"value": "healthcare"
+					},
+					{
+						"name": "Retail Hospitality",
+						"value": "retail_hospitality"
+					},
+					{
+						"name": "Skilled Trades Manufacturing",
+						"value": "skilled_trades_manufacturing"
+					},
+					{
+						"name": "Other",
+						"value": "other"
+					},
+					{
+						"name": "Unclassified",
+						"value": "unclassified"
+					}
+				],
+				"default": "engineering",
+				"description": "Only people whose last role at the organization they left was in this department: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`."
+			},
+			{
+				"displayName": "Seniority",
+				"name": "seniority",
+				"type": "options",
+				"options": [
+					{
+						"name": "Intern",
+						"value": "intern"
+					},
+					{
+						"name": "Junior",
+						"value": "junior"
+					},
+					{
+						"name": "Mid",
+						"value": "mid"
+					},
+					{
+						"name": "Senior Ic",
+						"value": "senior_ic"
+					},
+					{
+						"name": "Manager",
+						"value": "manager"
+					},
+					{
+						"name": "Director",
+						"value": "director"
+					},
+					{
+						"name": "Vp",
+						"value": "vp"
+					},
+					{
+						"name": "C Suite",
+						"value": "c_suite"
+					},
+					{
+						"name": "Unclassified",
+						"value": "unclassified"
+					}
+				],
+				"default": "intern",
+				"description": "Only people whose last role at the organization they left was at this level: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "How many organizations to return, 1–50."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.company.talentFlows.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "ID",
+				"name": "id",
+				"type": "string",
+				"default": "",
+				"description": "The organization's permanent Data identifier, `org_…`, as the Data company lookup and the other workforce endpoints return it. Prefer it to `slug`: it never changes.",
+				"placeholder": "e.g. org_7mnq57jcum6v2"
+			},
+			{
+				"displayName": "Direction",
+				"name": "direction",
+				"type": "options",
+				"options": [
+					{
+						"name": "Out",
+						"value": "out"
+					},
+					{
+						"name": "In",
+						"value": "in"
+					}
+				],
+				"default": "out",
+				"description": "`out` (the default): where people went after leaving. `in`: where people came from before joining."
+			},
+			{
+				"displayName": "From Year",
+				"name": "fromYear",
+				"type": "number",
+				"default": 0,
+				"description": "First year counted, 2010 or later. Defaults to two years before `toYear`. A move counts in the year the person started at the new organization."
+			},
+			{
+				"displayName": "To Year",
+				"name": "toYear",
+				"type": "number",
+				"default": 0,
+				"description": "Last year counted, up to the current year, which is partial. Defaults to the current year."
+			},
+			{
+				"displayName": "Department",
+				"name": "department",
+				"type": "options",
+				"options": [
+					{
+						"name": "Engineering",
+						"value": "engineering"
+					},
+					{
+						"name": "Research Science",
+						"value": "research_science"
+					},
+					{
+						"name": "Data Ml",
+						"value": "data_ml"
+					},
+					{
+						"name": "Product",
+						"value": "product"
+					},
+					{
+						"name": "Design",
+						"value": "design"
+					},
+					{
+						"name": "It Security",
+						"value": "it_security"
+					},
+					{
+						"name": "Sales",
+						"value": "sales"
+					},
+					{
+						"name": "Marketing",
+						"value": "marketing"
+					},
+					{
+						"name": "Customer Success Support",
+						"value": "customer_success_support"
+					},
+					{
+						"name": "Consulting Services",
+						"value": "consulting_services"
+					},
+					{
+						"name": "Operations",
+						"value": "operations"
+					},
+					{
+						"name": "Finance",
+						"value": "finance"
+					},
+					{
+						"name": "Legal",
+						"value": "legal"
+					},
+					{
+						"name": "People Hr",
+						"value": "people_hr"
+					},
+					{
+						"name": "Education",
+						"value": "education"
+					},
+					{
+						"name": "Healthcare",
+						"value": "healthcare"
+					},
+					{
+						"name": "Retail Hospitality",
+						"value": "retail_hospitality"
+					},
+					{
+						"name": "Skilled Trades Manufacturing",
+						"value": "skilled_trades_manufacturing"
+					},
+					{
+						"name": "Other",
+						"value": "other"
+					},
+					{
+						"name": "Unclassified",
+						"value": "unclassified"
+					}
+				],
+				"default": "engineering",
+				"description": "Only people whose last role at the organization they left was in this department: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`."
+			},
+			{
+				"displayName": "Seniority",
+				"name": "seniority",
+				"type": "options",
+				"options": [
+					{
+						"name": "Intern",
+						"value": "intern"
+					},
+					{
+						"name": "Junior",
+						"value": "junior"
+					},
+					{
+						"name": "Mid",
+						"value": "mid"
+					},
+					{
+						"name": "Senior Ic",
+						"value": "senior_ic"
+					},
+					{
+						"name": "Manager",
+						"value": "manager"
+					},
+					{
+						"name": "Director",
+						"value": "director"
+					},
+					{
+						"name": "Vp",
+						"value": "vp"
+					},
+					{
+						"name": "C Suite",
+						"value": "c_suite"
+					},
+					{
+						"name": "Unclassified",
+						"value": "unclassified"
+					}
+				],
+				"default": "intern",
+				"description": "Only people whose last role at the organization they left was at this level: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "How many organizations to return, 1–50."
+			}
+		]
+	},
+	{
+		"displayName": "Country",
+		"name": "country",
+		"type": "string",
+		"default": "",
+		"description": "Index of organizations headquartered in this country: a 2-letter country code such as `GB`, any case. `list=countries` gives every accepted code. A value outside the `list` answer is a charged `not_found`; fetch the list first. Leave empty only if you set Industry or Keys or From or To under Additional Fields instead.",
+		"placeholder": "e.g. GB",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.indexes.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.indexes.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Country",
+				"name": "country",
+				"type": "string",
+				"default": "",
+				"description": "Index of organizations headquartered in this country: a 2-letter country code such as `GB`, any case. `list=countries` gives every accepted code. A value outside the `list` answer is a charged `not_found`; fetch the list first.",
+				"placeholder": "e.g. GB"
+			},
+			{
+				"displayName": "Industry",
+				"name": "industry",
+				"type": "string",
+				"default": "",
+				"description": "Index of one industry, by its exact name, such as `Software Development`. `list=industries` gives every accepted name. A value outside the `list` answer is a charged `not_found`; fetch the list first.",
+				"placeholder": "e.g. Software Development"
+			},
+			{
+				"displayName": "List",
+				"name": "list",
+				"type": "options",
+				"options": [
+					{
+						"name": "Countries",
+						"value": "countries"
+					},
+					{
+						"name": "Industries",
+						"value": "industries"
+					}
+				],
+				"default": "countries",
+				"description": "`countries` or `industries`: returns the values `country` or `industry` accept, in `names`, instead of an index."
+			},
+			{
+				"displayName": "By",
+				"name": "by",
+				"type": "options",
+				"options": [
+					{
+						"name": "Total",
+						"value": "total"
+					},
+					{
+						"name": "Department",
+						"value": "department"
+					},
+					{
+						"name": "Seniority",
+						"value": "seniority"
+					},
+					{
+						"name": "Country",
+						"value": "country"
+					}
+				],
+				"default": "total",
+				"description": "How to split the series: `total` (the default: one group, `all`), `department`, `seniority` or `country` (where people live). Each split returns one group per key."
+			},
+			{
+				"displayName": "Keys",
+				"name": "keys",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated keys to return, only with `by=department`, `by=seniority` or `by=country`; omit for all of them. Departments: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`. Seniority levels: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`. Countries (up to 50): 2-letter country codes such as `US`, plus `other` and `unclassified`. Any case.",
+				"placeholder": "e.g. engineering,sales"
+			},
+			{
+				"displayName": "From",
+				"name": "from",
+				"type": "string",
+				"default": "",
+				"description": "First month, `YYYY-MM`, 2010-01 or later. Defaults to 23 months before `to`, giving 24 months.",
+				"placeholder": "e.g. 2025-01"
+			},
+			{
+				"displayName": "To",
+				"name": "to",
+				"type": "string",
+				"default": "",
+				"description": "Last month, `YYYY-MM`, up to the current month. Defaults to the current month, which is partial.",
+				"placeholder": "e.g. 2025-12"
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.indexes.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Industry",
+				"name": "industry",
+				"type": "string",
+				"default": "",
+				"description": "Index of one industry, by its exact name, such as `Software Development`. `list=industries` gives every accepted name. A value outside the `list` answer is a charged `not_found`; fetch the list first.",
+				"placeholder": "e.g. Software Development"
+			},
+			{
+				"displayName": "List",
+				"name": "list",
+				"type": "options",
+				"options": [
+					{
+						"name": "Countries",
+						"value": "countries"
+					},
+					{
+						"name": "Industries",
+						"value": "industries"
+					}
+				],
+				"default": "countries",
+				"description": "`countries` or `industries`: returns the values `country` or `industry` accept, in `names`, instead of an index."
+			},
+			{
+				"displayName": "By",
+				"name": "by",
+				"type": "options",
+				"options": [
+					{
+						"name": "Total",
+						"value": "total"
+					},
+					{
+						"name": "Department",
+						"value": "department"
+					},
+					{
+						"name": "Seniority",
+						"value": "seniority"
+					},
+					{
+						"name": "Country",
+						"value": "country"
+					}
+				],
+				"default": "total",
+				"description": "How to split the series: `total` (the default: one group, `all`), `department`, `seniority` or `country` (where people live). Each split returns one group per key."
+			},
+			{
+				"displayName": "Keys",
+				"name": "keys",
+				"type": "string",
+				"default": "",
+				"description": "Comma-separated keys to return, only with `by=department`, `by=seniority` or `by=country`; omit for all of them. Departments: `engineering`, `research_science`, `data_ml`, `product`, `design`, `it_security`, `sales`, `marketing`, `customer_success_support`, `consulting_services`, `operations`, `finance`, `legal`, `people_hr`, `education`, `healthcare`, `retail_hospitality`, `skilled_trades_manufacturing`, `other`, `unclassified`. Seniority levels: `intern`, `junior`, `mid`, `senior_ic`, `manager`, `director`, `vp`, `c_suite`, `unclassified`. Countries (up to 50): 2-letter country codes such as `US`, plus `other` and `unclassified`. Any case.",
+				"placeholder": "e.g. engineering,sales"
+			},
+			{
+				"displayName": "From",
+				"name": "from",
+				"type": "string",
+				"default": "",
+				"description": "First month, `YYYY-MM`, 2010-01 or later. Defaults to 23 months before `to`, giving 24 months.",
+				"placeholder": "e.g. 2025-01"
+			},
+			{
+				"displayName": "To",
+				"name": "to",
+				"type": "string",
+				"default": "",
+				"description": "Last month, `YYYY-MM`, up to the current month. Defaults to the current month, which is partial.",
+				"placeholder": "e.g. 2025-12"
+			}
+		]
+	},
+	{
+		"displayName": "Board",
+		"name": "board",
+		"type": "options",
+		"options": [
+			{
+				"name": "Growing",
+				"value": "growing"
+			},
+			{
+				"name": "Shrinking",
+				"value": "shrinking"
+			},
+			{
+				"name": "Layoffs",
+				"value": "layoffs"
+			},
+			{
+				"name": "Magnets",
+				"value": "magnets"
+			},
+			{
+				"name": "Hirers",
+				"value": "hirers"
+			}
+		],
+		"default": "growing",
+		"description": "The leaderboard. `growing`: fastest headcount growth. `shrinking`: fastest headcount decline. `layoffs`: departures running furthest above the organization's own usual pace. `magnets`: most people won from other organizations last calendar year. `hirers`: most hires over the latest settled 12 months.",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.rankings.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.rankings.v2"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Country",
+				"name": "country",
+				"type": "string",
+				"default": "",
+				"description": "Only organizations headquartered in this country: a 2-letter country code such as `US`, any case. Omit for the worldwide leaderboard. A country with no leaderboard is a charged `not_found`.",
+				"placeholder": "e.g. GB"
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 20,
+				"description": "How many organizations to return from rank 1, 1–50."
+			}
+		]
+	},
+	{
+		"displayName": "Limit",
+		"name": "limit",
+		"type": "number",
+		"default": 1000,
+		"description": "Organizations per page, 1–10,000. 1,000 by default.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.companies.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.companies.v2"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.companies.v2"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Min Staff",
+				"name": "minStaff",
+				"type": "number",
+				"default": 50,
+				"description": "Only organizations with at least this many current employees we see: 10 or more, 50 by default."
+			},
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1."
+			},
+			{
+				"displayName": "Limit",
+				"name": "limit",
+				"type": "number",
+				"default": 1000,
+				"description": "Organizations per page, 1–10,000. 1,000 by default."
+			}
+		]
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"linkedin"
+				],
+				"operation": [
+					"linkedin.data.workforce.companies.v2"
+				],
+				"@version": [
+					{
+						"_cnd": {
+							"gte": 2
+						}
+					}
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Min Staff",
+				"name": "minStaff",
+				"type": "number",
+				"default": 50,
+				"description": "Only organizations with at least this many current employees we see: 10 or more, 50 by default."
+			},
+			{
+				"displayName": "Page",
+				"name": "page",
+				"type": "number",
+				"default": 1,
+				"description": "Page number, from 1."
+			}
+		]
+	},
+	{
 		"displayName": "URL",
 		"name": "url",
 		"type": "string",
 		"default": "",
-		"description": "LinkedIn company page URL for this lookup. School and organization-guest pages are not supported; use `GET /v2/linkedin/organizations/resolve` or `GET /v2/linkedin/organizations`.",
-		"placeholder": "e.g. https://www.linkedin.com/company/google/",
+		"description": "LinkedIn company page URL for this lookup. A `/company/` URL that belongs to a school returns the school's page in the same fields. `/school/` and organization-guest URLs are not accepted; use `GET /v2/linkedin/organizations` with the URL as `slug`.",
+		"placeholder": "e.g. https://www.linkedin.com/company/shopify/",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -2843,7 +6352,7 @@ export const linkedin: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public permalink to the post or article.",
-		"placeholder": "e.g. https://www.linkedin.com/posts/sundarpichai_small-businesses-are-the-engine-of-the-american-share-7449849038398697472-iNtG",
+		"placeholder": "e.g. https://www.linkedin.com/posts/bubble_fourteen-years-fourteen-makers-activity-7491522044476637184-7QTB",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -3146,7 +6655,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "startDate",
 				"type": "string",
 				"default": "",
-				"description": "Optional start date filter in YYYY-MM-DD format.",
+				"description": "Optional start date filter in YYYY-MM-DD format. Pass it with endDate. LinkedIn accepts dates from one year ago.",
 				"placeholder": "e.g. 2025-10-01"
 			},
 			{
@@ -3154,7 +6663,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "endDate",
 				"type": "string",
 				"default": "",
-				"description": "Optional end date filter in YYYY-MM-DD format.",
+				"description": "Optional end date filter in YYYY-MM-DD format. Pass it with startDate. LinkedIn accepts dates up to yesterday (UTC): an endDate of today searches up to yesterday.",
 				"placeholder": "e.g. 2026-03-31"
 			}
 		]
@@ -3210,7 +6719,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "startDate",
 				"type": "string",
 				"default": "",
-				"description": "Optional start date filter in YYYY-MM-DD format.",
+				"description": "Optional start date filter in YYYY-MM-DD format. Pass it with endDate. LinkedIn accepts dates from one year ago.",
 				"placeholder": "e.g. 2025-10-01"
 			},
 			{
@@ -3218,7 +6727,7 @@ export const linkedin: INodeProperties[] = [
 				"name": "endDate",
 				"type": "string",
 				"default": "",
-				"description": "Optional end date filter in YYYY-MM-DD format.",
+				"description": "Optional end date filter in YYYY-MM-DD format. Pass it with startDate. LinkedIn accepts dates up to yesterday (UTC): an endDate of today searches up to yesterday.",
 				"placeholder": "e.g. 2026-03-31"
 			}
 		]

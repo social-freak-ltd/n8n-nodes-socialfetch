@@ -20,19 +20,19 @@ export const trustpilot: INodeProperties[] = [
 				"name": "Business Search",
 				"value": "trustpilot.businesses.search",
 				"action": "Search Trustpilot businesses",
-				"description": "Search Trustpilot for businesses by name or keyword, with each one's domain, TrustScore, review count, location and contact details."
+				"description": "Search Trustpilot for businesses by name or keyword."
 			},
 			{
 				"name": "Business",
 				"value": "trustpilot.business.get",
 				"action": "Get Trustpilot business",
-				"description": "Get a business's Trustpilot profile: TrustScore, review counts by star and language, categories, contact details, reply behaviour, review summary and similar businesses."
+				"description": "Get a business's Trustpilot profile by domain."
 			},
 			{
 				"name": "Business Reviews",
 				"value": "trustpilot.business.reviews.list",
 				"action": "List Trustpilot business reviews",
-				"description": "List a business's Trustpilot reviews with text, rating, dates, reviewer and the business's reply, filtered by stars, language, period, topic or text."
+				"description": "List a business's Trustpilot reviews."
 			}
 		]
 	},
@@ -180,7 +180,7 @@ export const trustpilot: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The business's Trustpilot domain, e.g. `www.amazon.com` (`domain` in search results), or its Trustpilot page URL. Trustpilot moves a domain to the form it lists, so `amazon.com` answers as `www.amazon.com`.",
-		"placeholder": "e.g. www.amazon.com",
+		"placeholder": "e.g. www.revolut.com",
 		"required": true,
 		"displayOptions": {
 			"show": {

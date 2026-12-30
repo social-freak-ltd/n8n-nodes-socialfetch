@@ -54,7 +54,7 @@ export const threads: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Threads handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. trendspider",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -73,7 +73,7 @@ export const threads: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Threads handle whose posts should be listed.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. trendspider",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -238,7 +238,7 @@ export const threads: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search query text for Threads users.",
-		"placeholder": "e.g. shams",
+		"placeholder": "e.g. zuck",
 		"required": true,
 		"displayOptions": {
 			"show": {

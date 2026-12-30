@@ -20,25 +20,25 @@ export const walmart: INodeProperties[] = [
 				"name": "Product",
 				"value": "walmart.product.get",
 				"action": "Get Walmart product",
-				"description": "Get a Walmart product with its price, seller, offers by condition, specifications, variants and rating."
+				"description": "Get a Walmart product by id or URL."
 			},
 			{
 				"name": "Product Reviews",
 				"value": "walmart.product.reviews.list",
 				"action": "List Walmart product reviews",
-				"description": "List reviews of a Walmart product with ratings, reviewer details, photos and review statistics."
+				"description": "List reviews for a Walmart product."
 			},
 			{
 				"name": "Search",
 				"value": "walmart.search.list",
 				"action": "Search Walmart products",
-				"description": "Search Walmart products by keyword, with prices, ratings, sellers and paging."
+				"description": "Search Walmart products by keyword."
 			},
 			{
 				"name": "Category Products",
 				"value": "walmart.category.products.list",
 				"action": "List Walmart category products",
-				"description": "List the products in a Walmart category, with prices, ratings, sellers and paging."
+				"description": "List products in a Walmart category."
 			}
 		]
 	},

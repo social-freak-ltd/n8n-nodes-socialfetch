@@ -20,7 +20,7 @@ export const stackOverflow: INodeProperties[] = [
 				"name": "Question",
 				"value": "stack_overflow.question.get",
 				"action": "Get Stack Overflow question",
-				"description": "Get a Stack Overflow question with its text, tags, votes, closed or locked state and, if asked, its answers and comments."
+				"description": "Get a Stack Overflow question by id, optionally with its answers and comments."
 			},
 			{
 				"name": "Questions by ID",
@@ -50,7 +50,7 @@ export const stackOverflow: INodeProperties[] = [
 				"name": "Answers",
 				"value": "stack_overflow.question.answers.list",
 				"action": "List Stack Overflow question answers",
-				"description": "List the answers to a Stack Overflow question by votes, activity or time, with their text and, if asked, their comments."
+				"description": "List the answers to a Stack Overflow question by votes, activity or time."
 			},
 			{
 				"name": "Comments",
@@ -74,7 +74,7 @@ export const stackOverflow: INodeProperties[] = [
 				"name": "Timeline",
 				"value": "stack_overflow.post.timeline.list",
 				"action": "List Stack Overflow post timeline",
-				"description": "List everything that happened to a Stack Overflow post: edits, locks, answers, comments, votes and reviews."
+				"description": "List the activity timeline of a Stack Overflow post."
 			},
 			{
 				"name": "Citation",
@@ -86,7 +86,7 @@ export const stackOverflow: INodeProperties[] = [
 				"name": "User",
 				"value": "stack_overflow.user.get",
 				"action": "Get Stack Overflow user",
-				"description": "Get a Stack Overflow user's profile: reputation, badges, activity counts, location, website and profile text."
+				"description": "Get a Stack Overflow user's profile."
 			},
 			{
 				"name": "Users by ID",
@@ -146,7 +146,7 @@ export const stackOverflow: INodeProperties[] = [
 				"name": "Tag",
 				"value": "stack_overflow.tag.get",
 				"action": "Get Stack Overflow tag",
-				"description": "Get a Stack Overflow tag with its description, synonyms, related tags and best answerers."
+				"description": "Get a Stack Overflow tag by name."
 			},
 			{
 				"name": "Sites",

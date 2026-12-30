@@ -20,7 +20,7 @@ export const linktree: INodeProperties[] = [
 				"name": "Profile",
 				"value": "linktree.profile.get",
 				"action": "Get Linktree profile",
-				"description": "Get a public Linktree profile by handle, including links and socials."
+				"description": "Get a public Linktree profile by handle."
 			}
 		]
 	},

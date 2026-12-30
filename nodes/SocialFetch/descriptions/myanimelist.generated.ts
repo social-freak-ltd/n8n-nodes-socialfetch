@@ -20,13 +20,13 @@ export const myanimelist: INodeProperties[] = [
 				"name": "Anime Title",
 				"value": "myanimelist.anime.get",
 				"action": "Get MyAnimeList anime title",
-				"description": "Get a MyAnimeList anime title with its information rows, statistics, synopsis and related titles."
+				"description": "Get a MyAnimeList anime title by id."
 			},
 			{
 				"name": "Manga Title",
 				"value": "myanimelist.manga.get",
 				"action": "Get MyAnimeList manga title",
-				"description": "Get a MyAnimeList manga title with its information rows, statistics, synopsis and related titles."
+				"description": "Get a MyAnimeList manga title by id."
 			},
 			{
 				"name": "Anime Cast and Staff",
@@ -56,13 +56,13 @@ export const myanimelist: INodeProperties[] = [
 				"name": "Anime Reviews",
 				"value": "myanimelist.anime.reviews.list",
 				"action": "List MyAnimeList anime reviews",
-				"description": "List MyAnimeList anime reviews with ratings, reactions, tags and full text."
+				"description": "List reviews for a MyAnimeList anime title."
 			},
 			{
 				"name": "Manga Reviews",
 				"value": "myanimelist.manga.reviews.list",
 				"action": "List MyAnimeList manga reviews",
-				"description": "List MyAnimeList manga reviews with ratings, reactions, tags and full text."
+				"description": "List reviews for a MyAnimeList manga title."
 			},
 			{
 				"name": "Anime Recommendations",
@@ -80,13 +80,13 @@ export const myanimelist: INodeProperties[] = [
 				"name": "Anime Episodes",
 				"value": "myanimelist.anime.episodes.list",
 				"action": "List MyAnimeList anime episodes",
-				"description": "List a MyAnimeList anime's episodes with titles, air dates and filler marks."
+				"description": "List episodes of a MyAnimeList anime title."
 			},
 			{
 				"name": "Anime Episode",
 				"value": "myanimelist.anime.episode.get",
 				"action": "Get MyAnimeList anime episode",
-				"description": "Get one MyAnimeList anime episode with its synopsis, cast and discussion link."
+				"description": "Get a MyAnimeList anime episode."
 			},
 			{
 				"name": "Anime Pictures",
@@ -188,19 +188,19 @@ export const myanimelist: INodeProperties[] = [
 				"name": "User Profile",
 				"value": "myanimelist.user.get",
 				"action": "Get public MyAnimeList profile",
-				"description": "Get a public MyAnimeList profile with statistics, favourites and activity."
+				"description": "Get a public MyAnimeList user profile."
 			},
 			{
 				"name": "User Anime List",
 				"value": "myanimelist.user.anime_list.list",
 				"action": "List MyAnimeList user anime list",
-				"description": "List a public MyAnimeList user's anime list with scores, tags and notes."
+				"description": "List a MyAnimeList user's public anime list."
 			},
 			{
 				"name": "User Manga List",
 				"value": "myanimelist.user.manga_list.list",
 				"action": "List MyAnimeList user manga list",
-				"description": "List a public MyAnimeList user's manga list with scores, tags and notes."
+				"description": "List a MyAnimeList user's public manga list."
 			},
 			{
 				"name": "User Activity",
@@ -224,7 +224,7 @@ export const myanimelist: INodeProperties[] = [
 				"name": "Club",
 				"value": "myanimelist.club.get",
 				"action": "Get MyAnimeList club",
-				"description": "Get a MyAnimeList club with its description, members and topics."
+				"description": "Get a MyAnimeList club by id."
 			},
 			{
 				"name": "Interest Stack",
@@ -772,7 +772,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text. At least three characters, or one or more Chinese or Japanese characters.",
-		"placeholder": "e.g. naruto",
+		"placeholder": "e.g. love",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1329,7 +1329,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public MyAnimeList member name, e.g. `TheLlama`.",
-		"placeholder": "e.g. TheLlama",
+		"placeholder": "e.g. bordo12",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1348,7 +1348,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public MyAnimeList member name, e.g. `TheLlama`.",
-		"placeholder": "e.g. TheLlama",
+		"placeholder": "e.g. bordo12",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1410,7 +1410,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public MyAnimeList member name, e.g. `TheLlama`.",
-		"placeholder": "e.g. TheLlama",
+		"placeholder": "e.g. MrBadguyy",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1472,7 +1472,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public MyAnimeList member name, e.g. `TheLlama`.",
-		"placeholder": "e.g. TheLlama",
+		"placeholder": "e.g. bordo12",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1531,7 +1531,7 @@ export const myanimelist: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public MyAnimeList member name, e.g. `TheLlama`.",
-		"placeholder": "e.g. TheLlama",
+		"placeholder": "e.g. bordo12",
 		"required": true,
 		"displayOptions": {
 			"show": {

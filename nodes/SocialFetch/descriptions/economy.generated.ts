@@ -38,13 +38,13 @@ export const economy: INodeProperties[] = [
 				"name": "Government Contracts",
 				"value": "economy.government_contracts.search",
 				"action": "Search US federal contract awards",
-				"description": "Search US federal contract awards by recipient, keyword, NAICS, PSC and state: amount, agency, dates, codes and places, up to 100 a page with a cursor."
+				"description": "Search US federal contract awards by recipient, keyword, NAICS, PSC or state."
 			},
 			{
 				"name": "Importer Shipments",
 				"value": "economy.imports.get",
 				"action": "Get a US importer's suppliers and shipments",
-				"description": "Get a US importer's sea shipments by company name: its suppliers, products by HS code, monthly volumes, ports, carriers and latest bills of lading."
+				"description": "Get a US importer's sea shipments by company name."
 			}
 		]
 	},

@@ -20,19 +20,19 @@ export const etsy: INodeProperties[] = [
 				"name": "Listing",
 				"value": "etsy.listing.get",
 				"action": "Get Etsy listing",
-				"description": "Get an Etsy listing by id or URL, with its price and sale price, pictures, category, materials, shop, rating, newest reviews and shipping origin."
+				"description": "Get an Etsy listing by id or URL."
 			},
 			{
 				"name": "Similar Listings",
 				"value": "etsy.listing.similar.list",
 				"action": "List Etsy similar listings",
-				"description": "List the listings from other shops that Etsy recommends beside a listing, with prices, sale prices and pictures."
+				"description": "List similar listings Etsy recommends beside a listing."
 			},
 			{
 				"name": "Shop Listings",
 				"value": "etsy.shop.listings.list",
 				"action": "List Etsy shop listings",
-				"description": "List an Etsy shop's active listings, 36 a page in the order you choose, with the shop's rating, sales, location and owners."
+				"description": "List an Etsy shop's active listings."
 			},
 			{
 				"name": "Search Suggestions",

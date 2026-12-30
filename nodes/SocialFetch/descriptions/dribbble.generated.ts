@@ -20,13 +20,13 @@ export const dribbble: INodeProperties[] = [
 				"name": "Profile",
 				"value": "dribbble.profile.get",
 				"action": "Get Dribbble profile",
-				"description": "Get Dribbble profile details: identity, counts, skills, teams and contact links."
+				"description": "Get a Dribbble profile by handle."
 			},
 			{
 				"name": "Profile Shots",
 				"value": "dribbble.profile.shots.list",
 				"action": "List Dribbble profile shots",
-				"description": "List Dribbble profile shots, newest or popular, with likes, views and dates."
+				"description": "List shots from a Dribbble profile, newest or popular."
 			},
 			{
 				"name": "Profile Collections",
@@ -44,43 +44,43 @@ export const dribbble: INodeProperties[] = [
 				"name": "Profile Services",
 				"value": "dribbble.profile.services.list",
 				"action": "List Dribbble profile services",
-				"description": "List Dribbble profile services with price, duration, description and image."
+				"description": "List services offered by a Dribbble profile."
 			},
 			{
 				"name": "Team Members",
 				"value": "dribbble.profile.members.list",
 				"action": "List Dribbble team members",
-				"description": "List Dribbble team members with location, badges and sample shots."
+				"description": "List members of a Dribbble team."
 			},
 			{
 				"name": "Reviews",
 				"value": "dribbble.profile.reviews.get",
 				"action": "List Dribbble reviews",
-				"description": "List Dribbble profile rating and latest reviews with reviewer, stars and text."
+				"description": "List ratings and reviews for a Dribbble profile."
 			},
 			{
 				"name": "Profile Articles",
 				"value": "dribbble.profile.articles.list",
 				"action": "List Dribbble profile articles",
-				"description": "List Dribbble profile articles with blurb, date, byline and image."
+				"description": "List articles published by a Dribbble profile."
 			},
 			{
 				"name": "Service",
 				"value": "dribbble.service.get",
 				"action": "Get Dribbble service",
-				"description": "Get Dribbble service details: description, media, price, milestones and owner."
+				"description": "Get a Dribbble service by id."
 			},
 			{
 				"name": "Search Services",
 				"value": "dribbble.services.search",
 				"action": "Search Dribbble services",
-				"description": "Search Dribbble services with category, budget, location and rating filters."
+				"description": "Search Dribbble services by keyword and filters."
 			},
 			{
 				"name": "Search Designers",
 				"value": "dribbble.designers.search",
 				"action": "Search Dribbble designers",
-				"description": "Search Dribbble designers with category, location, rating and availability filters."
+				"description": "Search Dribbble designers by keyword and filters."
 			},
 			{
 				"name": "Search Jobs",
@@ -92,31 +92,31 @@ export const dribbble: INodeProperties[] = [
 				"name": "Job",
 				"value": "dribbble.job.get",
 				"action": "Get Dribbble job posting",
-				"description": "Get Dribbble job details with description, company and dates."
+				"description": "Get a Dribbble job listing by id."
 			},
 			{
 				"name": "Stories",
 				"value": "dribbble.stories.list",
 				"action": "List Dribbble stories",
-				"description": "List Dribbble stories with title, date, teaser and image."
+				"description": "List Dribbble stories."
 			},
 			{
 				"name": "Story",
 				"value": "dribbble.story.get",
 				"action": "Get Dribbble story",
-				"description": "Get Dribbble story details with body, author, category and view count."
+				"description": "Get a Dribbble story by slug."
 			},
 			{
 				"name": "Project Briefs",
 				"value": "dribbble.briefs.search",
 				"action": "Search Dribbble project briefs",
-				"description": "Search Dribbble project briefs with category, scope, timeline and client filters."
+				"description": "Search Dribbble project briefs by keyword and filters."
 			},
 			{
 				"name": "Project Brief",
 				"value": "dribbble.brief.get",
 				"action": "Get Dribbble project brief",
-				"description": "Get Dribbble project brief details: budget, timeline, description and client checks."
+				"description": "Get a Dribbble project brief by id."
 			}
 		]
 	},

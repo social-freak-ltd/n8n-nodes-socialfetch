@@ -20,7 +20,7 @@ export const goodreads: INodeProperties[] = [
 				"name": "Book",
 				"value": "goodreads.book.get",
 				"action": "Get Goodreads book",
-				"description": "Get a Goodreads book with its authors, series, genres, ratings, awards and edition details."
+				"description": "Get a Goodreads book by id."
 			},
 			{
 				"name": "Book Reviews",
@@ -32,7 +32,7 @@ export const goodreads: INodeProperties[] = [
 				"name": "Book Editions",
 				"value": "goodreads.book.editions.list",
 				"action": "List Goodreads book editions",
-				"description": "List every edition of a Goodreads book with its format, publisher, language and ISBNs."
+				"description": "List editions of a Goodreads book."
 			},
 			{
 				"name": "Review Comments",
@@ -50,7 +50,7 @@ export const goodreads: INodeProperties[] = [
 				"name": "Author",
 				"value": "goodreads.author.get",
 				"action": "Get Goodreads author",
-				"description": "Get a Goodreads author with their biography, ratings, followers and popular books."
+				"description": "Get a Goodreads author by id."
 			},
 			{
 				"name": "Author Books",
@@ -80,7 +80,7 @@ export const goodreads: INodeProperties[] = [
 				"name": "List",
 				"value": "goodreads.list.get",
 				"action": "Get Goodreads list",
-				"description": "Get a Goodreads Listopia list with its ranked books, scores and votes."
+				"description": "Get a Goodreads Listopia list by id."
 			}
 		]
 	},

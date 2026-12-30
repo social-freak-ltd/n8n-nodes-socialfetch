@@ -62,13 +62,13 @@ export const devTo: INodeProperties[] = [
 				"name": "Profile",
 				"value": "dev_to.user.profile.get",
 				"action": "Get Dev.to profile",
-				"description": "Get a Dev.to profile page: post, comment and tag counts, badges, work, skills and GitHub repositories."
+				"description": "Get a Dev.to user profile."
 			},
 			{
 				"name": "Organization",
 				"value": "dev_to.organization.get",
 				"action": "Get Dev.to organization",
-				"description": "Get a Dev.to organization with its post and member counts and verified status."
+				"description": "Get a Dev.to organization by username."
 			},
 			{
 				"name": "Members",
@@ -1656,7 +1656,7 @@ export const devTo: INodeProperties[] = [
 			}
 		],
 		"default": "challenge",
-		"description": "Only events of this type. Omit for all events.",
+		"description": "Only events of this type. Omit for events of every type.",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -1711,7 +1711,7 @@ export const devTo: INodeProperties[] = [
 					}
 				],
 				"default": "challenge",
-				"description": "Only events of this type. Omit for all events."
+				"description": "Only events of this type. Omit for events of every type."
 			}
 		]
 	},

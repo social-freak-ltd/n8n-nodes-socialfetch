@@ -20,13 +20,13 @@ export const gumroad: INodeProperties[] = [
 				"name": "Product",
 				"value": "gumroad.product.get",
 				"action": "Get Gumroad product",
-				"description": "Get Gumroad product: price, ratings, tiers, covers, attributes, refund policy and reviews."
+				"description": "Get a Gumroad product by URL or id."
 			},
 			{
 				"name": "Product Details",
 				"value": "gumroad.product.details.get",
 				"action": "Get Gumroad product details",
-				"description": "Get Gumroad product details: files, bundles, previews and creator reputation."
+				"description": "Get extended details for a Gumroad product."
 			},
 			{
 				"name": "Reviews",
@@ -62,7 +62,7 @@ export const gumroad: INodeProperties[] = [
 				"name": "Categories",
 				"value": "gumroad.categories.list",
 				"action": "List Gumroad categories",
-				"description": "List Gumroad's Discover categories with their ids, names, slugs, parents and paths."
+				"description": "List Gumroad Discover categories."
 			},
 			{
 				"name": "Tags",
@@ -74,7 +74,7 @@ export const gumroad: INodeProperties[] = [
 				"name": "Creator",
 				"value": "gumroad.creator.get",
 				"action": "Get Gumroad creator",
-				"description": "Get a Gumroad creator's public profile: name, bio, avatar, socials, reputation, tabs and sections."
+				"description": "Get a Gumroad creator's public profile."
 			},
 			{
 				"name": "Products",
@@ -92,7 +92,7 @@ export const gumroad: INodeProperties[] = [
 				"name": "Post",
 				"value": "gumroad.post.get",
 				"action": "Get Gumroad post",
-				"description": "Get a Gumroad post with its HTML body, comments setting and recent posts."
+				"description": "Get a Gumroad post by URL."
 			},
 			{
 				"name": "Comments",

@@ -20,7 +20,7 @@ export const rumble: INodeProperties[] = [
 				"name": "Channel Videos",
 				"value": "rumble.channel.videos.list",
 				"action": "List Rumble channel videos",
-				"description": "List videos and Shorts from a Rumble channel."
+				"description": "List videos and Shorts from a Rumble channel, a page of each at a time. Keep paging until hasMore is false to read both."
 			},
 			{
 				"name": "Search",
@@ -53,7 +53,7 @@ export const rumble: INodeProperties[] = [
 		"name": "url",
 		"type": "string",
 		"default": "",
-		"description": "Link to the Rumble channel.",
+		"description": "Link to the Rumble channel (`https://rumble.com/c/<name>` or `https://rumble.com/user/<name>`). A name on its own is read as `https://rumble.com/c/<name>`: when that page doesn't exist the answer is `not_found`, so pass the full link for a `/user/` page.",
 		"placeholder": "e.g. https://rumble.com/c/StevenCrowder",
 		"required": true,
 		"displayOptions": {

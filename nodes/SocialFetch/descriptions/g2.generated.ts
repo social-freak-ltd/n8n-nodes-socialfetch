@@ -20,13 +20,13 @@ export const g2: INodeProperties[] = [
 				"name": "Product",
 				"value": "g2.product.get",
 				"action": "Get G2 product",
-				"description": "Get a G2 product profile: rating, review count and star split, seller, categories, pricing plans, features, supported languages, FAQs and the products G2 compares it with."
+				"description": "Get a G2 product profile by slug."
 			},
 			{
 				"name": "Product Reviews",
 				"value": "g2.product.reviews.list",
 				"action": "List G2 product reviews",
-				"description": "List a product's G2 reviews with title, answers, rating, dates, reviewer role and company size, and labels, newest first or in G2's order, filtered by stars or text."
+				"description": "List a product's G2 reviews, filtered by stars or text."
 			},
 			{
 				"name": "Product Index",
@@ -38,7 +38,7 @@ export const g2: INodeProperties[] = [
 				"name": "Category",
 				"value": "g2.category.get",
 				"action": "Get G2 category products",
-				"description": "Get a G2 category and the products in it in G2's ranking, with each product's rating, review count, price range and pros and cons, or the sub-categories of a parent category."
+				"description": "Get a G2 category and its ranked products or sub-categories."
 			},
 			{
 				"name": "Categories",
@@ -50,7 +50,7 @@ export const g2: INodeProperties[] = [
 				"name": "Seller",
 				"value": "g2.seller.get",
 				"action": "Get G2 seller",
-				"description": "Get a G2 seller profile: rating, review and product counts, headquarters, founding year, ownership, website and its first products."
+				"description": "Get a G2 seller profile by slug."
 			},
 			{
 				"name": "Seller Products",
@@ -66,7 +66,7 @@ export const g2: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The product's G2 slug, e.g. `slack` (`slug` in G2 lists), or its G2 page URL such as `https://www.g2.com/products/slack`.",
-		"placeholder": "e.g. slack",
+		"placeholder": "e.g. hubspot-marketing-hub",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -85,7 +85,7 @@ export const g2: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "The product's G2 slug, e.g. `slack` (`slug` in G2 lists), or its G2 page URL such as `https://www.g2.com/products/slack`.",
-		"placeholder": "e.g. slack",
+		"placeholder": "e.g. hubspot-marketing-hub",
 		"required": true,
 		"displayOptions": {
 			"show": {

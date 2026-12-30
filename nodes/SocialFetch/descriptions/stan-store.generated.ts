@@ -32,7 +32,7 @@ export const stanStore: INodeProperties[] = [
 				"name": "Product",
 				"value": "stan_store.product.get",
 				"action": "Get Stan Store product",
-				"description": "Get one Stan Store product with its price, stock, questions, reviews and booking settings."
+				"description": "Get a Stan Store product by creator handle and slug."
 			},
 			{
 				"name": "Availability",
@@ -130,7 +130,7 @@ export const stanStore: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Stan Store handle, with its canonical case. Letters, numbers, dots, underscores and hyphens; 2 to 47 characters.",
-		"placeholder": "e.g. hamzajrEDITZ",
+		"placeholder": "e.g. talkyourwalk",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -149,7 +149,7 @@ export const stanStore: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Product slug from a product page, e.g. `retirement-bingo`. Case-insensitive at Stan; the canonical slug is returned.",
-		"placeholder": "e.g. 11-coaching-6kvaq",
+		"placeholder": "e.g. book-a-11-call-with-mk",
 		"required": true,
 		"displayOptions": {
 			"show": {

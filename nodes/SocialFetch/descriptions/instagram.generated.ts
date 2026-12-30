@@ -125,7 +125,7 @@ export const instagram: INodeProperties[] = [
 				"name": "Topic",
 				"value": "instagram.topic.get.v2",
 				"action": "Get an Instagram topic",
-				"description": "Get an Instagram Popular topic: its title, description and related searches, plus its curated posts."
+				"description": "Get an Instagram Popular topic and its curated posts."
 			},
 			{
 				"name": "Trending Reels",
@@ -330,7 +330,7 @@ export const instagram: INodeProperties[] = [
 				"name": "Topic",
 				"value": "instagram.topic.get.v2",
 				"action": "Get an Instagram topic",
-				"description": "Get an Instagram Popular topic: its title, description and related searches, plus its curated posts."
+				"description": "Get an Instagram Popular topic and its curated posts."
 			},
 			{
 				"name": "Trending Reels",
@@ -528,7 +528,7 @@ export const instagram: INodeProperties[] = [
 				"name": "Audio Reels (Legacy)",
 				"value": "instagram.audio.reels.list",
 				"action": "List Instagram audio Reels (legacy)",
-				"description": "Older version kept so existing workflows keep running. New workflows should use the operation without \"(Legacy)\". List Instagram Reels that use a specific audio track, with track metadata, tagged users, and coauthors when Instagram exposes them. For new integrations, use GET `/v2/instagram/audio/{audioId}/media`."
+				"description": "Older version kept so existing workflows keep running. New workflows should use the operation without \"(Legacy)\". List Instagram Reels that use a specific audio track. For new integrations, use GET `/v2/instagram/audio/{audioId}/media`."
 			}
 		]
 	},
@@ -885,7 +885,7 @@ export const instagram: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Numeric Instagram highlight id, or an Instagram /stories/highlights/{id} URL.",
-		"placeholder": "e.g. 18195781759377100",
+		"placeholder": "e.g. 17975319242920589",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1204,7 +1204,7 @@ export const instagram: INodeProperties[] = [
 		"name": "media",
 		"type": "string",
 		"default": "",
-		"description": "Shortcode, post or Reel URL, or numeric media id.",
+		"description": "Shortcode, post or Reel URL, share link (instagram.com/share/…) or numeric media id.",
 		"placeholder": "e.g. DePzV26vLFB",
 		"required": true,
 		"displayOptions": {
@@ -1535,7 +1535,7 @@ export const instagram: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Audio id from audio search or a Reel's `audio.id`.",
-		"placeholder": "e.g. 1467739367151376",
+		"placeholder": "e.g. 2336759673035513",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1554,7 +1554,7 @@ export const instagram: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Audio id from audio search or a Reel's `audio.id`.",
-		"placeholder": "e.g. 1467739367151376",
+		"placeholder": "e.g. 29040682308951909",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1718,7 +1718,7 @@ export const instagram: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Location id (digits) or its instagram.com location URL.",
-		"placeholder": "e.g. 3001476",
+		"placeholder": "e.g. 384695225271379",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -2222,17 +2222,21 @@ export const instagram: INodeProperties[] = [
 					{
 						"name": "Last Year",
 						"value": "last-year"
+					},
+					{
+						"name": "Last Day",
+						"value": "last-day"
 					}
 				],
 				"default": "last-week",
-				"description": "Optional filter for when matching reels were posted."
+				"description": "Optional filter for when matching reels were posted. `last-day` is the past 24 hours: a page can hold fewer reels than other windows, or none while `page.hasMore` is true, so keep paging until it is false."
 			},
 			{
 				"displayName": "Page",
 				"name": "page",
 				"type": "number",
 				"default": 0,
-				"description": "1-based results page number, from 1 to 11. Omit to request the first page. Pagination is page-based."
+				"description": "1-based results page number, from 1 to 11. Omit to request the first page. Pagination is page-based. A page after the first that comes back with no reels is not charged, up to 3 per search in 10 minutes and a limit across your searches that grows with the pages you pay for."
 			}
 		]
 	},

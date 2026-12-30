@@ -941,7 +941,7 @@ export const twitter: INodeProperties[] = [
 				"name": "includePinned",
 				"type": "boolean",
 				"default": false,
-				"description": "When true, includes the pinned tweet when available."
+				"description": "Accepted for compatibility and has no effect. The pinned tweet isn't looked up: it's returned only when it's already part of the page."
 			},
 			{
 				"displayName": "By",
@@ -1082,7 +1082,7 @@ export const twitter: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Tweet permalink or numeric id.",
-		"placeholder": "e.g. https://x.com/elonmusk/status/2044990537145753894",
+		"placeholder": "e.g. https://x.com/jack/status/20",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1247,7 +1247,7 @@ export const twitter: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Tweet permalink or numeric id.",
-		"placeholder": "e.g. https://x.com/elonmusk/status/2044990537145753894",
+		"placeholder": "e.g. https://x.com/jack/status/20",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1374,8 +1374,8 @@ export const twitter: INodeProperties[] = [
 		"name": "query",
 		"type": "string",
 		"default": "",
-		"description": "Search query for public posts on X. Supported post-type operators include `include:nativeretweets`, `filter:nativeretweets`, and `filter:retweets`; `is:retweet` is not supported.",
-		"placeholder": "e.g. what to watch this weekend",
+		"description": "Search query for public posts on X. Supported post-type operators include `include:nativeretweets`, `filter:nativeretweets`, and `filter:retweets`; `is:retweet` is not supported. `since:` and `until:` take YYYY-MM-DD, and posts from the `until:` day are usually included. A day can start and end a few hours away from UTC midnight, and some searches stop at the start of the `until:` day, so for an exact cut use `since_time:` and `until_time:` with Unix seconds.",
+		"placeholder": "e.g. NASA",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1456,7 +1456,7 @@ export const twitter: INodeProperties[] = [
 				"name": "limit",
 				"type": "number",
 				"default": 0,
-				"description": "Optional page size (1–20). A larger value is read as 20; the actual page size may be smaller. Use the response cursor for subsequent pages."
+				"description": "Optional page size (1–20); a larger value is read as 20. Best effort: a page can hold more posts than asked for, up to 20, or fewer. Use the response cursor for later pages."
 			},
 			{
 				"displayName": "Labels",

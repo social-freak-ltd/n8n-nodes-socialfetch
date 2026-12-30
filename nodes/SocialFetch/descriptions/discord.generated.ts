@@ -26,7 +26,7 @@ export const discord: INodeProperties[] = [
 				"name": "Server",
 				"value": "discord.server.get",
 				"action": "Get Discord server",
-				"description": "Get a Discord server's public page with its members, categories, keywords, links and announcements."
+				"description": "Get a Discord server's public page."
 			},
 			{
 				"name": "Servers",
@@ -44,7 +44,7 @@ export const discord: INodeProperties[] = [
 				"name": "Server Widget",
 				"value": "discord.server.widget.get",
 				"action": "Get Discord server widget",
-				"description": "Get a Discord server's public widget with its online count, voice channels and invite."
+				"description": "Get a Discord server's public widget."
 			},
 			{
 				"name": "Server Index",
@@ -68,7 +68,7 @@ export const discord: INodeProperties[] = [
 				"name": "Game",
 				"value": "discord.game.get",
 				"action": "Get Discord game",
-				"description": "Get a Discord game page with its genres, platforms, links, media, review scores and official server."
+				"description": "Get a Discord game page by application id."
 			},
 			{
 				"name": "Application",
@@ -98,13 +98,13 @@ export const discord: INodeProperties[] = [
 				"name": "Template",
 				"value": "discord.template.get",
 				"action": "Get Discord template",
-				"description": "Get a Discord guild template by code: its name, usage count, creator id and serialized channel and role layout."
+				"description": "Get a Discord guild template by code."
 			},
 			{
 				"name": "Announcement Channel",
 				"value": "discord.announcements.list",
 				"action": "List Discord announcement channel",
-				"description": "List the latest public posts of a Discord announcement channel, with text, attachments and reactions."
+				"description": "List the latest public posts of a Discord announcement channel."
 			},
 			{
 				"name": "Announcement Index",

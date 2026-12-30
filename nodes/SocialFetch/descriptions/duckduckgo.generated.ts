@@ -32,13 +32,13 @@ export const duckduckgo: INodeProperties[] = [
 				"name": "News Search",
 				"value": "duckduckgo.news.list",
 				"action": "Search DuckDuckGo News",
-				"description": "Search DuckDuckGo News by keyword, region and time, with each article's source, date and image."
+				"description": "Search DuckDuckGo News by keyword, region and time."
 			},
 			{
 				"name": "Video Search",
 				"value": "duckduckgo.videos.list",
 				"action": "Search DuckDuckGo Videos",
-				"description": "Search DuckDuckGo Videos by keyword and region, with duration, publisher, views and thumbnails."
+				"description": "Search DuckDuckGo Videos by keyword and region."
 			},
 			{
 				"name": "Image Search",
@@ -50,7 +50,7 @@ export const duckduckgo: INodeProperties[] = [
 				"name": "Instant Answer",
 				"value": "duckduckgo.instant_answer.get",
 				"action": "Get a DuckDuckGo instant answer",
-				"description": "Get DuckDuckGo's instant answer for a topic: a summary, facts, a direct answer and related links."
+				"description": "Get DuckDuckGo's instant answer for a topic."
 			},
 			{
 				"name": "Search Suggestions",

@@ -20,13 +20,13 @@ export const vimeo: INodeProperties[] = [
 				"name": "Video",
 				"value": "vimeo.video.get",
 				"action": "Get Vimeo video",
-				"description": "Get a Vimeo video: title, description, dates, tags, thumbnails, owner, embed permission and public counts."
+				"description": "Get a Vimeo video by id."
 			},
 			{
 				"name": "Embed",
 				"value": "vimeo.video.embed.get",
 				"action": "Get Vimeo embed",
-				"description": "Get a Vimeo embed: iframe markup, size, thumbnail and the owner's account type; restricted when embedding is off."
+				"description": "Get a Vimeo video's embed markup; restricted when embedding is off."
 			},
 			{
 				"name": "Captions",
@@ -44,7 +44,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "Credits",
 				"value": "vimeo.video.credits.list",
 				"action": "List Vimeo video credits",
-				"description": "List a Vimeo video's credits with names, roles and users."
+				"description": "List a Vimeo video's credits."
 			},
 			{
 				"name": "Likes",
@@ -56,7 +56,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "User",
 				"value": "vimeo.user.get",
 				"action": "Get Vimeo user",
-				"description": "Get a Vimeo user: profile, bio, links, account flags, counts, followers and last-changed time."
+				"description": "Get a Vimeo user profile."
 			},
 			{
 				"name": "Videos",
@@ -110,7 +110,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "Channel",
 				"value": "vimeo.channel.get",
 				"action": "Get Vimeo channel",
-				"description": "Get a Vimeo channel: name, description, logo, creator, counts and dates."
+				"description": "Get a Vimeo channel."
 			},
 			{
 				"name": "Videos",
@@ -128,7 +128,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "Group",
 				"value": "vimeo.group.get",
 				"action": "Get Vimeo group",
-				"description": "Get a Vimeo group: name, description, logo, thumbnail, creator, counts and dates."
+				"description": "Get a Vimeo group."
 			},
 			{
 				"name": "Videos",
@@ -146,7 +146,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "Showcase",
 				"value": "vimeo.showcase.get",
 				"action": "Get Vimeo showcase",
-				"description": "Get a Vimeo showcase: title, description, thumbnails, owner and video count."
+				"description": "Get a Vimeo showcase."
 			},
 			{
 				"name": "Videos",
@@ -158,7 +158,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "Videos",
 				"value": "vimeo.videos.search",
 				"action": "Search Vimeo videos",
-				"description": "Search Vimeo videos by term, with sort, licence and trending filters."
+				"description": "Search Vimeo videos by keyword."
 			},
 			{
 				"name": "Users",
@@ -194,7 +194,7 @@ export const vimeo: INodeProperties[] = [
 				"name": "On Demand",
 				"value": "vimeo.ondemand.get",
 				"action": "Get Vimeo On Demand title",
-				"description": "Get a Vimeo On Demand title: description, genres, prices, film, trailer, owner and counts."
+				"description": "Get a Vimeo On Demand title by slug."
 			},
 			{
 				"name": "Browse",
@@ -229,7 +229,7 @@ export const vimeo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Vimeo video id, e.g. `76979871`.",
-		"placeholder": "e.g. 76979871",
+		"placeholder": "e.g. 22439234",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -345,7 +345,7 @@ export const vimeo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Vimeo video id, e.g. `76979871`.",
-		"placeholder": "e.g. 76979871",
+		"placeholder": "e.g. 22439234",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -391,7 +391,7 @@ export const vimeo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Vimeo video id, e.g. `76979871`.",
-		"placeholder": "e.g. 76979871",
+		"placeholder": "e.g. 22439234",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -467,7 +467,7 @@ export const vimeo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Vimeo video id, e.g. `76979871`.",
-		"placeholder": "e.g. 76979871",
+		"placeholder": "e.g. 317655",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1038,7 +1038,7 @@ export const vimeo: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Vimeo user: a vanity handle (`staff`), a numeric id (`152184`), or `user<id>` (`user185091330`).",
-		"placeholder": "e.g. staff",
+		"placeholder": "e.g. 152184",
 		"required": true,
 		"displayOptions": {
 			"show": {

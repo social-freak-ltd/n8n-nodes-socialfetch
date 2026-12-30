@@ -32,13 +32,13 @@ export const wikipedia: INodeProperties[] = [
 				"name": "Page Content",
 				"value": "wikipedia.page.content.get",
 				"action": "Get Wikipedia page content",
-				"description": "Get a Wikipedia page's plain-text lead, rendered HTML or wikitext, with sections, links, categories, templates and media."
+				"description": "Get a Wikipedia page's plain-text lead, rendered HTML or wikitext."
 			},
 			{
 				"name": "Revisions",
 				"value": "wikipedia.page.revisions.list",
 				"action": "List Wikipedia page revisions",
-				"description": "List a Wikipedia page's revisions with users, sizes and tags; a reversed date window is swapped for the chosen direction."
+				"description": "List a Wikipedia page's revisions. A reversed date window is swapped for the chosen direction."
 			},
 			{
 				"name": "History Stats",
@@ -92,7 +92,7 @@ export const wikipedia: INodeProperties[] = [
 				"name": "Search",
 				"value": "wikipedia.search.list",
 				"action": "Search Wikipedia",
-				"description": "Search a Wikipedia edition, with snippets, match ranges, totals and suggestions."
+				"description": "Search a Wikipedia edition by keyword."
 			},
 			{
 				"name": "Search Suggestions",
@@ -146,7 +146,7 @@ export const wikipedia: INodeProperties[] = [
 				"name": "Contributions",
 				"value": "wikipedia.user.contributions.list",
 				"action": "List Wikipedia user contributions",
-				"description": "List a Wikipedia user's contributions with sizes, comments, tags and flags."
+				"description": "List a Wikipedia user's contributions."
 			},
 			{
 				"name": "Wikidata Entity",
@@ -1474,7 +1474,7 @@ export const wikipedia: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Page title on the chosen edition, e.g. `Albert Einstein`, `C++` or `Talk:Barack Obama`. URL-encode it in the path.",
-		"placeholder": "e.g. Category:Living people",
+		"placeholder": "e.g. Category:Physics",
 		"required": true,
 		"displayOptions": {
 			"show": {

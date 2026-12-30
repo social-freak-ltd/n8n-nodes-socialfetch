@@ -20,7 +20,7 @@ export const komi: INodeProperties[] = [
 				"name": "Page",
 				"value": "komi.profile.get",
 				"action": "Get Komi page",
-				"description": "Get a Komi creator page: name, avatar, social icons, links, products, videos, music, podcasts, events and text blocks, in page order."
+				"description": "Get a Komi creator page by handle."
 			}
 		]
 	},

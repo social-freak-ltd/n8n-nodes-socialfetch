@@ -20,25 +20,25 @@ export const douyin: INodeProperties[] = [
 				"name": "Profile",
 				"value": "douyin.profile.get",
 				"action": "Get Douyin profile",
-				"description": "Get a Douyin profile by user id or link, with its bio, followers, likes, video count and IP location."
+				"description": "Get a Douyin profile by user id or link."
 			},
 			{
 				"name": "Profile Videos",
 				"value": "douyin.profile.videos.list",
 				"action": "List Douyin profile videos",
-				"description": "List the videos Douyin shows signed-out visitors on a creator's page, about 20, with captions, counts, covers and files. The list can lag the creator's newest posts by days."
+				"description": "List the videos Douyin shows signed-out visitors on a creator's page. The list can lag the creator's newest posts by days."
 			},
 			{
 				"name": "Video",
 				"value": "douyin.video.get",
 				"action": "Get Douyin video",
-				"description": "Get a Douyin video or photo post by URL, with its caption, hashtags, counts, sound, cover and file."
+				"description": "Get a Douyin video or photo post by URL."
 			},
 			{
 				"name": "Video Comments",
 				"value": "douyin.video.comments.list",
 				"action": "List Douyin video comments",
-				"description": "List a Douyin video's comments, 20 a page with a cursor, with likes, replies and IP location."
+				"description": "List a Douyin video's comments, paged with a cursor."
 			},
 			{
 				"name": "Trending",
@@ -73,7 +73,7 @@ export const douyin: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Douyin's public user id from the profile link, as in douyin.com/user/{secUid}, for example `MS4wLjABAAAA5LE5fb8MvFq4oU8t-ZA4ENG2fLsaSUvkWu16F9MeGkw`. A full profile link or a v.douyin.com short link also works.",
-		"placeholder": "e.g. MS4wLjABAAAA5LE5fb8MvFq4oU8t-ZA4ENG2fLsaSUvkWu16F9MeGkw",
+		"placeholder": "e.g. MS4wLjABAAAAOKOrxi0zKURbDe3QznD7mm9AMIrHjbZ1w0tzAupzVFs",
 		"required": true,
 		"displayOptions": {
 			"show": {

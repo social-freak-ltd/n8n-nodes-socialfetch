@@ -26,7 +26,7 @@ export const gumtree: INodeProperties[] = [
 				"name": "Listing",
 				"value": "gumtree.listing.get",
 				"action": "Get Gumtree listing",
-				"description": "Get a Gumtree listing with its description, price, photos, attributes, location and seller."
+				"description": "Get a Gumtree listing by id."
 			},
 			{
 				"name": "Similar Listings",
@@ -38,7 +38,7 @@ export const gumtree: INodeProperties[] = [
 				"name": "Seller",
 				"value": "gumtree.seller.get",
 				"action": "Get Gumtree seller",
-				"description": "Get a Gumtree seller profile with ratings, reviews, feedback and listing counts."
+				"description": "Get a Gumtree seller profile."
 			},
 			{
 				"name": "Seller Listings",
@@ -90,7 +90,7 @@ export const gumtree: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search text, e.g. `road bike`. Leave it out to browse a whole category.",
-		"placeholder": "e.g. road bike",
+		"placeholder": "e.g. bike",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -271,7 +271,7 @@ export const gumtree: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "Search text, e.g. `road bike`. Leave it out to browse a whole category.",
-				"placeholder": "e.g. road bike"
+				"placeholder": "e.g. bike"
 			},
 			{
 				"displayName": "Category",

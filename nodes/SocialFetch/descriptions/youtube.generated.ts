@@ -38,7 +38,7 @@ export const youtube: INodeProperties[] = [
 				"name": "Channel Search",
 				"value": "youtube.channel.search.list",
 				"action": "Search inside a YouTube channel",
-				"description": "Search one YouTube channel's videos, Shorts, live streams and playlists by keyword (for all of YouTube, use youtube.search.list)."
+				"description": "Search one YouTube channel's videos, Shorts, live streams and playlists by keyword: it needs the channel's handle and a query. To search all of YouTube, or to find channels by name (type=channels), use youtube.search.list."
 			},
 			{
 				"name": "Channel Community Posts",
@@ -554,7 +554,7 @@ export const youtube: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "YouTube channel handle to search inside, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. MrBeast",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -609,7 +609,7 @@ export const youtube: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "YouTube channel handle whose posts should be listed, with or without a leading @. Leave empty only if you set Channel ID under Additional Fields instead.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. veritasium",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -672,7 +672,7 @@ export const youtube: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "YouTube channel handle whose posts should be listed, with or without a leading @.",
-				"placeholder": "e.g. charlidamelio"
+				"placeholder": "e.g. veritasium"
 			}
 		]
 	},
@@ -1135,7 +1135,7 @@ export const youtube: INodeProperties[] = [
 				"name": "region",
 				"type": "string",
 				"default": "",
-				"description": "Optional ISO 3166-1 country code for localized search results.",
+				"description": "Optional ISO 3166-1 country code for localized search results. Only countries YouTube has a local version for are accepted (111, such as US, GB, DE, IN, BR, JM); any other country (for example CU, BS or TT) is refused with a 400 and no charge: leave `region` out and put the country's name in the query instead.",
 				"placeholder": "e.g. US"
 			},
 			{
@@ -1244,7 +1244,7 @@ export const youtube: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the YouTube video. Shorts URLs are also supported.",
-		"placeholder": "e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+		"placeholder": "e.g. https://www.youtube.com/watch?v=Y2Ah_DFr8cw",
 		"required": true,
 		"displayOptions": {
 			"show": {

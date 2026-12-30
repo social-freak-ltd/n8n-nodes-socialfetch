@@ -20,19 +20,19 @@ export const booking: INodeProperties[] = [
 				"name": "Property Search",
 				"value": "booking.properties.search",
 				"action": "Search Booking.com properties",
-				"description": "Search Booking.com properties for a destination and stay, with prices, ratings and review scores."
+				"description": "Search Booking.com properties for a destination and stay."
 			},
 			{
 				"name": "Property",
 				"value": "booking.property.get",
 				"action": "Get a Booking.com property",
-				"description": "Get a Booking.com property's details: rooms, facilities, meals, photos, house rules, guest questions and review scores."
+				"description": "Get a Booking.com property's details."
 			},
 			{
 				"name": "Property Reviews",
 				"value": "booking.property.reviews.list",
 				"action": "List Booking.com property reviews",
-				"description": "List the guest reviews of a Booking.com property, with scores, stay details and category averages."
+				"description": "List guest reviews for a Booking.com property."
 			}
 		]
 	},

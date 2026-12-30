@@ -14,13 +14,25 @@ export const pinterest: INodeProperties[] = [
 				]
 			}
 		},
-		"default": "pinterest.profile.boards.list",
+		"default": "pinterest.profile.get",
 		"options": [
+			{
+				"name": "Profile",
+				"value": "pinterest.profile.get",
+				"action": "Get Pinterest profile",
+				"description": "Get a public Pinterest profile by username."
+			},
 			{
 				"name": "Profile Boards",
 				"value": "pinterest.profile.boards.list",
 				"action": "List Pinterest profile boards",
 				"description": "List public boards for a Pinterest profile."
+			},
+			{
+				"name": "Profile Pins",
+				"value": "pinterest.profile.pins.list",
+				"action": "List Pinterest profile pins",
+				"description": "List public pins for a Pinterest profile."
 			},
 			{
 				"name": "Board Pins",
@@ -38,7 +50,7 @@ export const pinterest: INodeProperties[] = [
 				"name": "Topic",
 				"value": "pinterest.topic.get",
 				"action": "Get Pinterest topic",
-				"description": "Get a Pinterest topic by ideas URL, with its search count and narrower topics."
+				"description": "Get a Pinterest topic by ideas URL."
 			},
 			{
 				"name": "Search",
@@ -53,8 +65,27 @@ export const pinterest: INodeProperties[] = [
 		"name": "handle",
 		"type": "string",
 		"default": "",
+		"description": "Pinterest username to look up, with or without a leading @, such as `target`.",
+		"placeholder": "e.g. target",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"pinterest"
+				],
+				"operation": [
+					"pinterest.profile.get"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Handle",
+		"name": "handle",
+		"type": "string",
+		"default": "",
 		"description": "Pinterest username whose boards should be listed.",
-		"placeholder": "e.g. broadstbullycom",
+		"placeholder": "e.g. etsy",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -107,6 +138,78 @@ export const pinterest: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, returns a smaller response with fewer fields."
+			}
+		]
+	},
+	{
+		"displayName": "Handle",
+		"name": "handle",
+		"type": "string",
+		"default": "",
+		"description": "Pinterest username to look up, with or without a leading @, such as `target`.",
+		"placeholder": "e.g. etsy",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"pinterest"
+				],
+				"operation": [
+					"pinterest.profile.pins.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"pinterest"
+				],
+				"operation": [
+					"pinterest.profile.pins.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"pinterest"
+				],
+				"operation": [
+					"pinterest.profile.pins.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Feed",
+				"name": "feed",
+				"type": "options",
+				"options": [
+					{
+						"name": "Profile",
+						"value": "profile"
+					},
+					{
+						"name": "Created",
+						"value": "created"
+					}
+				],
+				"default": "profile",
+				"description": "`profile` (default): the pins on the profile's main grid, the owner's own and the ones they saved. `created`: only the pins on the profile's Created tab."
 			}
 		]
 	},
@@ -178,7 +281,7 @@ export const pinterest: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the Pinterest pin.",
-		"placeholder": "e.g. https://www.pinterest.com/pin/1124351863225567517/",
+		"placeholder": "e.g. https://www.pinterest.com/pin/68747564459/",
 		"required": true,
 		"displayOptions": {
 			"show": {

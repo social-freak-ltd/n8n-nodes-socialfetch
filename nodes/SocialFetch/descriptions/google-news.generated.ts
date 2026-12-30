@@ -62,7 +62,7 @@ export const googleNews: INodeProperties[] = [
 				"name": "Topic Articles",
 				"value": "google_news.topic.articles.list",
 				"action": "List Google News topic articles",
-				"description": "List Google News topic, tab or publisher articles with publisher URLs, images, authors and Full Coverage story ids."
+				"description": "List Google News articles for a topic, tab or publisher."
 			},
 			{
 				"name": "Full Coverage",
@@ -74,7 +74,7 @@ export const googleNews: INodeProperties[] = [
 				"name": "Publisher Articles",
 				"value": "google_news.publisher.articles.list",
 				"action": "List Google News publisher articles",
-				"description": "List Google News publisher articles with publisher URLs, images, authors and labels."
+				"description": "List Google News articles for a publisher."
 			},
 			{
 				"name": "Resolve Article Links",

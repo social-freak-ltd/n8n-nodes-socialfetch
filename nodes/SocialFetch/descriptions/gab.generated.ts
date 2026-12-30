@@ -20,7 +20,7 @@ export const gab: INodeProperties[] = [
 				"name": "Profile",
 				"value": "gab.profile.get",
 				"action": "Get Gab profile",
-				"description": "Get a Gab profile by handle, with its bio, counts, badges and profile fields."
+				"description": "Get a Gab profile by handle."
 			},
 			{
 				"name": "Profile Posts",
@@ -32,7 +32,7 @@ export const gab: INodeProperties[] = [
 				"name": "Post",
 				"value": "gab.post.get",
 				"action": "Get Gab post",
-				"description": "Get a Gab post by URL with its text, media, reactions, poll, group and author."
+				"description": "Get a Gab post by URL."
 			},
 			{
 				"name": "Post Comments",

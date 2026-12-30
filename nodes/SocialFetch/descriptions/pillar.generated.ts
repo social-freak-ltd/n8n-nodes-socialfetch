@@ -20,7 +20,7 @@ export const pillar: INodeProperties[] = [
 				"name": "Page",
 				"value": "pillar.profile.get",
 				"action": "Get Pillar page",
-				"description": "Get a Pillar creator page: name, avatar, socials, links, featured products, offers, videos, embeds and the public part of the media kit, in page order."
+				"description": "Get a Pillar creator page by handle."
 			}
 		]
 	},
@@ -30,7 +30,7 @@ export const pillar: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Pillar handle, the page path, e.g. `angelstrife` for pillar.io/angelstrife. A leading @ or the full page URL is accepted.",
-		"placeholder": "e.g. angelstrife",
+		"placeholder": "e.g. emily",
 		"required": true,
 		"displayOptions": {
 			"show": {

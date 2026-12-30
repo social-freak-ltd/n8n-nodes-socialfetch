@@ -20,31 +20,31 @@ export const tripadvisor: INodeProperties[] = [
 				"name": "Search",
 				"value": "tripadvisor.locations.search",
 				"action": "Search Tripadvisor places",
-				"description": "Search Tripadvisor for cities, hotels, restaurants and attractions by name, with location ids, coordinates and page links."
+				"description": "Search Tripadvisor for cities, hotels, restaurants and attractions by name."
 			},
 			{
 				"name": "Place by URL",
 				"value": "tripadvisor.place.get",
 				"action": "Get Tripadvisor place by URL",
-				"description": "Get a Tripadvisor hotel, restaurant or attraction from its Tripadvisor URL, with ratings, ranking, address and contact details."
+				"description": "Get a Tripadvisor hotel, restaurant or attraction by URL."
 			},
 			{
 				"name": "Hotels in a City",
 				"value": "tripadvisor.hotels.list",
 				"action": "List Tripadvisor hotels in a city",
-				"description": "List the hotels in a Tripadvisor city or region in the site's own order, with ratings, rankings, addresses and photos."
+				"description": "List hotels in a Tripadvisor city or region."
 			},
 			{
 				"name": "Restaurants in a City",
 				"value": "tripadvisor.restaurants.list",
 				"action": "List Tripadvisor restaurants in a city",
-				"description": "List the restaurants in a Tripadvisor city or region in the site's own order, with ratings, cuisines, price levels and addresses."
+				"description": "List restaurants in a Tripadvisor city or region."
 			},
 			{
 				"name": "Attractions in a City",
 				"value": "tripadvisor.attractions.list",
 				"action": "List Tripadvisor attractions in a city",
-				"description": "List the attractions and things to do in a Tripadvisor city or region, with ratings, categories and short descriptions."
+				"description": "List attractions and things to do in a Tripadvisor city or region."
 			},
 			{
 				"name": "Attraction Types in a City",
@@ -56,61 +56,61 @@ export const tripadvisor: INodeProperties[] = [
 				"name": "Cruise Search",
 				"value": "tripadvisor.cruises.list",
 				"action": "Search Tripadvisor cruises",
-				"description": "Search Tripadvisor cruises to a destination, most popular first, with ship, cruise line, ports, day-by-day itinerary and departure dates; filter by month, cabin and length."
+				"description": "Search Tripadvisor cruises to a destination."
 			},
 			{
 				"name": "Cruise Ship",
 				"value": "tripadvisor.cruise_ship.get",
 				"action": "Get Tripadvisor cruise ship",
-				"description": "Get a Tripadvisor cruise ship by location id, with its cruise line, rating breakdown, passengers, crew, cabins, activities and dining."
+				"description": "Get a Tripadvisor cruise ship by location id."
 			},
 			{
 				"name": "Cruise Ship Reviews",
 				"value": "tripadvisor.cruise_ship.reviews.list",
 				"action": "List Tripadvisor cruise ship reviews",
-				"description": "List the reviews of a Tripadvisor cruise ship, newest first, with ratings, titles and reviewer details. Past the first page the text is a snippet, as the site shows it."
+				"description": "List reviews of a Tripadvisor cruise ship, newest first. Past the first page the text is a snippet, as the site shows it."
 			},
 			{
 				"name": "Hotel",
 				"value": "tripadvisor.hotel.get",
 				"action": "Get Tripadvisor hotel",
-				"description": "Get a Tripadvisor hotel by location id, with its rating breakdown, ranking, address, amenities, styles and room count."
+				"description": "Get a Tripadvisor hotel by location id."
 			},
 			{
 				"name": "Restaurant",
 				"value": "tripadvisor.restaurant.get",
 				"action": "Get Tripadvisor restaurant",
-				"description": "Get a Tripadvisor restaurant by location id, with its rating breakdown, ranking, cuisines, opening hours and description."
+				"description": "Get a Tripadvisor restaurant by location id."
 			},
 			{
 				"name": "Attraction",
 				"value": "tripadvisor.attraction.get",
 				"action": "Get Tripadvisor attraction",
-				"description": "Get a Tripadvisor attraction by location id, with its rating breakdown, ranking, categories and opening hours."
+				"description": "Get a Tripadvisor attraction by location id."
 			},
 			{
 				"name": "Place Reviews",
 				"value": "tripadvisor.place.reviews.list",
 				"action": "List reviews of a Tripadvisor place",
-				"description": "List the reviews of any Tripadvisor hotel, restaurant or attraction, newest first, with ratings, trip details and owner replies."
+				"description": "List reviews of a Tripadvisor hotel, restaurant or attraction, newest first."
 			},
 			{
 				"name": "Hotel Reviews",
 				"value": "tripadvisor.hotel.reviews.list",
 				"action": "List Tripadvisor hotel reviews",
-				"description": "List the reviews of a Tripadvisor hotel, newest first, with ratings, aspect scores, trip details and owner replies."
+				"description": "List reviews of a Tripadvisor hotel, newest first."
 			},
 			{
 				"name": "Restaurant Reviews",
 				"value": "tripadvisor.restaurant.reviews.list",
 				"action": "List Tripadvisor restaurant reviews",
-				"description": "List the reviews of a Tripadvisor restaurant, newest first, with ratings, visit dates and owner replies."
+				"description": "List reviews of a Tripadvisor restaurant, newest first."
 			},
 			{
 				"name": "Attraction Reviews",
 				"value": "tripadvisor.attraction.reviews.list",
 				"action": "List Tripadvisor attraction reviews",
-				"description": "List the reviews of a Tripadvisor attraction, newest first, with ratings, visit dates and photos."
+				"description": "List reviews of a Tripadvisor attraction, newest first."
 			}
 		]
 	},
@@ -183,7 +183,7 @@ export const tripadvisor: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "A Tripadvisor hotel, restaurant or attraction page, e.g. `https://www.tripadvisor.com/Attraction_Review-g187147-d188151-Reviews-Eiffel_Tower-Paris_Ile_de_France.html`.",
-		"placeholder": "e.g. https://www.tripadvisor.com/Attraction_Review-g187147-d188151-Reviews-Eiffel_Tower-Paris_Ile_de_France.html",
+		"placeholder": "e.g. https://www.tripadvisor.com/Hotel_Review-g186338-d187591-Reviews-The_Ritz_London_Hotel-London_England.html",
 		"required": true,
 		"displayOptions": {
 			"show": {

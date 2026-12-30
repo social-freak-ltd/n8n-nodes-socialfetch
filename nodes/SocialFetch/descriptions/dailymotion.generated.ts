@@ -20,7 +20,7 @@ export const dailymotion: INodeProperties[] = [
 				"name": "Video",
 				"value": "dailymotion.video.get",
 				"action": "Get Dailymotion video",
-				"description": "Get a Dailymotion video with title, counts, owner and thumbnails."
+				"description": "Get a Dailymotion video by id."
 			},
 			{
 				"name": "Search",
@@ -62,7 +62,7 @@ export const dailymotion: INodeProperties[] = [
 				"name": "User",
 				"value": "dailymotion.user.get",
 				"action": "Get Dailymotion user",
-				"description": "Get a Dailymotion user: profile, counts, links, avatars, featured video and channel fields."
+				"description": "Get a Dailymotion user profile."
 			},
 			{
 				"name": "Search",

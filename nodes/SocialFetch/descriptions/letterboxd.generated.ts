@@ -44,19 +44,19 @@ export const letterboxd: INodeProperties[] = [
 				"name": "Diary",
 				"value": "letterboxd.user.diary.list",
 				"action": "List Letterboxd member diary",
-				"description": "List the first 50 diary entries of a Letterboxd member, with dates, ratings, likes and rewatch flags."
+				"description": "List the first 50 diary entries of a Letterboxd member."
 			},
 			{
 				"name": "Reviews",
 				"value": "letterboxd.user.reviews.list",
 				"action": "List Letterboxd member reviews",
-				"description": "List the first 12 reviews of a Letterboxd member, with rating, likes, spoiler flag and text."
+				"description": "List the first 12 reviews of a Letterboxd member."
 			},
 			{
 				"name": "Review",
 				"value": "letterboxd.review.get",
 				"action": "Get Letterboxd review",
-				"description": "Get a Letterboxd review with its full text, rating, watched date, tags, likes and rewatch number."
+				"description": "Get a Letterboxd review."
 			},
 			{
 				"name": "Watchlist",
@@ -68,19 +68,19 @@ export const letterboxd: INodeProperties[] = [
 				"name": "Lists",
 				"value": "letterboxd.user.lists.list",
 				"action": "List Letterboxd member lists",
-				"description": "List the first 12 public lists of a Letterboxd member, with film counts, likes and poster slugs."
+				"description": "List the first 12 public lists of a Letterboxd member."
 			},
 			{
 				"name": "List",
 				"value": "letterboxd.list.get",
 				"action": "Get Letterboxd list",
-				"description": "Get a Letterboxd list with its description, tags, likes, clones and first 100 films."
+				"description": "Get a Letterboxd list and its first 100 films."
 			},
 			{
 				"name": "Followers",
 				"value": "letterboxd.user.followers.list",
 				"action": "List Letterboxd member followers",
-				"description": "List the first 25 followers of a Letterboxd member, with display name, avatar, badge and counts."
+				"description": "List the first 25 followers of a Letterboxd member."
 			},
 			{
 				"name": "Following",
@@ -92,7 +92,7 @@ export const letterboxd: INodeProperties[] = [
 				"name": "Activity",
 				"value": "letterboxd.user.activity.list",
 				"action": "List Letterboxd member recent activity",
-				"description": "List a Letterboxd member's recent activity: watches, reviews, lists and stories."
+				"description": "List a Letterboxd member's recent activity."
 			},
 			{
 				"name": "Statistics",
@@ -290,7 +290,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -309,7 +309,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. jay",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -328,7 +328,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -392,7 +392,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -411,7 +411,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd film slug: letters, digits and hyphens, e.g. `parasite-2019`. Input is lowercased. Required, no default; 1 to 200 characters.",
-		"placeholder": "e.g. batman-v-superman-dawn-of-justice",
+		"placeholder": "e.g. avatar-fire-and-ash",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -475,7 +475,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -494,7 +494,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -513,7 +513,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd list slug: letters, digits, `-`, `_`, `.`, `~` or `:`, e.g. `letterboxds-top-500-films`. Required, no default; 1 to 200 characters.",
-		"placeholder": "e.g. christopher-nolan-films-ranked",
+		"placeholder": "e.g. oscars-2027-priority-watchlist",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -532,7 +532,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -551,7 +551,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -570,7 +570,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -589,7 +589,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. karsten",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -608,7 +608,7 @@ export const letterboxd: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Letterboxd username: letters, digits and `_`, e.g. `davidehrlich`. Input is lowercased. Required, no default; at most 64 characters.",
-		"placeholder": "e.g. davidehrlich",
+		"placeholder": "e.g. dave",
 		"required": true,
 		"displayOptions": {
 			"show": {

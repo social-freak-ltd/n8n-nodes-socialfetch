@@ -20,19 +20,19 @@ export const airbnb: INodeProperties[] = [
 				"name": "Stays Search",
 				"value": "airbnb.listings.search",
 				"action": "Search Airbnb stays",
-				"description": "Search Airbnb stays in a place for your dates and guests, with prices, ratings and photos."
+				"description": "Search Airbnb stays in a place for your dates and guests."
 			},
 			{
 				"name": "Listing",
 				"value": "airbnb.listing.get",
 				"action": "Get Airbnb listing",
-				"description": "Get an Airbnb listing with its description, host, amenities, house rules, ratings and photos."
+				"description": "Get an Airbnb listing by id."
 			},
 			{
 				"name": "Listing Reviews",
 				"value": "airbnb.listing.reviews.list",
 				"action": "List Airbnb listing reviews",
-				"description": "List the guest reviews of an Airbnb listing with ratings, translations and host replies."
+				"description": "List guest reviews for an Airbnb listing."
 			},
 			{
 				"name": "Listing Availability",
@@ -487,7 +487,7 @@ export const airbnb: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Airbnb listing id: the number in the listing URL (`airbnb.com/rooms/1900063`), e.g. `1900063`. The full listing URL also works. Search results return it as `listingId`.",
-		"placeholder": "e.g. 1900063",
+		"placeholder": "e.g. 53289019",
 		"required": true,
 		"displayOptions": {
 			"show": {

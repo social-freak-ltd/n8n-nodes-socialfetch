@@ -20,13 +20,13 @@ export const sephora: INodeProperties[] = [
 				"name": "Product",
 				"value": "sephora.product.get",
 				"action": "Get Sephora product",
-				"description": "Get a Sephora product with every shade and size, prices, stock flags, ingredients and ratings."
+				"description": "Get a Sephora product by id or URL."
 			},
 			{
 				"name": "Product Reviews",
 				"value": "sephora.product.reviews.list",
 				"action": "List Sephora product reviews",
-				"description": "List reviews of a Sephora product with ratings, reviewer details, photos and review statistics."
+				"description": "List reviews for a Sephora product."
 			},
 			{
 				"name": "Product Questions",
@@ -38,7 +38,7 @@ export const sephora: INodeProperties[] = [
 				"name": "Search",
 				"value": "sephora.search.list",
 				"action": "Search Sephora products",
-				"description": "Search Sephora products by keyword, with prices, ratings, filters and paging."
+				"description": "Search Sephora products by keyword."
 			},
 			{
 				"name": "Search Suggestions",
@@ -56,25 +56,25 @@ export const sephora: INodeProperties[] = [
 				"name": "Category",
 				"value": "sephora.category.get",
 				"action": "Get Sephora category",
-				"description": "Get a Sephora category with its parent categories, subcategories and product count."
+				"description": "Get a Sephora category."
 			},
 			{
 				"name": "Category Products",
 				"value": "sephora.category.products.list",
 				"action": "List Sephora category products",
-				"description": "List the products in a Sephora category, with prices, ratings, filters and paging."
+				"description": "List products in a Sephora category."
 			},
 			{
 				"name": "Brands",
 				"value": "sephora.brands.list",
 				"action": "List Sephora brands",
-				"description": "List every brand Sephora sells, with brand ids, page URLs and product counts."
+				"description": "List every brand Sephora sells."
 			},
 			{
 				"name": "Brand Products",
 				"value": "sephora.brand.products.list",
 				"action": "List Sephora brand products",
-				"description": "List a Sephora brand's products, with prices, ratings, filters and paging."
+				"description": "List a Sephora brand's products."
 			},
 			{
 				"name": "Stores",

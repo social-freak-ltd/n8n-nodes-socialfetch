@@ -20,13 +20,13 @@ export const flickr: INodeProperties[] = [
 				"name": "Photo",
 				"value": "flickr.photo.get",
 				"action": "Get Flickr photo",
-				"description": "Get one Flickr photo with its owner, dates, counts, licence, sizes, tags and notes."
+				"description": "Get a Flickr photo by id."
 			},
 			{
 				"name": "User",
 				"value": "flickr.users.get",
 				"action": "Get Flickr user",
-				"description": "Get a Flickr public profile with identity, counts, links, testimonials and popular photos."
+				"description": "Get a Flickr public profile by user id."
 			},
 			{
 				"name": "Photostream",
@@ -62,7 +62,7 @@ export const flickr: INodeProperties[] = [
 				"name": "Album",
 				"value": "flickr.albums.get",
 				"action": "Get Flickr album",
-				"description": "Get one Flickr album with its dates, counts and a page of its photos."
+				"description": "Get a Flickr album and a page of its photos."
 			},
 			{
 				"name": "Gallery",
@@ -386,7 +386,7 @@ export const flickr: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "NSID (`12037949754@N01`) or path alias (`bees`).",
-		"placeholder": "e.g. nasa2explore",
+		"placeholder": "e.g. 8623220@N02",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -609,7 +609,7 @@ export const flickr: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Album id, e.g. `72157634976795888`. The album must belong to `userId`.",
-		"placeholder": "e.g. 72157634976795888",
+		"placeholder": "e.g. 72157603671370361",
 		"required": true,
 		"displayOptions": {
 			"show": {

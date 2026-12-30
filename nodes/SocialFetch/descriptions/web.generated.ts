@@ -50,7 +50,7 @@ export const web: INodeProperties[] = [
 				"name": "SEO",
 				"value": "web.seo.audit",
 				"action": "Analyze web page SEO",
-				"description": "Check a web page's on-page SEO: title, meta tags, robots, canonical, hreflang, headings, structured data, links and images."
+				"description": "Check a web page's on-page SEO metadata and structure."
 			},
 			{
 				"name": "Screenshot",
@@ -78,7 +78,7 @@ export const web: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search query text to run against the public web. Leave empty only if you set Region under Additional Fields instead.",
-		"placeholder": "e.g. social media scraping API",
+		"placeholder": "e.g. Social media scraping API",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -133,7 +133,7 @@ export const web: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "Search query text to run against the public web.",
-				"placeholder": "e.g. social media scraping API"
+				"placeholder": "e.g. Social media scraping API"
 			},
 			{
 				"displayName": "Region",
@@ -177,7 +177,7 @@ export const web: INodeProperties[] = [
 				"name": "page",
 				"type": "number",
 				"default": 1,
-				"description": "Page number (1-based). Default: 1."
+				"description": "Page number (1-based), from 1 to 11. Default: 1. A page past 11 answers a free `400`."
 			}
 		]
 	},
@@ -247,7 +247,7 @@ export const web: INodeProperties[] = [
 				"name": "page",
 				"type": "number",
 				"default": 1,
-				"description": "Page number (1-based). Default: 1."
+				"description": "Page number (1-based), from 1 to 11. Default: 1. A page past 11 answers a free `400`."
 			}
 		]
 	},

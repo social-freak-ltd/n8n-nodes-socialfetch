@@ -11,11 +11,20 @@ export const reddit: INodeProperties[] = [
 			"show": {
 				"resource": [
 					"reddit"
+				],
+				"@version": [
+					2
 				]
 			}
 		},
-		"default": "reddit.subreddit.get",
+		"default": "reddit.profile.get",
 		"options": [
+			{
+				"name": "User Profile",
+				"value": "reddit.profile.get",
+				"action": "Get Reddit user profile",
+				"description": "Get a Reddit user's profile by username: account id, created date, bio, avatar, banner and karma. A username that never existed and a suspended or deleted account both answer `lookupStatus: not_found`: Reddit doesn't tell them apart."
+			},
 			{
 				"name": "Subreddit",
 				"value": "reddit.subreddit.get",
@@ -26,7 +35,7 @@ export const reddit: INodeProperties[] = [
 				"name": "Subreddit Posts",
 				"value": "reddit.subreddit.posts.list",
 				"action": "List Reddit subreddit posts",
-				"description": "List a subreddit's post feed (hot/new/top, no keyword) — use reddit.subreddit.search.list to search within it by keyword."
+				"description": "List a subreddit's post feed (hot/new/top, no keyword) — use reddit.subreddit.search.list to search within it by keyword. An age-restricted subreddit answers `lookupStatus: restricted` with no posts."
 			},
 			{
 				"name": "Post",
@@ -50,7 +59,13 @@ export const reddit: INodeProperties[] = [
 				"name": "Subreddit Search",
 				"value": "reddit.subreddit.search.list",
 				"action": "Search Reddit subreddit",
-				"description": "Search posts within one subreddit (not site-wide — use reddit.search.list for that)."
+				"description": "Search posts within one subreddit (not site-wide — use reddit.search.list for that; to find subreddits by topic, use reddit.search.subreddits.list)."
+			},
+			{
+				"name": "Find Subreddits by Topic",
+				"value": "reddit.search.subreddits.list",
+				"action": "Find Reddit subreddits by topic",
+				"description": "Find subreddits (communities) about a topic or keyword, with each one's title, description, subscriber count, created date and NSFW flag. Returns communities, not posts: to search the posts inside one subreddit, use reddit.subreddit.search.list."
 			},
 			{
 				"name": "Search",
@@ -59,6 +74,98 @@ export const reddit: INodeProperties[] = [
 				"description": "Search Reddit posts or comments site-wide by keyword (to search one subreddit, use reddit.subreddit.search.list)."
 			}
 		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"reddit"
+				],
+				"@version": [
+					1
+				]
+			}
+		},
+		"default": "reddit.subreddit.get",
+		"options": [
+			{
+				"name": "User Profile",
+				"value": "reddit.profile.get",
+				"action": "Get Reddit user profile",
+				"description": "Get a Reddit user's profile by username: account id, created date, bio, avatar, banner and karma. A username that never existed and a suspended or deleted account both answer `lookupStatus: not_found`: Reddit doesn't tell them apart."
+			},
+			{
+				"name": "Subreddit",
+				"value": "reddit.subreddit.get",
+				"action": "Get Reddit subreddit",
+				"description": "Get details for a Reddit community (subreddit)."
+			},
+			{
+				"name": "Subreddit Posts",
+				"value": "reddit.subreddit.posts.list",
+				"action": "List Reddit subreddit posts",
+				"description": "List a subreddit's post feed (hot/new/top, no keyword) — use reddit.subreddit.search.list to search within it by keyword. An age-restricted subreddit answers `lookupStatus: restricted` with no posts."
+			},
+			{
+				"name": "Post",
+				"value": "reddit.post.get",
+				"action": "Get Reddit post",
+				"description": "Get a Reddit post by URL."
+			},
+			{
+				"name": "Post Comments",
+				"value": "reddit.post.comments.list",
+				"action": "List Reddit post comments",
+				"description": "List comments on a Reddit post by URL."
+			},
+			{
+				"name": "Post Transcript",
+				"value": "reddit.post.transcript.get",
+				"action": "Get Reddit post transcript",
+				"description": "Get captions transcript for a Reddit video post."
+			},
+			{
+				"name": "Subreddit Search",
+				"value": "reddit.subreddit.search.list",
+				"action": "Search Reddit subreddit",
+				"description": "Search posts within one subreddit (not site-wide — use reddit.search.list for that; to find subreddits by topic, use reddit.search.subreddits.list)."
+			},
+			{
+				"name": "Find Subreddits by Topic",
+				"value": "reddit.search.subreddits.list",
+				"action": "Find Reddit subreddits by topic",
+				"description": "Find subreddits (communities) about a topic or keyword, with each one's title, description, subscriber count, created date and NSFW flag. Returns communities, not posts: to search the posts inside one subreddit, use reddit.subreddit.search.list."
+			},
+			{
+				"name": "Search",
+				"value": "reddit.search.list",
+				"action": "Search Reddit posts",
+				"description": "Search Reddit posts or comments site-wide by keyword (to search one subreddit, use reddit.subreddit.search.list)."
+			}
+		]
+	},
+	{
+		"displayName": "Handle",
+		"name": "handle",
+		"type": "string",
+		"default": "",
+		"description": "Reddit username, such as `spez`. A leading `u/` or `@` is accepted, and casing doesn't matter.",
+		"placeholder": "e.g. GovSchwarzenegger",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"reddit"
+				],
+				"operation": [
+					"reddit.profile.get"
+				]
+			}
+		}
 	},
 	{
 		"displayName": "Subreddit",
@@ -259,7 +366,7 @@ export const reddit: INodeProperties[] = [
 					}
 				],
 				"default": "all",
-				"description": "Optional timeframe used only when `sort` is `top`. Ignored/rejected for other sorts."
+				"description": "Optional timeframe, used only when `sort` is `top`. Other sorts ignore it."
 			},
 			{
 				"displayName": "Labels",
@@ -295,7 +402,7 @@ export const reddit: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the Reddit post.",
-		"placeholder": "e.g. https://www.reddit.com/r/gadgets/comments/1tgimff/aura_displays_debuts_new_portable_monitor_with/",
+		"placeholder": "e.g. https://www.reddit.com/r/AskReddit/comments/ablzuq/people_who_havent_pooped_in_2019_yet_why_are_you/",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -533,8 +640,44 @@ export const reddit: INodeProperties[] = [
 		"name": "query",
 		"type": "string",
 		"default": "",
+		"description": "Topic, keyword or community name to find subreddits for, such as `cybersecurity`.",
+		"placeholder": "e.g. cybersecurity",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"reddit"
+				],
+				"operation": [
+					"reddit.search.subreddits.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"reddit"
+				],
+				"operation": [
+					"reddit.search.subreddits.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Query",
+		"name": "query",
+		"type": "string",
+		"default": "",
 		"description": "Search query text for public Reddit posts or comments.",
-		"placeholder": "e.g. web scraping",
+		"placeholder": "e.g. webscraping",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -596,7 +739,7 @@ export const reddit: INodeProperties[] = [
 					}
 				],
 				"default": "posts",
-				"description": "What to search: `posts` (the default) or `comments`. Comment search answers in `comments`, sorts by `relevance`, `new` or `top`, and takes no `timeframe`."
+				"description": "What to search: `posts` (the default) or `comments`. Comment search answers in `comments`, sorts by `relevance`, `new` or `top`, and ignores `timeframe`."
 			},
 			{
 				"displayName": "Sort By",
@@ -650,7 +793,7 @@ export const reddit: INodeProperties[] = [
 					}
 				],
 				"default": "all",
-				"description": "Optional time range filter for search results."
+				"description": "Optional time range filter for post search. Comment search ignores it."
 			},
 			{
 				"displayName": "Trim",

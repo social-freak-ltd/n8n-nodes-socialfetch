@@ -20,13 +20,13 @@ export const klarna: INodeProperties[] = [
 				"name": "Product",
 				"value": "klarna.product.get",
 				"action": "Get Klarna product",
-				"description": "Get a Klarna product with its lowest price, variants, specifications, ratings, rank and images, in any Klarna country."
+				"description": "Get a Klarna product by id in any Klarna country."
 			},
 			{
 				"name": "Product Offers",
 				"value": "klarna.product.offers.list",
 				"action": "List Klarna product offers",
-				"description": "List every store's offer for a Klarna product with price, shipping, stock, delivery time and the store's details."
+				"description": "List store offers for a Klarna product."
 			},
 			{
 				"name": "Price History",
@@ -44,7 +44,7 @@ export const klarna: INodeProperties[] = [
 				"name": "Product Reviews",
 				"value": "klarna.product.reviews.list",
 				"action": "List Klarna product reviews",
-				"description": "List shoppers' or professional reviews of a Klarna product with scores, pros and cons, and where each was posted."
+				"description": "List shopper and professional reviews for a Klarna product."
 			},
 			{
 				"name": "Review Summary",
@@ -56,7 +56,7 @@ export const klarna: INodeProperties[] = [
 				"name": "Search",
 				"value": "klarna.search.list",
 				"action": "Search Klarna products",
-				"description": "Search Klarna products by text in any Klarna country, with prices, ratings and stores, and the category and filters Klarna read in the words."
+				"description": "Search Klarna products by keyword in any Klarna country."
 			},
 			{
 				"name": "Search Suggestions",
@@ -68,7 +68,7 @@ export const klarna: INodeProperties[] = [
 				"name": "Deals",
 				"value": "klarna.deals.list",
 				"action": "List Klarna deals",
-				"description": "List products on sale on Klarna with old and new prices and the size of the drop, filtered by category, brand, store or discount."
+				"description": "List products on sale on Klarna."
 			},
 			{
 				"name": "Deal Filters",
@@ -80,19 +80,19 @@ export const klarna: INodeProperties[] = [
 				"name": "Stores",
 				"value": "klarna.stores.list",
 				"action": "List Klarna stores",
-				"description": "List the stores with products on sale on Klarna in a country, with their ids and deal counts."
+				"description": "List stores with products on sale on Klarna in a country."
 			},
 			{
 				"name": "Store Products",
 				"value": "klarna.store.products.list",
 				"action": "List Klarna store products",
-				"description": "List a store's products on sale on Klarna, with the store's name, logo and prices."
+				"description": "List a store's products on sale on Klarna."
 			},
 			{
 				"name": "Category Products",
 				"value": "klarna.category.products.list",
 				"action": "List Klarna category products",
-				"description": "List the products in a Klarna category with prices, ratings and stores, filtered by sub-category, brand or any of its filters, in any Klarna country."
+				"description": "List products in a Klarna category in any Klarna country."
 			},
 			{
 				"name": "Category Filters",
@@ -104,7 +104,7 @@ export const klarna: INodeProperties[] = [
 				"name": "Category Guide",
 				"value": "klarna.category.guide.get",
 				"action": "Get Klarna category guide",
-				"description": "Get a Klarna category's buying guide: its description, frequently asked questions and the things to consider before buying, in the country's language."
+				"description": "Get a Klarna category's buying guide."
 			},
 			{
 				"name": "Sub Categories",
@@ -473,7 +473,7 @@ export const klarna: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "What to search for, e.g. `toaster` or `sony wh-1000xm5`.",
-		"placeholder": "e.g. toaster",
+		"placeholder": "e.g. sony wh-1000xm5",
 		"required": true,
 		"displayOptions": {
 			"show": {

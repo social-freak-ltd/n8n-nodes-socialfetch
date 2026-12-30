@@ -26,19 +26,19 @@ export const npm: INodeProperties[] = [
 				"name": "Package Details",
 				"value": "npm.package.details.get",
 				"action": "Get npm package full registry document",
-				"description": "Get npm package registry document with every version, README, stars and timestamps."
+				"description": "Get an npm package's full registry document."
 			},
 			{
 				"name": "Versions",
 				"value": "npm.package.versions.list",
 				"action": "List npm package versions",
-				"description": "List an npm package's versions newest first, with publication time, deprecation, provenance, integrity and sizes."
+				"description": "List an npm package's versions, newest first."
 			},
 			{
 				"name": "Version",
 				"value": "npm.package.version.get",
 				"action": "Get one npm package version",
-				"description": "Get one npm version document, by exact version or dist-tag, with its files, dependencies, scripts and registry metadata."
+				"description": "Get one npm package version by exact version or dist-tag."
 			},
 			{
 				"name": "Downloads",
@@ -86,7 +86,7 @@ export const npm: INodeProperties[] = [
 				"name": "User",
 				"value": "npm.user.get",
 				"action": "Get npm user",
-				"description": "Get an npm user's profile: display name, GitHub handle, dates and package count."
+				"description": "Get an npm user's profile."
 			},
 			{
 				"name": "User Packages",

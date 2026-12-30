@@ -26,7 +26,7 @@ export const lnkBio: INodeProperties[] = [
 				"name": "Links",
 				"value": "lnk_bio.profile.links.list",
 				"action": "List Lnk.Bio profile links",
-				"description": "List a Lnk.Bio profile's links with a cursor, up to 200 per page, including groups, badges and block links."
+				"description": "List a Lnk.Bio profile's links, paged with a cursor."
 			},
 			{
 				"name": "Search Links",

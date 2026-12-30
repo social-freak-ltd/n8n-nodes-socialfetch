@@ -20,25 +20,25 @@ export const googleShopping: INodeProperties[] = [
 				"name": "Search",
 				"value": "google_shopping.search.list",
 				"action": "Search Google Shopping products",
-				"description": "Search Google Shopping for products in any country, with price, earlier price, store, rating, review count, delivery and returns."
+				"description": "Search Google Shopping for products in any country."
 			},
 			{
 				"name": "Product",
 				"value": "google_shopping.product.get",
 				"action": "Get Google Shopping product",
-				"description": "Get a Google Shopping product with its brand, description, images, specifications, rating, lowest price and typical price range."
+				"description": "Get a Google Shopping product by id."
 			},
 			{
 				"name": "Sellers",
 				"value": "google_shopping.product.sellers.list",
 				"action": "List Google Shopping product sellers",
-				"description": "List the stores selling a Google Shopping product with price, discount, condition, delivery, returns and each store's rating."
+				"description": "List stores selling a Google Shopping product."
 			},
 			{
 				"name": "Reviews",
 				"value": "google_shopping.product.reviews.list",
 				"action": "List Google Shopping product reviews",
-				"description": "List a Google Shopping product's reviews with the star rating breakdown, each review's text, rating, author and source site."
+				"description": "List reviews for a Google Shopping product."
 			},
 			{
 				"name": "Price History",

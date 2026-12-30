@@ -101,6 +101,12 @@ export const tiktok: INodeProperties[] = [
 				"description": "Get TikTok search suggestions by query."
 			},
 			{
+				"name": "Live Search",
+				"value": "tiktok.search.live.list",
+				"action": "Search TikTok live streams",
+				"description": "Search TikTok live streams by keyword, with each stream's current viewers and likes so far; optionally only streams under a viewer or like ceiling."
+			},
+			{
 				"name": "Video",
 				"value": "tiktok.video.get",
 				"action": "Get TikTok video",
@@ -188,13 +194,13 @@ export const tiktok: INodeProperties[] = [
 				"name": "Ad Detail",
 				"value": "tiktok.adLibrary.ad.get",
 				"action": "Get TikTok Ad Library ad",
-				"description": "Get a single TikTok Ad Library or Top Ads creative by ad id or public ad URL, with its delivery by country and the advertiser's targeting (age groups, genders, audience size)."
+				"description": "Get a single TikTok Ad Library or Top Ads creative by ad id or public ad URL."
 			},
 			{
 				"name": "Ad Search",
 				"value": "tiktok.adLibrary.ads.search.get",
 				"action": "Search TikTok Ad Library ads",
-				"description": "Search the public TikTok Ads Library by keyword or advertiser name. Pass `sortBy=last-shown` for the most recently shown ads first."
+				"description": "Search the public TikTok Ads Library by keyword or advertiser name. Narrow it by country, last-shown dates, format, status, target age and gender, and unique reach. Pass `sortBy=last-shown` for the most recently shown ads first."
 			}
 		]
 	},
@@ -204,7 +210,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. mrbeast",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -223,7 +229,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle whose videos should be listed.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. stoolpresidente",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -471,7 +477,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. stoolpresidente",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -490,7 +496,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. shakira",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -509,7 +515,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. creator",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -528,7 +534,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "TikTok handle to look up, with or without a leading @.",
-		"placeholder": "e.g. charlidamelio",
+		"placeholder": "e.g. jade_pk6",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -585,7 +591,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search query text for TikTok users.",
-		"placeholder": "e.g. mrbeast",
+		"placeholder": "e.g. taylor",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -858,7 +864,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "region",
 				"type": "string",
 				"default": "",
-				"description": "Optional two-letter ISO 3166-1 country code for localized search results. With a region other than US and a `datePosted` filter or `sortBy=date-posted`, results combine the newest matching posts worldwide with posts found from that region, filtered to the date window and sorted as asked.",
+				"description": "Optional two-letter ISO 3166-1 country code for localized search results. With a region other than US and a `datePosted` filter or `sortBy=date-posted`, results combine the newest matching posts worldwide with posts found from that region, filtered to the date window and sorted as asked. Not available for CU: such a request answers 400 `bad_request` (not charged).",
 				"placeholder": "e.g. US"
 			},
 			{
@@ -994,6 +1000,66 @@ export const tiktok: INodeProperties[] = [
 		]
 	},
 	{
+		"displayName": "Query",
+		"name": "query",
+		"type": "string",
+		"default": "",
+		"description": "Keyword to search live streams for.",
+		"placeholder": "e.g. minecraft",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"tiktok"
+				],
+				"operation": [
+					"tiktok.search.live.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"tiktok"
+				],
+				"operation": [
+					"tiktok.search.live.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Region",
+				"name": "region",
+				"type": "string",
+				"default": "",
+				"description": "Optional ISO 3166-1 country code. Defaults to US. It sets where part of the search runs from (US, CA, BR, MX, AU, ID and PH; other countries search from US), and does not limit results to that country: results lean toward US streams.",
+				"placeholder": "e.g. US"
+			},
+			{
+				"displayName": "Max Viewers",
+				"name": "maxViewers",
+				"type": "number",
+				"default": 0,
+				"description": "Only return streams with at most this many current viewers."
+			},
+			{
+				"displayName": "Max Likes",
+				"name": "maxLikes",
+				"type": "number",
+				"default": 0,
+				"description": "Only return streams with at most this many total likes on the stream so far."
+			}
+		]
+	},
+	{
 		"displayName": "URL",
 		"name": "url",
 		"type": "string",
@@ -1042,7 +1108,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "trim",
 				"type": "boolean",
 				"default": false,
-				"description": "When true, returns a smaller response with fewer fields."
+				"description": "Accepted for compatibility. It doesn't change this response: the same fields, `details` included, come back either way."
 			},
 			{
 				"displayName": "Download Media",
@@ -1118,7 +1184,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "trim",
 				"type": "boolean",
 				"default": false,
-				"description": "When true, returns a smaller response with fewer fields."
+				"description": "Accepted for compatibility. It doesn't change this response: every comment has the same fields either way."
 			},
 			{
 				"displayName": "Labels",
@@ -1216,7 +1282,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the video or photo post.",
-		"placeholder": "e.g. https://www.tiktok.com/@mrbeast/video/7596844935442189598",
+		"placeholder": "e.g. https://www.tiktok.com/@nike/video/7587811642650545421",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -1634,7 +1700,7 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "US",
-				"description": "Optional country or region code for the product search catalog."
+				"description": "Optional country or region code for the product search catalog. Catalogs: US, GB, DE, FR, IT, ID, MY, MX, PH, SG, ES, TH, VN, BR, JP. `IE` is accepted but TikTok Shop has no Irish catalog, so it returns no products."
 			}
 		]
 	},
@@ -1762,7 +1828,7 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "US",
-				"description": "Optional region code for the shop catalog. When omitted, the default catalog region is US."
+				"description": "Optional region code for the shop catalog. When omitted, the default catalog region is US. Catalogs: US, GB, DE, FR, IT, ID, MY, MX, PH, SG, ES, TH, VN, BR, JP. `IE` is accepted but TikTok Shop has no Irish catalog, so it returns no products."
 			},
 			{
 				"displayName": "Sort By",
@@ -1840,7 +1906,7 @@ export const tiktok: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public TikTok Shop product detail page URL for the product whose reviews should be listed. Leave empty only if you set Product ID under Additional Fields instead.",
-		"placeholder": "e.g. https://www.tiktok.com/shop/pdp/cat-nail-clipper-by-potaroma-adjustable-sizes-built-in-file-safe-for-kittens-cats/1731578642912612516",
+		"placeholder": "e.g. https://www.tiktok.com/shop/pdp/goli-ashwagandha-gummies-with-vitamin-d-ksm-66-vegan-non-gmo/1729587769570529799",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -1895,7 +1961,7 @@ export const tiktok: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "Public TikTok Shop product detail page URL for the product whose reviews should be listed.",
-				"placeholder": "e.g. https://www.tiktok.com/shop/pdp/cat-nail-clipper-by-potaroma-adjustable-sizes-built-in-file-safe-for-kittens-cats/1731578642912612516"
+				"placeholder": "e.g. https://www.tiktok.com/shop/pdp/goli-ashwagandha-gummies-with-vitamin-d-ksm-66-vegan-non-gmo/1729587769570529799"
 			},
 			{
 				"displayName": "Product ID",
@@ -1976,7 +2042,7 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "US",
-				"description": "Optional country or region code for the product review catalog. When omitted, the default catalog region applies."
+				"description": "Optional country or region code for the product review catalog. When omitted, the default catalog region (US) applies. Catalogs: US, GB, DE, FR, IT, ID, MY, MX, PH, SG, ES, TH, VN, BR, JP. `IE` is accepted but TikTok Shop has no Irish catalog, so it returns no products."
 			},
 			{
 				"displayName": "Page",
@@ -2097,7 +2163,7 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "US",
-				"description": "Optional country or region code for the product review catalog. When omitted, the default catalog region applies."
+				"description": "Optional country or region code for the product review catalog. When omitted, the default catalog region (US) applies. Catalogs: US, GB, DE, FR, IT, ID, MY, MX, PH, SG, ES, TH, VN, BR, JP. `IE` is accepted but TikTok Shop has no Irish catalog, so it returns no products."
 			},
 			{
 				"displayName": "Page",
@@ -2173,7 +2239,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "region",
 				"type": "string",
 				"default": "",
-				"description": "Optional ISO 3166-1 country code for the request.",
+				"description": "Optional ISO 3166-1 country code for the request. Creator showcases are served from the US TikTok Shop only: omit it or send `US`, because other codes answer 400.",
 				"placeholder": "e.g. US"
 			}
 		]
@@ -2273,7 +2339,7 @@ export const tiktok: INodeProperties[] = [
 		"name": "advertiserName",
 		"type": "string",
 		"default": "",
-		"description": "Search the public TikTok Ads Library by advertiser name. Leave empty only if you set Query or Advertiser Business ID or Start Date or End Date under Additional Fields instead.",
+		"description": "Search the public TikTok Ads Library by advertiser name. A name TikTok lists no advertiser for is searched as keywords instead: the ads can then be other advertisers', and `resolvedAdvertiserName` is null. Leave empty only if you set Query or Advertiser Business ID or Start Date or End Date or Age Ranges or Reach under Additional Fields instead.",
 		"placeholder": "e.g. Nike",
 		"displayOptions": {
 			"show": {
@@ -2336,7 +2402,7 @@ export const tiktok: INodeProperties[] = [
 				"name": "advertiserName",
 				"type": "string",
 				"default": "",
-				"description": "Search the public TikTok Ads Library by advertiser name.",
+				"description": "Search the public TikTok Ads Library by advertiser name. A name TikTok lists no advertiser for is searched as keywords instead: the ads can then be other advertisers', and `resolvedAdvertiserName` is null.",
 				"placeholder": "e.g. Nike"
 			},
 			{
@@ -2527,7 +2593,95 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "relevance",
-				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest first either way; pass `last-shown` to have each page sorted when the full order isn't available."
+				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest published first unless you pass `last-shown`, which orders it by last-shown time (each page sorted when the full order isn't available)."
+			},
+			{
+				"displayName": "Format",
+				"name": "format",
+				"type": "options",
+				"options": [
+					{
+						"name": "All",
+						"value": "all"
+					},
+					{
+						"name": "Video",
+						"value": "video"
+					},
+					{
+						"name": "Image",
+						"value": "image"
+					},
+					{
+						"name": "Text",
+						"value": "text"
+					}
+				],
+				"default": "all",
+				"description": "Ad format: `video`, `image` (photo or carousel ads) or `text`. Omit it, or use `all`, for every format."
+			},
+			{
+				"displayName": "Status",
+				"name": "status",
+				"type": "options",
+				"options": [
+					{
+						"name": "Active",
+						"value": "active"
+					},
+					{
+						"name": "Inactive",
+						"value": "inactive"
+					},
+					{
+						"name": "All",
+						"value": "all"
+					}
+				],
+				"default": "active",
+				"description": "Delivery status: `active` (the default) for ads TikTok shows as currently delivering, `inactive` for ads no longer delivering, `all` for both."
+			},
+			{
+				"displayName": "Age Ranges",
+				"name": "ageRanges",
+				"type": "string",
+				"default": "",
+				"description": "Target age ranges, comma-separated: any of `13-17`, `18-24`, `25-34`, `35-44`, `45-54` and `55+` (send `+` as `%2B`). Omit it, or use `all`, for every age."
+			},
+			{
+				"displayName": "Reach",
+				"name": "reach",
+				"type": "string",
+				"default": "",
+				"description": "Unique reach (how many unique users saw the ad), comma-separated: any of `0-10K`, `10K-100K` and `100K+` (send `+` as `%2B`). Case-insensitive. Omit it, or use `all`, for every reach."
+			},
+			{
+				"displayName": "Gender",
+				"name": "gender",
+				"type": "options",
+				"options": [
+					{
+						"name": "All",
+						"value": "all"
+					},
+					{
+						"name": "Female",
+						"value": "female"
+					},
+					{
+						"name": "Male",
+						"value": "male"
+					}
+				],
+				"default": "all",
+				"description": "Target gender: `female` or `male`. Omit it, or use `all`, for every gender."
+			},
+			{
+				"displayName": "Keyword Only",
+				"name": "keywordOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "With `query`, match the ads' keywords only, not advertiser names. This can return a different set of ads. Default `false`."
 			}
 		]
 	},
@@ -2751,7 +2905,95 @@ export const tiktok: INodeProperties[] = [
 					}
 				],
 				"default": "relevance",
-				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest first either way; pass `last-shown` to have each page sorted when the full order isn't available."
+				"description": "Order of the ads. `last-shown` lists the most recently shown ads first, by the day each ad was last shown: ads of an earlier day keep TikTok's order within that day, and today's ads are sorted by time within each page. When the full order isn't available, each page is still sorted by last-shown time, newest first, but not across pages; ads without a last-shown time come last. Results are TikTok's live data, so an ad shown again while you page can move. A page can be empty while `hasMore` is true; a page with no ads costs no credits. `relevance` (the default) is TikTok's own order for a keyword search. An advertiser search comes newest published first unless you pass `last-shown`, which orders it by last-shown time (each page sorted when the full order isn't available)."
+			},
+			{
+				"displayName": "Format",
+				"name": "format",
+				"type": "options",
+				"options": [
+					{
+						"name": "All",
+						"value": "all"
+					},
+					{
+						"name": "Video",
+						"value": "video"
+					},
+					{
+						"name": "Image",
+						"value": "image"
+					},
+					{
+						"name": "Text",
+						"value": "text"
+					}
+				],
+				"default": "all",
+				"description": "Ad format: `video`, `image` (photo or carousel ads) or `text`. Omit it, or use `all`, for every format."
+			},
+			{
+				"displayName": "Status",
+				"name": "status",
+				"type": "options",
+				"options": [
+					{
+						"name": "Active",
+						"value": "active"
+					},
+					{
+						"name": "Inactive",
+						"value": "inactive"
+					},
+					{
+						"name": "All",
+						"value": "all"
+					}
+				],
+				"default": "active",
+				"description": "Delivery status: `active` (the default) for ads TikTok shows as currently delivering, `inactive` for ads no longer delivering, `all` for both."
+			},
+			{
+				"displayName": "Age Ranges",
+				"name": "ageRanges",
+				"type": "string",
+				"default": "",
+				"description": "Target age ranges, comma-separated: any of `13-17`, `18-24`, `25-34`, `35-44`, `45-54` and `55+` (send `+` as `%2B`). Omit it, or use `all`, for every age."
+			},
+			{
+				"displayName": "Reach",
+				"name": "reach",
+				"type": "string",
+				"default": "",
+				"description": "Unique reach (how many unique users saw the ad), comma-separated: any of `0-10K`, `10K-100K` and `100K+` (send `+` as `%2B`). Case-insensitive. Omit it, or use `all`, for every reach."
+			},
+			{
+				"displayName": "Gender",
+				"name": "gender",
+				"type": "options",
+				"options": [
+					{
+						"name": "All",
+						"value": "all"
+					},
+					{
+						"name": "Female",
+						"value": "female"
+					},
+					{
+						"name": "Male",
+						"value": "male"
+					}
+				],
+				"default": "all",
+				"description": "Target gender: `female` or `male`. Omit it, or use `all`, for every gender."
+			},
+			{
+				"displayName": "Keyword Only",
+				"name": "keywordOnly",
+				"type": "boolean",
+				"default": false,
+				"description": "With `query`, match the ads' keywords only, not advertiser names. This can return a different set of ads. Default `false`."
 			}
 		]
 	}

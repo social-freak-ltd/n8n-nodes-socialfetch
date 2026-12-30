@@ -84,6 +84,7 @@ import { weibo } from "./weibo.generated";
 import { douyin } from "./douyin.generated";
 import { googleShopping } from "./google-shopping.generated";
 import { bing } from "./bing.generated";
+import { googleMaps } from "./google-maps.generated";
 import { appleAppStore } from "./apple-app-store.generated";
 import { polymarket } from "./polymarket.generated";
 import { devTo } from "./dev-to.generated";
@@ -427,6 +428,10 @@ export const resourceOptions = [
 		"value": "bing"
 	},
 	{
+		"name": "Google Maps",
+		"value": "google-maps"
+	},
+	{
 		"name": "Apple App Store",
 		"value": "apple-app-store"
 	},
@@ -529,6 +534,7 @@ export const allResourceProperties: INodeProperties[] = [
 	...douyin,
 	...googleShopping,
 	...bing,
+	...googleMaps,
 	...appleAppStore,
 	...polymarket,
 	...devTo,

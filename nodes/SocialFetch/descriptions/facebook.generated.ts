@@ -20,7 +20,7 @@ export const facebook: INodeProperties[] = [
 				"name": "Profile",
 				"value": "facebook.profile.get",
 				"action": "Get Facebook profile",
-				"description": "Get a Facebook profile or Page by URL or username."
+				"description": "Get a Facebook profile or Page by URL or username, with a person's city, hometown, work and education."
 			},
 			{
 				"name": "Profile Posts",
@@ -38,13 +38,31 @@ export const facebook: INodeProperties[] = [
 				"name": "Profile Photos",
 				"value": "facebook.profile.photos.list",
 				"action": "List Facebook profile photos",
-				"description": "List photos from a Facebook profile or Page."
+				"description": "List photos from a Facebook profile or Page, optionally with the date each was posted."
 			},
 			{
 				"name": "Profile Events",
 				"value": "facebook.profile.events.list",
 				"action": "List Facebook profile events",
 				"description": "List events hosted by a Facebook profile or Page."
+			},
+			{
+				"name": "Page Reviews",
+				"value": "facebook.profile.reviews.list",
+				"action": "List Facebook Page reviews",
+				"description": "List the reviews (recommendations) on a Facebook Page, with its overall rating."
+			},
+			{
+				"name": "Profile Albums",
+				"value": "facebook.profile.albums.list",
+				"action": "List Facebook profile albums",
+				"description": "List the photo albums on a Facebook profile or Page, with each album's title, cover and item count."
+			},
+			{
+				"name": "Album Photos",
+				"value": "facebook.album.photos.list",
+				"action": "List Facebook album photos",
+				"description": "List the photos in a public Facebook album."
 			},
 			{
 				"name": "Post or Reel",
@@ -75,6 +93,12 @@ export const facebook: INodeProperties[] = [
 				"value": "facebook.videos.search.list",
 				"action": "Search Facebook videos",
 				"description": "Search Facebook videos and Reels by keyword."
+			},
+			{
+				"name": "People Search",
+				"value": "facebook.people.search.list",
+				"action": "Search Facebook people by name",
+				"description": "Search public Facebook profiles by name with locations, work and education snippets, verified status, 240x240 avatars, cursor pagination, native city/employer/school filters, strict name filtering, optional parallel profile enrichment (`enrich=true`), and 90-day hosted avatars (`hostMedia=true`)."
 			},
 			{
 				"name": "Group",
@@ -155,8 +179,8 @@ export const facebook: INodeProperties[] = [
 		"name": "url",
 		"type": "string",
 		"default": "",
-		"description": "Facebook public profile or page URL to look up.",
-		"placeholder": "e.g. https://www.facebook.com/profile.php?id=61575098504636",
+		"description": "Facebook public profile or Page URL to look up, such as `https://www.facebook.com/nasa`. A bare username (`nasa` or `@nasa`) works too.",
+		"placeholder": "e.g. https://www.facebook.com/mantraindianfolsom",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -192,6 +216,13 @@ export const facebook: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "Optional: include structured business hours in the response when available."
+			},
+			{
+				"displayName": "Include Location",
+				"name": "includeLocation",
+				"type": "boolean",
+				"default": false,
+				"description": "Optional: when true, also looks up where a person lives when their profile page doesn't show it, and returns it as `profile.currentCity` (and `profile.hometown` when public). Same price, and usually 1 to 3 seconds slower. Leaves the fields out when no public city is found. No effect on Pages."
 			}
 		]
 	},
@@ -201,7 +232,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Full public Facebook profile or page URL. Leave empty only if you set Page ID under Additional Fields instead.",
-		"placeholder": "e.g. https://www.facebook.com/profile.php?id=61575098504636",
+		"placeholder": "e.g. https://www.facebook.com/fortinosstoregh",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -256,7 +287,7 @@ export const facebook: INodeProperties[] = [
 				"type": "string",
 				"default": "",
 				"description": "Full public Facebook profile or page URL.",
-				"placeholder": "e.g. https://www.facebook.com/profile.php?id=61575098504636"
+				"placeholder": "e.g. https://www.facebook.com/fortinosstoregh"
 			},
 			{
 				"displayName": "Page ID",
@@ -336,7 +367,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public Facebook profile or page URL whose reels should be listed.",
-		"placeholder": "e.g. https://www.facebook.com/profile.php?id=61575098504636",
+		"placeholder": "e.g. https://www.facebook.com/bbcnews",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -398,7 +429,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public Facebook profile or page URL whose photos should be listed.",
-		"placeholder": "e.g. https://www.facebook.com/profile.php?id=61575098504636",
+		"placeholder": "e.g. https://www.facebook.com/NASA",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -451,6 +482,13 @@ export const facebook: INodeProperties[] = [
 				"type": "boolean",
 				"default": false,
 				"description": "When true, hosts source media for 90 days and returns delivery URLs in each photo's `hostedMedia`."
+			},
+			{
+				"displayName": "Include Dates",
+				"name": "includeDates",
+				"type": "boolean",
+				"default": false,
+				"description": "When true, returns each photo's posted date in `publishedAt`, read from the photo itself (one extra read per photo, up to 8 a page). Costs 1 more credit, charged only when at least one date is returned. Adds about a second to the request."
 			}
 		]
 	},
@@ -495,8 +533,142 @@ export const facebook: INodeProperties[] = [
 		"name": "url",
 		"type": "string",
 		"default": "",
+		"description": "Public Facebook Page URL, such as `https://www.facebook.com/katzsdeli`. A bare handle (`katzsdeli`) or a numeric Page id also works.",
+		"placeholder": "e.g. https://www.facebook.com/katzsdeli",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.profile.reviews.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.profile.reviews.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "URL",
+		"name": "url",
+		"type": "string",
+		"default": "",
+		"description": "Public Facebook profile or Page URL, such as `https://www.facebook.com/NASA`. A bare handle (`NASA`) or a numeric profile id also works.",
+		"placeholder": "e.g. https://www.facebook.com/NASA",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.profile.albums.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.profile.albums.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.profile.albums.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Include Latest Photo At",
+				"name": "includeLatestPhotoAt",
+				"type": "boolean",
+				"default": false,
+				"description": "When true, reads each album's newest photo to fill `latestPhotoAt`, for 2 more credits a page, charged only when at least one album's date is read. Default false: `latestPhotoAt` is null."
+			}
+		]
+	},
+	{
+		"displayName": "URL",
+		"name": "url",
+		"type": "string",
+		"default": "",
+		"description": "Public Facebook album URL, such as `https://www.facebook.com/media/set/?set=a.416660999829282&type=3`, or the album's id (`416660999829282`) as `GET /v1/facebook/profiles/albums` returns it.",
+		"placeholder": "e.g. https://www.facebook.com/media/set/?set=a.416660999829282&type=3",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.album.photos.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.album.photos.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "URL",
+		"name": "url",
+		"type": "string",
+		"default": "",
 		"description": "Public permalink to the Facebook post or reel.",
-		"placeholder": "e.g. https://www.facebook.com/uniladmag/posts/pfbid02h8QyMzZrMtHks9iU7oneNe4yTKMzNPynvA9WYMedK7eLjU422HD6u3dfmvmgT5QQl",
+		"placeholder": "e.g. https://www.facebook.com/reel/823172974137208",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -714,7 +886,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Link to the Facebook post or reel whose transcript should be returned.",
-		"placeholder": "e.g. https://www.facebook.com/uniladmag/posts/pfbid02h8QyMzZrMtHks9iU7oneNe4yTKMzNPynvA9WYMedK7eLjU422HD6u3dfmvmgT5QQl",
+		"placeholder": "e.g. https://www.facebook.com/reel/1535656380759655",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -788,6 +960,113 @@ export const facebook: INodeProperties[] = [
 				]
 			}
 		}
+	},
+	{
+		"displayName": "Query",
+		"name": "query",
+		"type": "string",
+		"default": "",
+		"description": "A person's name to search for, such as `Mark Zuckerberg` or `John Smith`.",
+		"placeholder": "e.g. John Smith",
+		"required": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.people.search.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Return All",
+		"name": "returnAll",
+		"type": "boolean",
+		"default": false,
+		"description": "Whether to return all results by paginating through every page, or only the first page. Each page consumes API credits. Stops after 100 pages.",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.people.search.list"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Additional Fields",
+		"name": "additionalOptions",
+		"type": "collection",
+		"placeholder": "Add Field",
+		"default": {},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"facebook"
+				],
+				"operation": [
+					"facebook.people.search.list"
+				]
+			}
+		},
+		"options": [
+			{
+				"displayName": "Location",
+				"name": "location",
+				"type": "string",
+				"default": "",
+				"description": "Optional city, state, or country text to filter matches by (for example `Austin`, `Seattle, Washington`, or `Texas`). Matches against each candidate's current city, hometown, and profile subtitle across multiple search pages."
+			},
+			{
+				"displayName": "City ID",
+				"name": "cityId",
+				"type": "string",
+				"default": "",
+				"description": "Optional numeric Facebook city Page ID for native server-side location filtering (for example `106224666074625` for Austin, Texas or `108424279189115` for New York). Look up city Page IDs with `GET /v1/facebook/marketplace/locations/search`.",
+				"placeholder": "e.g. abc123"
+			},
+			{
+				"displayName": "Employer ID",
+				"name": "employerId",
+				"type": "string",
+				"default": "",
+				"description": "Optional numeric Facebook employer Page ID for native server-side workplace filtering (for example `20531316728` for Facebook). Look up company Page IDs with `GET /v1/facebook/ad-library/companies/search`.",
+				"placeholder": "e.g. abc123"
+			},
+			{
+				"displayName": "School ID",
+				"name": "schoolId",
+				"type": "string",
+				"default": "",
+				"description": "Optional numeric Facebook school Page ID for native server-side education filtering (for example `105930651606` for Harvard University).",
+				"placeholder": "e.g. abc123"
+			},
+			{
+				"displayName": "Strict Name",
+				"name": "strictName",
+				"type": "boolean",
+				"default": false,
+				"description": "When true, drops noisy results whose primary display name does not contain the searched name tokens (such as accounts that only matched via a nickname or bio). A page can come back with no people while `page.hasMore` is true: keep going with `nextCursor`. Such a page is free, up to 20 per search in 10 minutes and a limit across your searches that grows with the pages you pay for."
+			},
+			{
+				"displayName": "Enrich",
+				"name": "enrich",
+				"type": "boolean",
+				"default": false,
+				"description": "When true, hydrates up to 12 returned candidates with full profile details in parallel (full-resolution avatar, cover image, verified status, follower count, intro bio, work history, education, current city, and hometown). Costs +1 credit per profile actually enriched (up to 12)."
+			},
+			{
+				"displayName": "Host Media",
+				"name": "hostMedia",
+				"type": "boolean",
+				"default": false,
+				"description": "When true, hosts candidate profile photos for 90 days and returns durable delivery URLs in each person's `hostedMedia`. Costs +2 credits per hosted file (max 24 files)."
+			}
+		]
 	},
 	{
 		"displayName": "Group ID",
@@ -885,7 +1164,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public Facebook group URL whose posts should be listed.",
-		"placeholder": "e.g. https://www.facebook.com/groups/rateplate",
+		"placeholder": "e.g. https://www.facebook.com/groups/742354120555345/",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -971,7 +1250,7 @@ export const facebook: INodeProperties[] = [
 		"name": "query",
 		"type": "string",
 		"default": "",
-		"description": "City or place name to search for Facebook Marketplace locations.",
+		"description": "City or place name to search for Facebook Marketplace locations. For a US city, the state's full name or its two-letter code both work (`Houston, Texas` or `Houston, TX`).",
 		"placeholder": "e.g. Austin",
 		"required": true,
 		"displayOptions": {
@@ -1671,7 +1950,7 @@ export const facebook: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Search query text for Facebook Ad Library ads.",
-		"placeholder": "e.g. running",
+		"placeholder": "e.g. zomato",
 		"required": true,
 		"displayOptions": {
 			"show": {

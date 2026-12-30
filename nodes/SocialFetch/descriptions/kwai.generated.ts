@@ -20,7 +20,7 @@ export const kwai: INodeProperties[] = [
 				"name": "Profile",
 				"value": "kwai.profile.get",
 				"action": "Get Kwai profile",
-				"description": "Get a Kwai profile by handle, with its bio, followers, likes and video count."
+				"description": "Get a Kwai profile by handle."
 			},
 			{
 				"name": "Profile Videos",
@@ -32,7 +32,7 @@ export const kwai: INodeProperties[] = [
 				"name": "Video",
 				"value": "kwai.video.get",
 				"action": "Get Kwai video",
-				"description": "Get a Kwai video by URL with its caption, counts, cover, file and transcript."
+				"description": "Get a Kwai video by URL."
 			}
 		]
 	},

@@ -331,7 +331,7 @@ export const google: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public Google Ad Transparency URL for the creative.",
-		"placeholder": "e.g. https://www.example.com/social/content/example123",
+		"placeholder": "e.g. https://adstransparency.google.com/advertiser/AR01614014350098432001/creative/CR07443539616616939521",
 		"required": true,
 		"displayOptions": {
 			"show": {

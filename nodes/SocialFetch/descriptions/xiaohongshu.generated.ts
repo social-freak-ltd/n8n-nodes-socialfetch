@@ -20,19 +20,19 @@ export const xiaohongshu: INodeProperties[] = [
 				"name": "Profile",
 				"value": "xiaohongshu.profile.get",
 				"action": "Get Xiaohongshu profile",
-				"description": "Get a Xiaohongshu creator by profile id, with their bio, tags, verification, note count, likes and saves."
+				"description": "Get a Xiaohongshu creator profile by id."
 			},
 			{
 				"name": "Profile Notes",
 				"value": "xiaohongshu.profile.notes.list",
 				"action": "List Xiaohongshu profile notes",
-				"description": "List the notes a Xiaohongshu creator's profile shows, about 30, with titles, covers, likes and dates."
+				"description": "List notes on a Xiaohongshu creator's profile."
 			},
 			{
 				"name": "Note",
 				"value": "xiaohongshu.note.get",
 				"action": "Get Xiaohongshu note",
-				"description": "Get a Xiaohongshu note by id or link with its text, topics, images or video, and its counts."
+				"description": "Get a Xiaohongshu note by id or link."
 			},
 			{
 				"name": "Note Comments",

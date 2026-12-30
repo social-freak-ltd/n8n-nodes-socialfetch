@@ -20,7 +20,7 @@ export const mastodon: INodeProperties[] = [
 				"name": "Profile",
 				"value": "mastodon.profile.get",
 				"action": "Get Mastodon profile",
-				"description": "Get a Mastodon account's public profile by handle, with the owner's discoverability and indexing flags."
+				"description": "Get a Mastodon account's public profile by handle."
 			},
 			{
 				"name": "Profile Posts",
@@ -56,7 +56,7 @@ export const mastodon: INodeProperties[] = [
 				"name": "Post",
 				"value": "mastodon.post.get",
 				"action": "Get Mastodon post",
-				"description": "Get a public Mastodon post by its URL: text, media, polls, link card, counts and author."
+				"description": "Get a public Mastodon post by URL."
 			},
 			{
 				"name": "Post Context",
@@ -504,7 +504,7 @@ export const mastodon: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Public URL of a post, e.g. `https://mastodon.social/@Gargron/117555039933723776`. The server in the URL is the server asked, because post ids belong to a server.",
-		"placeholder": "e.g. https://mastodon.social/@Gargron/117555039933723776",
+		"placeholder": "e.g. https://mastodon.social/@Gargron/1",
 		"required": true,
 		"displayOptions": {
 			"show": {

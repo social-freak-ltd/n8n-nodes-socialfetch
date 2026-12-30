@@ -20,13 +20,13 @@ export const koFi: INodeProperties[] = [
 				"name": "Profile",
 				"value": "ko_fi.profile.get",
 				"action": "Get Ko-fi profile",
-				"description": "Get a Ko-fi creator's public profile: identity, bio, links, support settings, goal and badges."
+				"description": "Get a Ko-fi creator's public profile by handle."
 			},
 			{
 				"name": "Membership Tiers",
 				"value": "ko_fi.profile.tiers.list",
 				"action": "List Ko-fi creator membership tiers",
-				"description": "List a Ko-fi creator's membership tiers with prices, benefits, previews and active member counts."
+				"description": "List a Ko-fi creator's membership tiers."
 			},
 			{
 				"name": "Top Supporters",
@@ -38,7 +38,7 @@ export const koFi: INodeProperties[] = [
 				"name": "Posts",
 				"value": "ko_fi.profile.posts.list",
 				"action": "List Ko-fi creator posts",
-				"description": "List a Ko-fi creator's posts feed with optional type, audience and tag filters, 12 items a page."
+				"description": "List posts from a Ko-fi creator's feed."
 			},
 			{
 				"name": "Post",
@@ -56,37 +56,37 @@ export const koFi: INodeProperties[] = [
 				"name": "Shop Items",
 				"value": "ko_fi.profile.shop.items.list",
 				"action": "List Ko-fi creator shop items",
-				"description": "List a Ko-fi creator's shop items with price, stock, sold count, images and audience."
+				"description": "List a Ko-fi creator's shop items."
 			},
 			{
 				"name": "Shop Item",
 				"value": "ko_fi.shop.item.get",
 				"action": "Get Ko-fi shop item",
-				"description": "Get a Ko-fi shop item with its full description, images, contents, stock and seller."
+				"description": "Get a Ko-fi shop item by alias."
 			},
 			{
 				"name": "Commissions",
 				"value": "ko_fi.profile.commissions.list",
 				"action": "List Ko-fi creator commissions",
-				"description": "List a Ko-fi creator's commissions with previews, add-ons, waitlist and membership requirements."
+				"description": "List a Ko-fi creator's commissions."
 			},
 			{
 				"name": "Gallery",
 				"value": "ko_fi.profile.gallery.list",
 				"action": "List Ko-fi creator gallery",
-				"description": "List a Ko-fi creator's gallery tiles with titles, images and multi-image counts, 20 a page."
+				"description": "List items in a Ko-fi creator's gallery."
 			},
 			{
 				"name": "Gallery Item",
 				"value": "ko_fi.gallery.item.get",
 				"action": "Get Ko-fi gallery item",
-				"description": "Get one Ko-fi gallery item with its images, owner, description and like count."
+				"description": "Get a Ko-fi gallery item by id."
 			},
 			{
 				"name": "Albums",
 				"value": "ko_fi.profile.albums.list",
 				"action": "List Ko-fi creator albums",
-				"description": "List a Ko-fi creator's public albums with titles, covers and slugs."
+				"description": "List a Ko-fi creator's public albums."
 			},
 			{
 				"name": "Album",
@@ -159,7 +159,7 @@ export const koFi: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "A creator's Ko-fi handle (e.g. `ligianunes`) or page id (e.g. `A644275F`). Case-insensitive.",
-		"placeholder": "e.g. ligianunes",
+		"placeholder": "e.g. almostzelma",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -364,7 +364,7 @@ export const koFi: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "A creator's Ko-fi handle (e.g. `ligianunes`) or page id (e.g. `A644275F`). Case-insensitive.",
-		"placeholder": "e.g. ligianunes",
+		"placeholder": "e.g. araneasadopts",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -544,7 +544,7 @@ export const koFi: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "A creator's Ko-fi handle (e.g. `ligianunes`) or page id (e.g. `A644275F`). Case-insensitive.",
-		"placeholder": "e.g. ligianunes",
+		"placeholder": "e.g. almostzelma",
 		"required": true,
 		"displayOptions": {
 			"show": {
@@ -618,7 +618,7 @@ export const koFi: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"description": "Album slug from `/album/{slug}`, e.g. `Belle-Cards-Y8Y616PKXL`.",
-		"placeholder": "e.g. Belle-Cards-Y8Y616PKXL",
+		"placeholder": "e.g. Skyrim-WIP-V7V02GMLO",
 		"required": true,
 		"displayOptions": {
 			"show": {
