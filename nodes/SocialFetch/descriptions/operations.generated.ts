@@ -17539,6 +17539,12 @@ export const operations: Record<string, SocialFetchOperationSpec> = {
 			},
 			{
 				"name": "language"
+			},
+			{
+				"name": "near"
+			},
+			{
+				"name": "only"
 			}
 		],
 		"itemsPath": "data.suggestions",

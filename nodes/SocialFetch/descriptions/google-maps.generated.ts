@@ -220,6 +220,27 @@ export const googleMaps: INodeProperties[] = [
 				"default": "",
 				"description": "Language of the answer as a language code (`en`, `en-GB`, `de`). Default `en`. Categories, opening hours and attributes follow it; reviews stay in the language they were written in.",
 				"placeholder": "e.g. en"
+			},
+			{
+				"displayName": "Near",
+				"name": "near",
+				"type": "string",
+				"default": "",
+				"description": "A point to favour, `latitude,longitude`, e.g. `30.2672,-97.7431`: usually where the visitor is, rounded to about 100 m. Suggestions near it come first, but a strong match elsewhere can still appear, so it narrows nothing. Pass `country` as well when the point is outside the US.",
+				"placeholder": "e.g. 30.2672,-97.7431"
+			},
+			{
+				"displayName": "Only",
+				"name": "only",
+				"type": "options",
+				"options": [
+					{
+						"name": "Businesses",
+						"value": "businesses"
+					}
+				],
+				"default": "businesses",
+				"description": "`businesses` keeps only suggestions that open one listing: businesses, and landmarks with a listing of their own such as airports and stations. Searches to type, chains, towns, regions, neighbourhoods and streets are left out, so the list can be shorter than 5 or empty. Default: every suggestion."
 			}
 		]
 	}
